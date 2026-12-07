@@ -28,8 +28,8 @@
 //    the water, it stops, and nothing ever starts it again (the state only
 //    moves forward, and a restart forgets it).
 //
-// Only whole fish fly and flop (GebCatchLanding.Flops); junk, lobsters and
-// squid land as before. Nothing here plays a player animation.
+// Only whole fish fly and flop (GebCatchLanding.Flops); junk, lobsters, crabs
+// and squid land as before. Nothing here plays a player animation.
 
 class GebCatchLanding {
     // Edible_Base.m_GebLanding
@@ -72,11 +72,12 @@ class GebCatchLanding {
     }
 
     // Whole fish, as a water barrel's live catches (geb_ediblebase.c), but not
-    // lobsters or squid.
+    // lobsters, crabs or squid (they are trap catches, but a server can make
+    // them rod catches, and they share the salt-water fish's base).
     static bool Flops(EntityAI item) {
         if (!item)
             return false;
-        if (item.IsKindOf("geb_Lobster_Base") || item.IsKindOf("geb_Squid_Base"))
+        if (item.IsKindOf("geb_Lobster_Base") || item.IsKindOf("geb_Squid_Base") || item.IsKindOf("geb_KingCrab") || item.IsKindOf("geb_SnowCrab"))
             return false;
         if (item.IsKindOf("geb_FreshFish_Base") || item.IsKindOf("geb_SaltFish_Base") || item.IsKindOf("geb_LargeFish_Base") || item.IsKindOf("geb_FatHeadMinnow"))
             return true;

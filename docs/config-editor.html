@@ -1903,7 +1903,7 @@ function renderGeneral(){
     snapDmg._setSub(v => v <= 0 ? "no extra damage (the usual wear still applies)" : "a new rod (150 hp) is ruined after about " + Math.ceil(150 / v) + " snaps");
     g.appendChild(snapDmg);
     g.appendChild(rowToggle("general", r, "ReelMinigameEscapeEnable", "Stricter escape (off: 10 s to give up)"));
-    const esc = rowSlider("general", r, "ReelMinigameEscapeTime", "Seconds without reeling before it escapes", 1, 60, 0.5, null, v => fmtNum(v) + " s", 6);
+    const esc = rowSlider("general", r, "ReelMinigameEscapeTime", "Seconds without reeling before it escapes", 4, 10, 0.5, null, v => fmtNum(v) + " s", 6);
     esc._setSub(v => "used when the stricter escape is on; off, letting go for 10 s gives the fight up");
     g.appendChild(esc);
     g.appendChild(rowSlider("general", r, "ReelMinigameBenchmark", "Reel click every", 5, 100, 5, null, v => fmtNum(v) + " %", 25));

@@ -1172,6 +1172,14 @@ modded class CatchingContextFishingRodAction : CatchingContextFishingBase {
         return m_Result.GebGetYieldType();
     }
 
+    // True when what is on the line is one of junk.json's yields: a pot or a
+    // tin of food is junk too, though it is food to the game.
+    bool GebCatchIsJunk() {
+        if (!m_Result)
+            return false;
+        return YieldItemJunk.Cast(m_Result.GebGetYieldItem()) != null;
+    }
+
     // A snapped line: the hook or lure on the rod is lost, with any bait on
     // it (RemoveItemSafe deletes the hook's bait first), and the rod takes the
     // usual wear of a bite plus extraRodDamage. Runs on the client and the

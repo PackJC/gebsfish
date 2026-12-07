@@ -330,7 +330,7 @@ class geb_FishDryingRack : ItemBase {
 
 	// Server: the fillets drop round the rack, the kit lies where it stood,
 	// turned its way, and the six long sticks fall beside it, all in the rack's
-	// condition; then the rack is gone.
+	// condition (and the sticks as wet as the rack); then the rack is gone.
 	void GebDismantle(PlayerBase player) {
 		if (!g_Game.IsServer() || GetHierarchyParent())
 			return;
@@ -346,15 +346,8 @@ class geb_FishDryingRack : ItemBase {
 			kit.SetHealth01("", "", condition);
 		}
 
-		int sticks = geb_FishDryingRackKit.GEB_KIT_STICKS;
 		float stickHealth = condition * MiscGameplayFunctions.GetTypeMaxGlobalHealth("LongWoodenStick");
-		if (player) {
-			vector head;
-			MiscGameplayFunctions.GetHeadBonePos(player, head);
-			MiscGameplayFunctions.CreateItemBasePilesDispersed("LongWoodenStick", head, at, UAItemsSpreadRadius.NARROW, sticks, stickHealth, player);
-		} else {
-			MiscGameplayFunctions.CreateItemBasePiles("LongWoodenStick", at, sticks, stickHealth, true);
-		}
+		geb_FishDryingRackKit.GebDropSticks(player, at, geb_FishDryingRackKit.GEB_KIT_STICKS, stickHealth, GetWet());
 		DeleteSafe();
 	}
 }
@@ -370,6 +363,48 @@ class geb_FishDryingRackKit : ItemBase {
 
 	// Long sticks the rack takes besides the kit's own.
 	static const int GEB_KIT_STICKS = 6;
+	// How far from the player the site may be staked out (m). Vanilla's
+	// hologram goes at most twice the rack's radius out (GetProjectionEntityPosition):
+	// about 2 m for a rack 1.44 x 0.88 m and 1.1 m tall. The rest covers the
+	// player shifting before the server's check.
+	static const float GEB_PLACEMENT_REACH = 3.5;
+
+	// Set by the server once the kit is placed (synced): from then on no one
+	// draws it, for the moment it stays in the hands before the deploy action
+	// deletes it, so the site and the kit don't show together. Vanilla's Shelter
+	// Kit hides its model's selections (HideAllSelections); this model has none
+	// to hide, so the whole kit goes invisible instead.
+	protected bool m_GebPlaced;
+
+	void geb_FishDryingRackKit() {
+		RegisterNetSyncVariableBool("m_GebPlaced");
+	}
+
+	override void OnVariablesSynchronized() {
+		super.OnVariablesSynchronized();
+		if (m_GebPlaced)
+			SetInvisible(true);
+	}
+
+	// Server: `count` long sticks, one each, in this health and wetness: thrown
+	// down beside the player from their head when there is one, as vanilla
+	// drops a pile, else round `at`.
+	static void GebDropSticks(PlayerBase player, vector at, int count, float health, float wet) {
+		array<ItemBase> dropped;
+		if (player) {
+			vector head;
+			MiscGameplayFunctions.GetHeadBonePos(player, head);
+			dropped = MiscGameplayFunctions.CreateItemBasePilesDispersed("LongWoodenStick", head, at, UAItemsSpreadRadius.NARROW, count, health, player);
+		} else {
+			dropped = MiscGameplayFunctions.CreateItemBasePiles("LongWoodenStick", at, count, health, true);
+		}
+		if (!dropped)
+			return;
+		foreach (ItemBase stick : dropped) {
+			if (stick)
+				stick.SetWet(wet);
+		}
+	}
 
 	// Vanilla's kit placing: the hologram is "<kit>Placing", the kit stays in
 	// the hands through the placing animation, and the deploy action deletes
@@ -408,24 +443,40 @@ class geb_FishDryingRackKit : ItemBase {
 			return;
 		int count = Math.Max(sticks.GetQuantity(), 1);
 		float health = sticks.GetHealth("", "");
+		float wet = sticks.GetWet();
 		vector at = GetPosition();
 		sticks.DeleteSafe();
-		MiscGameplayFunctions.CreateItemBasePiles("LongWoodenStick", at, count, health, true);
+		GebDropSticks(null, at, count, health, wet);
+	}
+
+	// Also the server's check: the server never runs the hologram's floating,
+	// slope or reach tests, so without this a modified client could stake a
+	// site out anywhere.
+	override bool CanBePlaced(Man player, vector position) {
+		if (!super.CanBePlaced(player, position))
+			return false;
+		if (!player)
+			return true;
+		return vector.DistanceSq(player.GetPosition(), position) <= GEB_PLACEMENT_REACH * GEB_PLACEMENT_REACH;
 	}
 
 	// Server: the site where the rack will stand, in the kit's condition, level
 	// and turned as the hologram was. The kit itself goes when the deploy action
-	// ends, as vanilla's Shelter Kit does.
+	// ends; till then it is hidden (m_GebPlaced).
 	override void OnPlacementComplete(Man player, vector position = "0 0 0", vector orientation = "0 0 0") {
 		super.OnPlacementComplete(player, position, orientation);
 		if (!g_Game.IsServer())
 			return;
 		geb_FishDryingRackSite site = geb_FishDryingRackSite.Cast(g_Game.CreateObjectEx("geb_FishDryingRackSite", position, ECE_PLACE_ON_SURFACE));
-		if (!site)
-			return;
-		site.SetPosition(position);
-		site.SetOrientation(Vector(orientation[0], 0, 0));
-		site.SetHealth01("", "", GetHealth01("", ""));
+		if (site) {
+			site.SetPosition(position);
+			site.SetOrientation(Vector(orientation[0], 0, 0));
+			site.SetHealth01("", "", GetHealth01("", ""));
+		}
+		m_GebPlaced = true;
+		SetSynchDirty();
+		if (!g_Game.IsMultiplayer())
+			SetInvisible(true);
 	}
 
 	override string GetPlaceSoundset() {
@@ -525,18 +576,29 @@ class geb_FishDryingRackSite : ItemBase {
 		AddAction(GebActionPackUpDryingRackSite);
 	}
 
-	// Server: the rack takes the site's place, upright and turned its way; the
-	// site and its sticks are used up.
+	// Server: the rack takes the site's place, upright and turned its way, in
+	// the condition of the worse of the site and its sticks (a rack dismantles
+	// into parts in its own condition, so building it new would repair them);
+	// the site and its sticks are used up.
 	void GebAssemble() {
 		if (!g_Game.IsServer() || !GebCanAssemble())
 			return;
 		vector at = GetPosition();
 		vector turn = GetOrientation();
-		EntityAI rack = EntityAI.Cast(g_Game.CreateObjectEx("geb_FishDryingRack", at, ECE_PLACE_ON_SURFACE));
+		float condition = GetHealth01("", "");
+		float wet = 0;
+		ItemBase sticks = ItemBase.Cast(GetInventory().FindAttachment(InventorySlots.GetSlotIdFromString("GebDryingRackSticks")));
+		if (sticks) {
+			condition = Math.Min(condition, sticks.GetHealth01("", ""));
+			wet = sticks.GetWet();
+		}
+		ItemBase rack = ItemBase.Cast(g_Game.CreateObjectEx("geb_FishDryingRack", at, ECE_PLACE_ON_SURFACE));
 		if (!rack)
 			return;
 		rack.SetPosition(at);
 		rack.SetOrientation(Vector(turn[0], 0, 0));
+		rack.SetHealth01("", "", condition);
+		rack.SetWet(wet);
 		DeleteSafe();
 	}
 
@@ -551,9 +613,11 @@ class geb_FishDryingRackSite : ItemBase {
 		ItemBase sticks = ItemBase.Cast(GetInventory().FindAttachment(InventorySlots.GetSlotIdFromString("GebDryingRackSticks")));
 		int count = 0;
 		float stickHealth = 0;
+		float stickWet = 0;
 		if (sticks) {
 			count = Math.Max(sticks.GetQuantity(), 1);
 			stickHealth = sticks.GetHealth("", "");
+			stickWet = sticks.GetWet();
 			sticks.DeleteSafe();
 		}
 		EntityAI kit;
@@ -563,15 +627,8 @@ class geb_FishDryingRackSite : ItemBase {
 			kit = EntityAI.Cast(g_Game.CreateObjectEx("geb_FishDryingRackKit", at, ECE_PLACE_ON_SURFACE));
 		if (kit)
 			kit.SetHealth01("", "", condition);
-		if (count > 0) {
-			if (player) {
-				vector head;
-				MiscGameplayFunctions.GetHeadBonePos(player, head);
-				MiscGameplayFunctions.CreateItemBasePilesDispersed("LongWoodenStick", head, at, UAItemsSpreadRadius.NARROW, count, stickHealth, player);
-			} else {
-				MiscGameplayFunctions.CreateItemBasePiles("LongWoodenStick", at, count, stickHealth, true);
-			}
-		}
+		if (count > 0)
+			geb_FishDryingRackKit.GebDropSticks(player, at, count, stickHealth, stickWet);
 		DeleteSafe();
 	}
 }

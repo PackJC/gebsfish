@@ -17,4 +17,10 @@ modded class CatchingResultBasic {
             return "";
         return m_YItem.GetType();
     }
+
+    // The yield itself, or null (the reel minigame asks it whether the catch
+    // is junk: YieldItemJunk lives in 4_World).
+    YieldItemBase GebGetYieldItem() {
+        return m_YItem;
+    }
 }

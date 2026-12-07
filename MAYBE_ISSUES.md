@@ -2266,7 +2266,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
       water is 5 m deep or more and nothing is over the spot; the dark ghost
       (_undeployable) over the boat itself or under a pier; where it's
       shallower vanilla's placement takes over as before. Also from a pier
-      standing up to 3.5 m above the water.
+      standing up to about 2.5 m above the water (case 181 for the reach).
     - Place it: vanilla's placing animation, then the trap is on the bottom
       under the spot (check with an admin tool or free camera) and a buoy
       floats on the surface over it, bobbing gently, its red-and-white float
@@ -2318,3 +2318,49 @@ table still returns no catch; add sea/both entries if sea netting is desired.
       places again.
     - Old kits: a kit saved before this that held sticks drops them (one long
       stick each) where it lies after the restart, and takes no sticks now.
+181. (2026-12-07) The 4.0.2 review's fixes (Cole: "fix them all"). Never run
+    in game.
+    - Placing anything (tent, crate, fish mount, Fish Net Trap) and jumping,
+      raising the hands or stepping into water mid-placing: the placing ends
+      as in vanilla, with no crash and no script errors (Hologram.UpdateHologram
+      in geb_trapbuoy.c no longer touches the hologram vanilla just deleted).
+    - Deep trap reach (GebDeepTrap.REACH 2.8 m, feet to the spot on the water):
+      from the jon boat the hologram is white nearly 3 m out; from a pier deck
+      about 2.5 m up, only a little over a metre out, and dark beyond. Every
+      trap placed can be pulled up from where it was placed ("Pull up trap"
+      shows on its buoy).
+    - Spacing: with a trap on the bottom, the hologram is dark within 4.5 m of
+      its buoy; a second trap 5 m away hauls only its own catch.
+    - Lifetime: a trap on the bottom and anything lying round it are still
+      there after more than 8 hours (an admin tool's lifetime readout should
+      follow the buoy's). Pulled up, the trap is back to a trap's own lifetime.
+    - Lost buoy: on a server whose types.xml has no geb_TrapBuoy row, set a
+      trap on the bottom and restart: a minute after the start a new buoy
+      floats over it and the haul works. With the row, no second buoy appears.
+    - Fresh catch on a pier or a boat: land a fish standing at the edge; it
+      flops on the deck and never off it into the water (on a beach it still
+      may end in the shallows). With CatchMethod changed so a king or snow crab
+      is a rod catch, it lands without flying or flopping.
+    - Reel: a junk Pot (junk.json default) comes in without runs and without
+      "FISH IS RUNNING". Disconnect while holding the button mid-fight: the
+      line goes slack (an escape after the slack time), not a snap. An
+      inventory move made while reeling still goes through.
+    - general.json: delete ReelMinigameEnable, ReelMinigameSoundEnable,
+      CatchFlopEnable and MinWaterDepth from their sections and start the
+      server: each comes back with its default (1, 1, 1, 5). ReelMinigameEscapeTime
+      2 or 30 is used as 4 or 10; ReelMinigameSnapRodDamage 500 as 150;
+      MinWaterDepth 50 as 30.
+    - Drying rack: build a rack from six Badly Damaged long sticks and a
+      pristine kit: it stands Badly Damaged, and dismantles into a Badly
+      Damaged kit and sticks. A kit crafted from a damaged stick and a pristine
+      rope comes out in between. Wet sticks packed up from a site or a rack
+      come back wet. "Assemble drying rack" doesn't show with anything in the
+      hands. Placing the kit: once the site appears, the kit is no longer seen
+      in the hands, by the placer or anyone nearby.
+    - Escape subtitle in Czech, German, Russian, Polish, Italian and Portuguese
+      says the hook stayed on, not the bait.
+    - Fish boards (geb_fishmount.c): with a board in a barrel's cargo, drop a
+      fish on the barrel's header in the vicinity panel: it goes into the
+      cargo, never onto the board, and it can't be dragged onto that board
+      either. Park a car holding a mounted board in Expansion's virtual
+      garage and take it out again: the fish is still on the board.

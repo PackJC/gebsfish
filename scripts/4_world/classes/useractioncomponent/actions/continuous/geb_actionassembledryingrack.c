@@ -57,8 +57,10 @@ class GebActionAssembleDryingRack : ActionContinuousBase {
 		return false;
 	}
 
+	// Empty hands, as the header says: vanilla's ActionMineBushByHand asks for
+	// them for this animation, as the Dismantle and Pack up actions do.
 	override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item) {
-		if (player.IsPlacingLocal() || player.IsPlacingServer())
+		if (item || player.IsPlacingLocal() || player.IsPlacingServer())
 			return false;
 		geb_FishDryingRackSite site = geb_FishDryingRackSite.Cast(target.GetObject());
 		return site && site.GebCanAssemble();

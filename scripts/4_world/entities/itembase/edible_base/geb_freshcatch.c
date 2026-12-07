@@ -14,6 +14,14 @@
 // lies still for good. Only fish that can flop (GebCatchLanding.Flops) carry
 // the synced state; every other food item is untouched.
 modded class Edible_Base {
+    // A hop's landing is looked for this far out (m), a little past the
+    // longest hop, and this far below the fish (a drop deeper than that, off
+    // a pier or a quay, counts as no landing).
+    static const float GEB_HOP_REACH = 0.6;
+    static const float GEB_HOP_DROP = 1.0;
+    // Ways round tried before a fish hops on the spot.
+    static const int GEB_HOP_TRIES = 8;
+
     // GebCatchLanding.NONE / FLYING / FLOPPING / DONE. Only ever moves forward,
     // and isn't saved: after a restart a fish is just a fish.
     int m_GebLanding;
@@ -144,14 +152,7 @@ modded class Edible_Base {
 
         float rise = Math.Lerp(2.1, 0.8, size) * strength * Math.RandomFloat(0.8, 1.2);
         float drift = Math.Lerp(0.7, 0.25, size) * strength * Math.RandomFloat(0.5, 1.0);
-        vector away = Vector(-m_GebFromX, 0, -m_GebFromZ);
-        if (away.Length() > 0.01)
-            away.Normalize();
-        float angle = Math.RandomFloat(0, Math.PI2);
-        vector aside = Vector(Math.Cos(angle), 0, Math.Sin(angle)) + away * 0.6;
-        if (aside.Length() > 0.01)
-            aside.Normalize();
-        vector push = aside * drift;
+        vector push = GebHopAside() * drift;
         push[1] = rise;
         dBodyApplyImpulse(this, push * mass);
 
@@ -163,6 +164,41 @@ modded class Edible_Base {
         float spinAngle = Math.RandomFloat(0, Math.PI2);
         vector spinAxis = Vector(Math.Cos(spinAngle), Math.RandomFloat(-0.5, 0.5), Math.Sin(spinAngle));
         dBodyApplyTorqueImpulse(this, spinAxis * (spin * spinInertia));
+    }
+
+    // Which way a hop goes (level, unit length): a random way, mostly away from
+    // the water it came from, and only one where it lands on something. On a
+    // pier, a boat or a quay over deep water a hop the wrong way would drop it
+    // into the water, out of reach, so there it tries the other ways round; with
+    // none safe it hops on the spot.
+    protected vector GebHopAside() {
+        vector away = Vector(-m_GebFromX, 0, -m_GebFromZ);
+        if (away.Length() > 0.01)
+            away.Normalize();
+        float angle = Math.RandomFloat(0, Math.PI2);
+        for (int tries = 0; tries < GEB_HOP_TRIES; tries++) {
+            float turn = angle + tries * Math.PI2 / GEB_HOP_TRIES;
+            vector aside = Vector(Math.Cos(turn), 0, Math.Sin(turn)) + away * 0.6;
+            if (aside.Length() <= 0.01)
+                continue;
+            aside.Normalize();
+            if (GebLandsOnSomething(aside))
+                return aside;
+        }
+        return vector.Zero;
+    }
+
+    // True when straight down from a hop's length that way there is ground or
+    // something to lie on above the water, not the water or a drop past it.
+    protected bool GebLandsOnSomething(vector aside) {
+        vector over = GetPosition() + aside * GEB_HOP_REACH + Vector(0, 1.0, 0);
+        vector under = over - Vector(0, GEB_HOP_DROP + 1.0, 0);
+        vector hit;
+        vector normal;
+        int component;
+        if (!DayZPhysics.RaycastRV(over, under, hit, normal, component, null, null, this, false, false, ObjIntersectGeom))
+            return false;
+        return g_Game.GetWaterDepth(hit) < 0.1;
     }
 
     // Done for good: it lies still, and nothing starts it again.

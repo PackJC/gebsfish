@@ -59,11 +59,18 @@ class geb_WoodenFishMount : ItemBase {
 		// takes no fish. Vanilla's take action looks for a free spot through
 		// everything the player carries, slots included, so picking a fish up
 		// could otherwise mount it on a carried board, and mounting can't be
-		// undone. A board in a car, a barrel or any other container still takes
-		// one: virtual garages and storage (Expansion's virtual parking and the
-		// like) put a stored car back item by item, the fish after its board,
-		// which is in the car's cargo by then. Refusing there lost the fish.
+		// undone.
 		if (GetHierarchyRootPlayer())
+			return false;
+		// Nor does a board inside a car, a barrel or any other container when a
+		// player moves a fish: a fish dropped on a container's header goes to
+		// any free spot in it, the slots of what lies inside included. Where a
+		// player's move goes is worked out on their own machine, which refuses
+		// here. A dedicated server still takes the fish: virtual garages and
+		// storage (Expansion's virtual parking and the like) put a stored car
+		// back there item by item, the fish after its board, which is in the
+		// car's cargo by then, and refusing lost the fish.
+		if (GetHierarchyParent() && !g_Game.IsDedicatedServer())
 			return false;
 
 		if (IsRuined())

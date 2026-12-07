@@ -63,7 +63,7 @@ class CraftDryingRack extends RecipeBase {
 		m_ResultSetFullQuantity[0] = false;
 		m_ResultSetQuantity[0] = -1;
 		m_ResultSetHealth[0] = -1;
-		m_ResultInheritsHealth[0] = -1;
+		m_ResultInheritsHealth[0] = -2;// the stick's and rope's condition, averaged: a rack dismantles into a kit and sticks in its own, so a fresh kit would repair them
 		m_ResultInheritsColor[0] = -1;
 		m_ResultToInventory[0] = -1;// into the inventory (on the ground if there's no room), to be placed
 		m_ResultUseSoftSkills[0] = false;

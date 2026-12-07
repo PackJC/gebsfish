@@ -4,7 +4,7 @@
 [h1]Mod Information[/h1]
 Gebsfish overhauls DayZ fishing. It adds [b]87 new species[/b] (58 fish, 11 squid, 11 crayfish, lobsters and crabs, 5 shellfish and other sea life, and 2 amphibians), for 94 catchable species with vanilla's. It also adds 18 fishing rods, 17 lures, 3 live insect baits, 14 fish knives, 29 tackle boxes, 14 coolers, 84 pieces of fishing clothing, 30 canned fish and fish foods, the jon boat, a boat trailer, fish mounts, a fishing locker, a drying rack and a fish tank.
 
-It's meant to add immersion, not to make survival easier: catch chances, prep time, fillet counts and fish weights are balanced with that in mind.
+It adds immersion, not easier survival: catch chances, prep time, fillet counts and fish weights are balanced for that.
 
 [b]Wiki (every species, item and the odds):[/b] [url=https://packjc.github.io/gebsfish/]packjc.github.io/gebsfish[/url]
 
@@ -16,27 +16,28 @@ It's meant to add immersion, not to make survival easier: catch chances, prep ti
 
 [h1]Features[/h1]
 [list]
+[*] [b]Reel-in minigame:[/b] fight each fish, holding to reel and easing off on runs; keep the line out of the red or it snaps. Landed fish fly ashore and flop.
 [*] [b]Fish that behave like fish:[/b] each species has its own water (fresh, salt or both), catch method, weather and time-of-day habits and a 24-hour bite cycle; moon phase changes night fishing, and water temperature is optional.
 [*] [b]Bait matters:[/b] about 2,000 bait and fish pairings: worms for panfish, spinners for bass and pike, live minnows for pike and walleye, crayfish for bass and catfish, shrimp for reef fish, squid for the big sea fish.
 [*] [b]Live bait:[/b] dig for worms and bugs. It dies in about 90 minutes outside a Worm Container, Bug Catcher or cooler; the Bait Bucket keeps small aquatic catches fresh.
-[*] [b]More ways to fish:[/b] rods, fish traps, a bamboo fishing net, and spear fishing in the shallows.
+[*] [b]More ways to fish:[/b] rods, fish traps (or one sunk in deep water under a buoy), a bamboo fishing net, and spear fishing in the shallows.
 [*] [b]Coolers[/b] chill to -5°C and can freeze your catch; frozen fish must thaw before filleting.
 [*] [b]Caviar[/b] from roe fish, lobster tails and claws, and crab legs.
-[*] [b]Junk catches[/b] (about one rod catch in ten), [b]ultra-rare treasure[/b] (about 1 in 5000, on a proper rod only) and the odd hook or lure inside a fish.
+[*] [b]Junk catches[/b] (about one rod catch in ten), [b]ultra-rare treasure[/b] (1 in 5000, proper rods only) and the odd hook or lure inside a fish.
 [*] [b]Jon boat:[/b] a drivable boat in six looks, with deck slots for coolers or tackle boxes, a fuel tank, a battery and lights, at the map's boat spawns.
 [*] [b]Boat trailer:[/b] hitch it to a car, winch a boat on, tow it, back it into the water and launch.
 [*] [b]For your base:[/b] fish mounts in three sizes for the fish you actually caught, a fishing locker, a drying rack (no fire needed) and a fish tank.
 [*] [b]Canned fish and fish foods[/b] on vanilla's packaging, sharing vanilla's spawns instead of adding loot.
 [*] [b]Fishing clothes:[/b] hats, shirts, raincoats, vests, wellies and gloves in ten colours and four camos, each colour the same shade on every item.
-[*] [b]Predators[/b] can turn up while you fish, fillet, net or spear: on land only, capped, and gone on their own.
-[*] [b]Fishing effects:[/b] blood when you fillet, flies over rotting fish, and a cold mist rising off every cooler.
+[*] [b]Predators[/b] can turn up while you fish, fillet, net or spear (on land only, capped).
+[*] [b]Effects:[/b] blood when you fillet, flies over rotting fish, mist off coolers.
 [*] [b]Works on custom maps[/b]: the map's own extra catches are kept. Deadfall is supported.
 [/list]
 
 [h1]Server Configuration[/h1]
 The config files live in your server profile, in [b]$profile:Gebs/[/b]:
 [list]
-[*] [b]general.json[/b]: weather, predators, nets, spear fishing, digging, treasure, recipes.
+[*] [b]general.json[/b]: bite rate, the reel minigame, weather, predators, nets, spear fishing, digging, treasure, recipes.
 [*] [b]fish.json[/b]: one row per species (water, method, chance, weather, temperature, bite cycle, fillets).
 [*] [b]bait.json[/b]: which fish each bait and lure attracts.
 [*] [b]junk.json[/b]: what junk comes up and how often.
@@ -51,8 +52,8 @@ The wiki's [b]visual config editor[/b] edits your files in the browser and shows
 
 [b]Quick tuning:[/b]
 [list]
-[*] Fishing chances: CatchProbability in fish.json sets how common each species is: 0-25 is recommended, 0 stops it being caught.
-[*] Predators: each action (fishing, filleting, a failed catch, the net, the spear) has its own chance in general.json; the default 0.01 is 1% per action, 0 turns them off.
+[*] Fishing chances: CatchProbability in fish.json sets how common each species is (0-25 recommended; 0 = never caught).
+[*] Predators: each action (fishing, filleting, a failed catch, the net, the spear) has its own chance in general.json; the default 0.01 is 1% per action, 0 is off.
 [*] Traders: fish are caught full by default (FishQuality 1.0), since most trader mods only buy full items.
 [/list]
 

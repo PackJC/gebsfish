@@ -13,37 +13,47 @@ Reel-in minigame
   - Two bars low on screen: reel progress, and line tension in three zones (yellow slack, green sweet spot,
     red SNAP!). The fish only comes in while the tension is green.
   - Fish fight by their weight (a bluegill about 10 s, a pike about 25 s; sharks, marlin, sailfish, mahi-mahi
-    and the lake sturgeon fight above their weight), and every fish makes runs.
+    and the lake sturgeon fight above their weight), and every fish makes runs. Junk is dead weight, no runs.
   - A second in the red snaps the line: the fish, the hook or lure and the bait are lost, and the rod takes
     15 extra damage. Red-zone heartbeat and dark-red pulse on screen.
   - Let go for 10 s and the fish gets away (keeps the bait, leaves the hook). Opening the inventory, chat or
-    map counts as letting go.
+    map counts as letting go, and so does a dropped connection: the line goes slack, it doesn't snap.
   - New sounds: reel click, line creak, line snap, heartbeat.
   - The server runs the fight from the player's use button, so a client can't win a fight it didn't play.
   - Server settings under ReelMinigameSettings in general.json (on/off, difficulty, fish strength, snap grace,
-    snap rod damage, optional stricter escape, sounds, adrenaline effect, HUD size, pounds or kilograms).
+    snap rod damage 0-150, optional stricter escape of 4-10 s, sounds, adrenaline effect, HUD size, pounds or
+    kilograms).
 
 Fresh catches
   - A landed fish flies out of the water to your feet with a splash, then flops about for about a minute.
-  - Picking it up ends it for good. Everyone nearby sees it. Lobsters, squid and junk land as before.
+  - Picking it up ends it for good. Everyone nearby sees it. On a pier, a boat or a quay it never hops off the
+    edge into the water. Lobsters, crabs, squid and junk land as before.
   - Settings under CatchLandingSettings in general.json (CatchFlightEnable, CatchFlopEnable, CatchFlopTime).
 
 Fish Net Traps on the bottom
-  - From a boat or a pier, place a Fish Net Trap on water at least 5 m deep: it sinks and fishes on the bottom,
-    with a red and white buoy on the surface (new model).
+  - From a boat, a pier or a bank over deep water, place a Fish Net Trap on water at least 5 m deep: it sinks
+    and fishes on the bottom, with a red and white buoy on the surface (new model).
+  - The spot must be within reach of the buoy you'll pull it up by (about 2.8 m from your feet: nearly 3 m out
+    from a boat, a little over a metre from a deck 2.5 m above the water), and 4.5 m from any other trap on
+    the bottom, so a haul never brings up a neighbour's catch.
   - "Pull up trap" at the buoy hauls it up (longer from deeper water), catch and all.
+  - A trap on the bottom and its catch last as long as the buoy (45 days), not a trap's usual 8 hours. A trap
+    that comes back after a restart without its buoy gets a new one.
   - A Fish Net Trap now takes its worms while carried, so it can be baited before it goes over the side.
-  - Settings under DeepTrapSettings in general.json (Enable, MinWaterDepth).
+  - Settings under DeepTrapSettings in general.json (Enable, MinWaterDepth 1-30).
 
 Fish drying rack
   - "Dismantle drying rack" takes a built rack apart into its kit and six long sticks, so it can be moved.
   - The kit has its own model and is placed like vanilla's kits: the hologram is the rack itself, placing it
-    leaves a drying rack site, six long sticks go in, then "Assemble drying rack".
+    leaves a drying rack site, six long sticks go in, then "Assemble drying rack" with empty hands.
   - "Pack up drying rack site" gives the kit back if it was put in the wrong spot.
+  - Taking a rack apart and putting it up again never repairs it: an assembled rack is in the condition of the
+    worse of its site and its sticks, and sticks come back as wet as they went in.
 
 Server settings
   - BiteRateMultiplier under GeneralSettings in general.json: how long a rod waits for a bite, for every fish
     and junk (0.5 doubles the wait, 2.0 halves it; 0.05 to 5). The config editor has a slider for it.
+  - An existing general.json gains the new sections, or any of their settings it lacks, with the defaults.
 
 All new text is translated into the mod's 13 languages.
 
@@ -55,10 +65,15 @@ CHANGED
   - The generated types (gebsfish-types.xml) give every item a cost of 100, like vanilla. Gear, clothing,
     live bait and placed structures were 200, which put them ahead of vanilla loot in the spawn queue.
     Servers get the new file when the mod's version changes, or by deleting
-    profiles/Gebs/mpmissions/gebsfish-types.xml and restarting.
+    profiles/Gebs/mpmissions/gebsfish-types.xml and restarting. A server that copies the file into its own
+    types.xml should copy it again: it also has geb_TrapBuoy and geb_FishDryingRackSite, and the world save
+    skips anything without a row (a half-built rack site would be lost at a restart).
+  - A crafted Fish Drying Rack Kit takes the average condition of the long stick and rope it is made from
+    (it always came out pristine).
   - The Fishing Locker is built on a new geb_Locker_Base class (config and script), so more lockers can be
     added as variants. Placed lockers load as before.
-  - The wiki and config editor cover the new settings.
+  - The wiki (feature cards, FAQ, changelog), the config editor and the Steam description cover the new
+    features and settings.
 
 
 FIXED
@@ -70,4 +85,4 @@ FIXED
   - Both stingrays were blank in the inventory; they now show.
   - Fish disappeared from fish boards stored in a car or barrel when it went through a virtual garage
     (Expansion virtual parking) or barrel virtualization. Boards in vehicles and containers now keep their
-    fish; only a board a player is carrying still refuses one.
+    fish. Players still can't mount a fish on a board they carry or one inside a container.

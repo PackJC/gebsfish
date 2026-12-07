@@ -540,9 +540,35 @@ class GebGeneralConfig {
             TreasureSettings.RodCatchesToRuin = 3;
             changed = true;
         }
-        if (ReelMinigameSettings && !file.Has("ReelMinigameSettings.ReelMinigameAdrenalineEnable")) {
-            ReelMinigameSettings.ReelMinigameAdrenalineEnable = true;
-            changed = true;
+        // The 4.0.2 sections, setting by setting: one written by hand or by a
+        // pre-release build may lack some, and left at the loader's 0 / false
+        // the minigame or its sounds would be off, a snap would do no rod
+        // damage, and a trap would go to the bottom in 1 m of water.
+        if (ReelMinigameSettings) {
+            GebReelMinigameConf reel = new GebReelMinigameConf;
+            if (!file.Has("ReelMinigameSettings.ReelMinigameEnable")) { ReelMinigameSettings.ReelMinigameEnable = reel.ReelMinigameEnable; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameDifficulty")) { ReelMinigameSettings.ReelMinigameDifficulty = reel.ReelMinigameDifficulty; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameFishStrength")) { ReelMinigameSettings.ReelMinigameFishStrength = reel.ReelMinigameFishStrength; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameSnapGrace")) { ReelMinigameSettings.ReelMinigameSnapGrace = reel.ReelMinigameSnapGrace; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameSnapRodDamage")) { ReelMinigameSettings.ReelMinigameSnapRodDamage = reel.ReelMinigameSnapRodDamage; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameEscapeEnable")) { ReelMinigameSettings.ReelMinigameEscapeEnable = reel.ReelMinigameEscapeEnable; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameEscapeTime")) { ReelMinigameSettings.ReelMinigameEscapeTime = reel.ReelMinigameEscapeTime; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameBenchmark")) { ReelMinigameSettings.ReelMinigameBenchmark = reel.ReelMinigameBenchmark; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameSoundEnable")) { ReelMinigameSettings.ReelMinigameSoundEnable = reel.ReelMinigameSoundEnable; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameAdrenalineEnable")) { ReelMinigameSettings.ReelMinigameAdrenalineEnable = reel.ReelMinigameAdrenalineEnable; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameHudScale")) { ReelMinigameSettings.ReelMinigameHudScale = reel.ReelMinigameHudScale; changed = true; }
+            if (!file.Has("ReelMinigameSettings.ReelMinigameMetricUnits")) { ReelMinigameSettings.ReelMinigameMetricUnits = reel.ReelMinigameMetricUnits; changed = true; }
+        }
+        if (CatchLandingSettings) {
+            GebCatchLandingConf landing = new GebCatchLandingConf;
+            if (!file.Has("CatchLandingSettings.CatchFlightEnable")) { CatchLandingSettings.CatchFlightEnable = landing.CatchFlightEnable; changed = true; }
+            if (!file.Has("CatchLandingSettings.CatchFlopEnable")) { CatchLandingSettings.CatchFlopEnable = landing.CatchFlopEnable; changed = true; }
+            if (!file.Has("CatchLandingSettings.CatchFlopTime")) { CatchLandingSettings.CatchFlopTime = landing.CatchFlopTime; changed = true; }
+        }
+        if (DeepTrapSettings) {
+            GebDeepTrapConf deepTrap = new GebDeepTrapConf;
+            if (!file.Has("DeepTrapSettings.Enable")) { DeepTrapSettings.Enable = deepTrap.Enable; changed = true; }
+            if (!file.Has("DeepTrapSettings.MinWaterDepth")) { DeepTrapSettings.MinWaterDepth = deepTrap.MinWaterDepth; changed = true; }
         }
         // Left at the loader's 0, a file without it would be clamped to the
         // slowest bite rate; 1.0 leaves fishing as it was.
@@ -1894,9 +1920,9 @@ class GebDryingRackConf {
 // itembase/gear/geb_trapbuoy.c): placed on water at least MinWaterDepth deep,
 // a trap goes to the bottom and a buoy floats over it.
 class GebDeepTrapConf {
-    string EnableInfo = "1 (default): a Fish Net Trap placed on deep water (standing on a boat or a pier, with the usual Place action) goes to the bottom under the spot and fishes there, and a buoy floats on the surface over it. Pull up trap at the buoy, with empty hands, brings the trap up into the hands and its catch into the inventory. 0: traps place only where vanilla allows, in shallow water.";
+    string EnableInfo = "1 (default): a Fish Net Trap placed on deep water (from a boat, a pier or a bank over it, within about 2.8 m of the feet, with the usual Place action) goes to the bottom under the spot and fishes there, and a buoy floats on the surface over it. Traps on the bottom stay 4.5 m apart, and one lasts as long as its buoy (45 days). Pull up trap at the buoy, with empty hands, brings the trap up into the hands and its catch into the inventory. 0: traps place only where vanilla allows, in shallow water.";
     bool Enable = 1;
-    string MinWaterDepthInfo = "Metres of water, from the surface to the bottom at the spot aimed at, that a trap needs to go to the bottom (default 5, at least 1). In shallower water it places as it always has.";
+    string MinWaterDepthInfo = "Metres of water, from the surface to the bottom at the spot aimed at, that a trap needs to go to the bottom (default 5, 1 to 30). In shallower water it places as it always has.";
     float MinWaterDepth = 5.0;
 }
 
@@ -1915,9 +1941,9 @@ class GebReelMinigameConf {
     float ReelMinigameFishStrength = 1.0;
     string ReelMinigameSnapGraceInfo = "Seconds the tension may stay in the red SNAP! zone before the line breaks (default 1.0). Out of the red the timer drains three times as fast as it filled.";
     float ReelMinigameSnapGrace = 1.0;
-    string ReelMinigameSnapRodDamageInfo = "Extra damage a snapped line does to the rod, in health points, on top of the normal wear of 1.5 per bite (default 15; a fishing rod has 150). The hook or lure on the rod and any bait on it are deleted, and the fish is lost. 0 = no extra rod damage.";
+    string ReelMinigameSnapRodDamageInfo = "Extra damage a snapped line does to the rod, in health points, on top of the normal wear of 1.5 per bite (default 15, 0 to 150; a fishing rod has 150, so 150 ruins it at the first snap). The hook or lure on the rod and any bait on it are deleted, and the fish is lost. 0 = no extra rod damage.";
     float ReelMinigameSnapRodDamage = 15.0;
-    string ReelMinigameEscapeInfo = "A fish gets away when the player stops reeling: the use button stays released. With ReelMinigameEscapeEnable 1 that takes ReelMinigameEscapeTime seconds (default 6), so players must keep working the line. With it 0 (default) it takes 10 seconds, which is how a player gives up a fight: let go and wait. Opening a menu (inventory, chat, map) counts as letting go. Either way the fish is lost and the bait eaten, but the hook or lure stays on the rod. A fight still going after 3 minutes always ends with the fish getting away.";
+    string ReelMinigameEscapeInfo = "A fish gets away when the player stops reeling: the use button stays released. With ReelMinigameEscapeEnable 1 that takes ReelMinigameEscapeTime seconds (default 6, 4 to 10: a fish's run lasts up to about 4 seconds, and easing off through one must not lose it), so players must keep working the line. With it 0 (default) it takes 10 seconds, which is how a player gives up a fight: let go and wait. Opening a menu (inventory, chat, map) counts as letting go. Either way the fish is lost and the bait eaten, but the hook or lure stays on the rod. A fight still going after 3 minutes always ends with the fish getting away.";
     bool ReelMinigameEscapeEnable = 0;
     float ReelMinigameEscapeTime = 6.0;
     string ReelMinigameBenchmarkInfo = "The reel clicks each time the progress passes another step of this many percent (default 25: at 25, 50, 75 and 100 percent), and the progress bar has a notch at each step. 5 to 100.";
@@ -1936,7 +1962,7 @@ class GebReelMinigameConf {
 // with a rod flies out of the water to the angler's feet and flops there.
 // Values are clamped where they are read (GebCatchLanding).
 class GebCatchLandingConf {
-    string CatchFlightInfo = "1 (default): a fish landed with a rod flies out of the water in an arc to the angler's feet, wriggling as it comes, with a splash where it leaves the water. Everyone nearby sees it. 0: it just appears at the angler's feet, as in vanilla. Only whole fish fly; lobsters, squid and junk land as before.";
+    string CatchFlightInfo = "1 (default): a fish landed with a rod flies out of the water in an arc to the angler's feet, wriggling as it comes, with a splash where it leaves the water. Everyone nearby sees it. 0: it just appears at the angler's feet, as in vanilla. Only whole fish fly; lobsters, crabs, squid and junk land as before.";
     bool CatchFlightEnable = 1;
     string CatchFlopInfo = "1 (default): a freshly landed fish flops about on the ground, hopping and flipping, weaker and less often, for about CatchFlopTime seconds (default 60, 5 to 300), then lies still for good. Picking it up or moving it ends it, and dropping it again never starts it again. 0: it lies still at once.";
     bool CatchFlopEnable = 1;

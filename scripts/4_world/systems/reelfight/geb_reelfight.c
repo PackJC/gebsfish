@@ -136,7 +136,7 @@ class GebReelSettings {
         GebReelMinigameConf conf = Conf();
         if (!conf)
             return 15.0;
-        return Math.Clamp(conf.ReelMinigameSnapRodDamage, 0, 10000);
+        return Math.Clamp(conf.ReelMinigameSnapRodDamage, 0, 150);
     }
 
     static bool EscapeEnabled() {
@@ -150,7 +150,10 @@ class GebReelSettings {
         GebReelMinigameConf conf = Conf();
         if (!conf)
             return 6.0;
-        return Positive(conf.ReelMinigameEscapeTime, 6.0, 1.0, 60.0);
+        // No shorter than the longest run (RUN_DURATION_MAX x 1.4, 3.6 s),
+        // through which the HUD says to ease off, and no longer than the
+        // 10 s anyone gets without the stricter escape.
+        return Positive(conf.ReelMinigameEscapeTime, 6.0, 4.0, GebReelTuning.GIVE_UP_TIME);
     }
 
     // Seconds with the button released before the fish gets away:
@@ -219,7 +222,8 @@ class GebReelFight {
     // Player input user data id for the client's button (vanilla's
     // INPUT_UDT_* run 1-17).
     const int INPUT_UDT_REEL = 27452;
-    const float HOLD_RESEND = 0.5;          // s between repeats of an unchanged button
+    const float HOLD_RESEND = 0.5;          // s between repeats of a button still held
+    const float HOLD_STALE = 2.0;           // s without a repeat before the server counts a held button as let go
 
     const int RESULT_NONE = 0;
     const int RESULT_LANDED = 1;
@@ -255,6 +259,7 @@ class GebReelFight {
     protected float m_SendAcc;
     protected float m_ServerAge;
     protected bool m_SentHold;
+    protected bool m_HoldReported;    // the first report has gone (it goes either way)
     protected float m_HoldResend;
 
     // Both machines, at the hook set.
@@ -265,10 +270,15 @@ class GebReelFight {
         // Both machines start from the same state, so a client may step it
         // forward before the server's first update arrives.
         m_HasServerState = true;
-        if (fad.m_ContextData)
+        bool junk = false;
+        if (fad.m_ContextData) {
             m_CatchType = fad.m_ContextData.GebGetCatchType();
+            junk = fad.m_ContextData.GebCatchIsJunk();
+        }
         m_Strength = StrengthFor(m_CatchType);
-        if (m_CatchType != "" && !g_Game.IsKindOf(m_CatchType, "Edible_Base")) {
+        // Asked of the yield, not the item: the junk Pot is food to the game
+        // (Bottle_Base), and an admin's junk.json may hold tins and soda.
+        if (junk) {
             m_NoRuns = true;
             m_Strength = GebReelTuning.STRENGTH_JUNK;
         }
@@ -437,12 +447,15 @@ class GebReelFight {
         // The button: offline, read here (LocalHold, which counts as released
         // while a menu is open). On a server, the client's own report once one
         // has come in (it is menu-aware too, and arrives in step with the
-        // player's input); until then the synced input controller.
+        // player's input); until then the synced input controller. A held
+        // button the client stops repeating counts as let go: its client is
+        // gone (a disconnect), and the line goes slack rather than being
+        // reeled on into a snap.
         bool hold = false;
         if (!g_Game.IsMultiplayer()) {
             hold = LocalHold(player);
         } else if (player.m_GebReelHoldKnown) {
-            hold = player.m_GebReelHold;
+            hold = player.m_GebReelHold && g_Game.GetTime() - player.m_GebReelHoldAt <= HOLD_STALE * 1000;
         } else {
             HumanInputController input = player.GetInputController();
             if (input && input.IsUseItemButton())
@@ -546,13 +559,17 @@ class GebReelFight {
         return false;
     }
 
-    // Multiplayer client: send the button to the server when it changes, and
-    // again every HOLD_RESEND seconds in case a message was not stored.
+    // Multiplayer client: send the button to the server when it changes (a
+    // change that can't be stored this frame goes the next), and while it is
+    // held again every HOLD_RESEND seconds, which tells the server the client
+    // is still there (HOLD_STALE). A released button isn't repeated: a frame
+    // carries one such message, and vanilla needs it for inventory moves and
+    // action interrupts.
     void ClientSendHold(bool hold, float dt) {
         if (!g_Game.IsMultiplayer() || g_Game.IsServer() || m_Applied)
             return;
         m_HoldResend -= dt;
-        if (hold == m_SentHold && m_HoldResend > 0)
+        if (m_HoldReported && hold == m_SentHold && (!hold || m_HoldResend > 0))
             return;
         if (!ScriptInputUserData.CanStoreInputUserData())
             return;
@@ -561,6 +578,7 @@ class GebReelFight {
         ctx.Write(hold);
         ctx.Send();
         m_SentHold = hold;
+        m_HoldReported = true;
         m_HoldResend = HOLD_RESEND;
     }
 

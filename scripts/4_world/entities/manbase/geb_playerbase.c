@@ -13,10 +13,11 @@
 // trailer's unhitch from the car's seat.
 modded class PlayerBase {
 	// Server: the reel minigame's use button as this player's client last
-	// reported it (geb_reelfight.c, INPUT_UDT_REEL), and whether it has
-	// reported it during the current fight.
+	// reported it (geb_reelfight.c, INPUT_UDT_REEL), whether it has reported
+	// it during the current fight, and when (g_Game.GetTime, ms).
 	bool m_GebReelHold;
 	bool m_GebReelHoldKnown;
+	int m_GebReelHoldAt;
 
 	override void SetActions(out TInputActionMap InputActionMap) {
 		super.SetActions(InputActionMap);
@@ -31,6 +32,7 @@ modded class PlayerBase {
 				return false;
 			m_GebReelHold = hold;
 			m_GebReelHoldKnown = true;
+			m_GebReelHoldAt = g_Game.GetTime();
 			return true;
 		}
 		return super.OnInputUserDataProcess(userDataType, ctx);

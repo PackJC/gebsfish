@@ -22,11 +22,20 @@
 // Where a trap goes to the bottom, worked out alike on the client (the
 // hologram) and the server (the placing checks and the set itself).
 class GebDeepTrap {
-	// How far the spot on the water may be from the player's feet: across, and
-	// below them (a pier's deck stands well above the water). A trap goes over
-	// the side, not across the water.
-	static const float REACH = 3.0;
-	static const float REACH_DOWN = 3.5;
+	// How far the spot on the water may be from the player's feet, in a
+	// straight line: a little inside what "Pull up trap" reaches at the buoy
+	// (vanilla targets nothing more than 3 m from the feet), so a trap set from
+	// a pier can be pulled up from that pier. From a boat that is nearly 3 m
+	// out; from a deck 2.5 m over the water, a little over a metre. A trap goes
+	// over the side, not across the water.
+	static const float REACH = 2.8;
+	// The water may lie at most this far above the feet (a boat's floor).
+	static const float REACH_UP = 1.0;
+	// How close another trap on the bottom (its buoy, or the trap) may be. A
+	// haul brings up what lies within 2 m of its trap (GEB_CATCH_RADIUS) and a
+	// buoy finds its trap within 1 m, so traps this far apart never take each
+	// other's catch or each other.
+	static const float SPACING = 4.5;
 	// A spot counts as on the water while it is this close to the surface.
 	static const float SURFACE_TOLERANCE = 0.5;
 	// Used until the client has the server's config.
@@ -47,7 +56,7 @@ class GebDeepTrap {
 		GebDeepTrapConf settings = Settings();
 		if (!settings)
 			return GebDeepTrap.DEFAULT_MIN_DEPTH;
-		return Math.Max(settings.MinWaterDepth, 1.0);
+		return Math.Clamp(settings.MinWaterDepth, 1.0, 30.0);
 	}
 
 	// The bottom under a spot: the terrain, which runs on under the sea and
@@ -74,8 +83,9 @@ class GebDeepTrap {
 
 	// True when a trap placed at `spot` goes to the bottom: sea or pond water at
 	// least MinDepth deep, the spot on its surface with nothing over it (a boat,
-	// a pier, a player), and in reach of `player` when one is given. `ignore`
-	// and `ignoreToo` are left out of the look upward (the hologram, the trap).
+	// a pier, a player) and no other trap on the bottom near it, and in reach
+	// of `player` when one is given. `ignore` and `ignoreToo` (the hologram, the
+	// trap) are left out of the look upward and the look for other traps.
 	static bool IsDeepSpot(vector spot, Man player = null, Object ignore = null, Object ignoreToo = null) {
 		if (!GebDeepTrap.Enabled())
 			return false;
@@ -88,14 +98,45 @@ class GebDeepTrap {
 			return false;
 		if (player && !GebDeepTrap.InReach(player, surface))
 			return false;
+		if (!GebDeepTrap.HasRoom(spot, ignore, ignoreToo))
+			return false;
 		return GebDeepTrap.IsOpen(surface, ignore, ignoreToo);
 	}
 
 	static bool InReach(Man player, vector surface) {
 		vector feet = player.GetPosition();
-		float across = vector.Distance(Vector(feet[0], 0, feet[2]), Vector(surface[0], 0, surface[2]));
-		float below = feet[1] - surface[1];
-		return across <= GebDeepTrap.REACH && below <= GebDeepTrap.REACH_DOWN && below >= -1.0;
+		if (surface[1] - feet[1] > GebDeepTrap.REACH_UP)
+			return false;
+		return vector.Distance(feet, surface) <= GebDeepTrap.REACH;
+	}
+
+	// No other trap on the bottom within SPACING of the spot: no buoy on the
+	// surface there, and no trap lying on the bottom (one whose buoy is still
+	// to come back after a restart).
+	static bool HasRoom(vector spot, Object ignore = null, Object ignoreToo = null) {
+		array<Object> atSurface = new array<Object>();
+		g_Game.GetObjectsAtPosition3D(GebDeepTrap.Surface(spot), GebDeepTrap.SPACING, atSurface, null);
+		foreach (Object floating : atSurface) {
+			if (floating && floating.IsInherited(geb_TrapBuoy))
+				return false;
+		}
+		array<Object> atBottom = new array<Object>();
+		g_Game.GetObjectsAtPosition3D(GebDeepTrap.Bottom(spot), GebDeepTrap.SPACING, atBottom, null);
+		foreach (Object sunk : atBottom) {
+			if (!sunk || sunk == ignore || sunk == ignoreToo)
+				continue;
+			if (GebDeepTrap.OnBottom(Trap_FishNet.Cast(sunk)))
+				return false;
+		}
+		return true;
+	}
+
+	// A trap lying loose under at least a metre of water: one set on the
+	// bottom (vanilla never sets one under water).
+	static bool OnBottom(EntityAI trap) {
+		if (!trap || trap.GetHierarchyParent())
+			return false;
+		return g_Game.GetWaterDepth(trap.GetPosition()) >= 1.0;
 	}
 
 	// Nothing stands over the spot: a ray from 2.5 m above down to just over
@@ -175,6 +216,29 @@ modded class Trap_FishNet {
 			return true;
 		return GetHierarchyRootPlayer() != null;
 	}
+
+	// Server: a trap that comes back from the save lying on the bottom gets
+	// its buoy back if the buoy didn't come back with it (a server whose
+	// types.xml was merged before the buoy existed doesn't save buoys), so it
+	// can always be pulled up. It looks once everything saved is back, a
+	// minute in, before the buoys look for their traps.
+	override void AfterStoreLoad() {
+		super.AfterStoreLoad();
+		if (g_Game.IsServer())
+			g_Game.GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GebKeepBuoy, geb_TrapBuoy.GEB_CHECK_MS / 2, false);
+	}
+
+	override void EEDelete(EntityAI parent) {
+		if (g_Game)
+			g_Game.GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(GebKeepBuoy);
+		super.EEDelete(parent);
+	}
+
+	protected void GebKeepBuoy() {
+		if (!GebDeepTrap.Enabled() || !GebDeepTrap.OnBottom(this) || geb_TrapBuoy.GebOver(this))
+			return;
+		geb_TrapBuoy.GebSpawn(GebDeepTrap.Surface(GetPosition()), GetPosition(), GetOrientation()[0]);
+	}
 }
 
 // The buoy over a trap on the bottom (config data/tools/config.cpp; model,
@@ -220,6 +284,18 @@ class geb_TrapBuoy : Inventory_Base {
 
 	float GebDepth() {
 		return m_GebDepth;
+	}
+
+	// Server: the buoy over a trap on the bottom, if it has one.
+	static geb_TrapBuoy GebOver(EntityAI trap) {
+		array<Object> near = new array<Object>();
+		g_Game.GetObjectsAtPosition3D(GebDeepTrap.Surface(trap.GetPosition()), GEB_TRAP_RADIUS + 0.5, near, null);
+		foreach (Object obj : near) {
+			geb_TrapBuoy buoy = geb_TrapBuoy.Cast(obj);
+			if (buoy && buoy.GebFindTrap() == trap)
+				return buoy;
+		}
+		return null;
 	}
 
 	override void EEInit() {
@@ -306,12 +382,42 @@ class geb_TrapBuoy : Inventory_Base {
 		return found;
 	}
 
-	// Server: a buoy whose trap is gone (its lifetime ran out, or an admin took
-	// it) goes too. The first look comes two minutes after the server starts,
-	// when everything saved is back.
+	// Server: a buoy whose trap is gone (an admin took it) goes too. The first
+	// look comes two minutes after the server starts, when everything saved is
+	// back. While the trap is there, it and its catch last as long as the buoy:
+	// vanilla gives a trap eight hours on the ground, and no one comes by one
+	// on the bottom to keep it.
 	protected void GebCheckTrap() {
-		if (!GebFindTrap())
+		Trap_FishNet trap = GebFindTrap();
+		if (!trap) {
 			DeleteSafe();
+			return;
+		}
+		GebKeep(trap);
+		array<ItemBase> loose = GebCatch(trap);
+		foreach (ItemBase caught : loose)
+			GebKeep(caught);
+	}
+
+	protected void GebKeep(EntityAI item) {
+		float lifetime = GetLifetime();
+		if (item.GetLifetime() < lifetime)
+			item.SetLifetime(lifetime);
+	}
+
+	// Server: what lies loose round a trap on the bottom: its catch, or bait it
+	// let go when it was done.
+	protected array<ItemBase> GebCatch(Trap_FishNet trap) {
+		array<ItemBase> loose = new array<ItemBase>();
+		array<Object> near = new array<Object>();
+		g_Game.GetObjectsAtPosition3D(trap.GetPosition(), GEB_CATCH_RADIUS, near, null);
+		foreach (Object obj : near) {
+			ItemBase item = ItemBase.Cast(obj);
+			if (!item || item.GetHierarchyParent() || item.IsInherited(Trap_FishNet) || item.IsInherited(geb_TrapBuoy))
+				continue;
+			loose.Insert(item);
+		}
+		return loose;
 	}
 
 	// Server, "Pull up trap": the trap comes up into the player's hands (the
@@ -330,18 +436,11 @@ class geb_TrapBuoy : Inventory_Base {
 			return;
 		}
 
-		array<Object> near = new array<Object>();
-		g_Game.GetObjectsAtPosition3D(trap.GetPosition(), GEB_CATCH_RADIUS, near, null);
-		array<ItemBase> loose = new array<ItemBase>();
-		foreach (Object obj : near) {
-			ItemBase item = ItemBase.Cast(obj);
-			if (!item || item.GetHierarchyParent() || item.IsInherited(Trap_FishNet) || item.IsInherited(geb_TrapBuoy))
-				continue;
-			loose.Insert(item);
-		}
-
+		array<ItemBase> loose = GebCatch(trap);
 		if (trap.IsActive())
 			trap.SetInactive();
+		// Back to a trap's own lifetime once it is off the bottom.
+		trap.SetLifetime(trap.GetLifetimeMax());
 		GebBringUp(player, trap, true);
 		foreach (ItemBase caught : loose)
 			GebBringUp(player, caught, false);
@@ -376,10 +475,17 @@ modded class Hologram {
 	protected bool m_GebDeepTrap;
 
 	override void UpdateHologram(float timeslice) {
+		// Vanilla ends the placing when the item is gone or the player can't
+		// place (jumping, swimming, raised, climbing...), and ending it deletes
+		// this hologram. So nothing of it is read after super until the player
+		// is known to still have it; only what was copied out before is safe.
+		PlayerBase player = m_Player;
+		bool trap = m_Parent != null && m_Parent.IsInherited(Trap_FishNet);
 		super.UpdateHologram(timeslice);
-		// Vanilla may have just ended the placing, or holds the hologram still
-		// while the trap is being placed.
-		if (!m_Parent || !m_Parent.IsInherited(Trap_FishNet) || !m_Projection || !GetUpdatePosition() || !m_Player.IsPlacingLocal())
+		if (!trap || !player || player.GetHologramLocal() != this)
+			return;
+		// Vanilla holds the hologram still while the trap is being placed.
+		if (!m_Projection || !GetUpdatePosition())
 			return;
 		vector spot;
 		if (!GebDeepTrapAim(spot))
@@ -402,7 +508,7 @@ modded class Hologram {
 	protected bool GebDeepTrapAim(out vector spot) {
 		vector from = g_Game.GetCurrentCameraPosition();
 		vector dir = g_Game.GetCurrentCameraDirection();
-		float range = vector.Distance(from, m_Player.GetPosition()) + GebDeepTrap.REACH + GebDeepTrap.REACH_DOWN;
+		float range = vector.Distance(from, m_Player.GetPosition()) + GebDeepTrap.REACH;
 		vector point;
 		for (float along = 0.15; along <= range; along += 0.15) {
 			point = from + dir * along;
