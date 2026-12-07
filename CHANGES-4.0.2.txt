@@ -71,10 +71,3 @@ FIXED
   - Fish disappeared from fish boards stored in a car or barrel when it went through a virtual garage
     (Expansion virtual parking) or barrel virtualization. Boards in vehicles and containers now keep their
     fish; only a board a player is carrying still refuses one.
-
-
-BEFORE RELEASE
---------------
-
-  - VERSION_GEBSFISH in scripts/3_game/constants.c still says 4.0.1. Bump it to 4.0.2, or servers keep their
-    old generated types and spawnable types files.

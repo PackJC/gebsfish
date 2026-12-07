@@ -57,7 +57,7 @@
       </div>
       <div class="badges rise">
       <img alt="Workshop Subscribers" src="https://img.shields.io/steam/subscriptions/2757509117?style=flat&color=purple&label=Workshop%20Subs">
-      <img alt="Mod Version" src="https://img.shields.io/badge/Mod-v4.0.1-blue?style=flat">
+      <img alt="Mod Version" src="https://img.shields.io/badge/Mod-v4.0.2-blue?style=flat">
       <img alt="DayZ Version" src="https://img.shields.io/badge/DayZ-v1.30-teal?style=flat">
       </div>
       <div class="lineup rise" aria-hidden="true">
@@ -1099,6 +1099,8 @@ junk weight <span class="op">=</span> fishTotal <span class="op">×</span> JunkS
     <ul>
       <li><b>BanovFrost servers start, with the mod's fish</b> — BanovFrost ships Banov's <code>Banovmap.pbo</code>, whose script defines <code>BANOVMAP</code>, so gebsfish's Banov hook was compiled in there too. It names Banov's world data class, <code>BanovData</code>, which BanovFrost doesn't have (its own is <code>BanovFrostData</code>), and the server stopped at "Can't compile "World" script module!". Each map's hook now keys on that map's own scripts (<code>BanovMiscScripts</code> on Banov, <code>BanovfrostMiscScripts</code> on BanovFrost), and BanovFrost has a hook of its own. Without a hook, the mod still puts its catches back into the map's catch list once the map has set up, as on any other custom map</li>
       <li><b>The Red-bellied Piranha looks like a piranha, and both stingrays show in the inventory</b> — the piranha's model had its faces wound the wrong way round and no texture coordinates on its faces, so in game it was inside out (you saw through the near side of the fish) and drew its whole skin from one black corner of the texture. Both rays were blank in the inventory: their inventory camera sat exactly below the ray, the one direction DayZ can't aim that camera from. It now leans two degrees off, and the picture shows the ray's back with its snout to the right, like the flounder</li>
+      <li><b>The generated types are costed like vanilla's</b> — every gear item, piece of clothing, live bait and placed structure in <code>gebsfish-types.xml</code> had a <code>cost</code> of 200 where vanilla uses 100 for nearly everything, which put the mod's items ahead of vanilla loot in the economy's spawn queue. All of them are 100 now, like the fish. A server gets the new file once it updates (the file is written again when the mod's version changes), or straight away by deleting <code>profiles/Gebs/mpmissions/gebsfish-types.xml</code> and restarting</li>
+      <li><b>Fish stay on their boards through virtual parking</b> — a fish board in a car or a barrel lost its fish when the car was parked in a virtual garage (Expansion's virtual parking and the like) or the barrel was virtualized. Those systems put the car back item by item, and a board inside anything refused a fish, so the fish couldn't go back on. Now only a board a player is carrying refuses one (so picking up a fish still never mounts it on a board in your hands or backpack), and a board in a vehicle or a container gets its fish back</li>
     </ul>
   </div></details>
   <details class="faq-item"><summary>v4.0.1</summary><div class="chg">
