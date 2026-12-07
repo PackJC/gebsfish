@@ -410,7 +410,7 @@ const ITEMDETAIL = {
 },
 "geb_FishDryingRack": {
 "cat": "gear",
-"desc": "An A-frame of long sticks lashed with rope, with twine loops for six fillets. Set it up outdoors and hang raw fillets on it: dry weather dries them without a fire, faster in the wind, and rain or snow stops it. Fillets don&#x27;t spoil on the rack while they can dry. Too big for a backpack, so it is carried in the hands.",
+"desc": "An A-frame of long sticks lashed with rope, with twine loops for six fillets. Set it up outdoors and hang raw fillets on it: dry weather dries them without a fire, faster in the wind, and rain or snow stops it. Fillets don&#x27;t spoil on the rack while they can dry. It stays where it is built; to move it, take it apart into its kit and long sticks.",
 "img": "items/geb_FishDryingRack.webp",
 "name": "Fish Drying Rack"
 },

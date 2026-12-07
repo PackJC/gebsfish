@@ -55,21 +55,27 @@ modded class CatchingContextFishingRodAction : CatchingContextFishingBase {
     }
 
     // Stretches the signal-cycle targets inversely to the aggregated BiteSpeed of
-    // the current pool (lower aggregate -> longer wait). No-op (biteSpeed=1.0)
-    // when the buff is disabled, the pool is empty, or all weights resolve to
-    // zero. Safe to call repeatedly: super.InitCatchingItemData resets the cycle
-    // targets to base each cycle, so this never compounds.
+    // the current pool times GeneralSettings.BiteRateMultiplier (lower -> longer
+    // wait). Stretching the whole cycle is what makes bites rarer: a lower
+    // per-roll chance alone can't, since the chance keeps climbing past the
+    // hard target until something bites. The aggregate is 1.0 when the
+    // BiteSpeed buff is disabled, the pool is empty, or all weights resolve to
+    // zero; the multiplier applies either way. Safe to call repeatedly:
+    // super.InitCatchingItemData resets the cycle targets to base each cycle,
+    // so this never compounds.
     protected void ApplyBiteSpeedScaling() {
         float cycleTargetBefore = m_SignalCycleTarget;
         float cycleEndBefore = m_SignalCycleEndTarget;
         float biteSpeed = ComputeAggregateBiteSpeed();
-        if (biteSpeed != 1.0) {
-            m_SignalCycleTarget = m_SignalCycleTarget / biteSpeed;
-            m_SignalCycleEndTarget = m_SignalCycleEndTarget / biteSpeed;
+        float biteRate = GebGetBiteRate();
+        float stretch = biteSpeed * biteRate;
+        if (stretch != 1.0) {
+            m_SignalCycleTarget = m_SignalCycleTarget / stretch;
+            m_SignalCycleEndTarget = m_SignalCycleEndTarget / stretch;
         }
 
         if (GetDebugLogLevel() >= 1) {
-            GebsfishLogger.Debug("Cycle scaled by BiteSpeed=" + biteSpeed + ": cycleTarget " + cycleTargetBefore + "->" + m_SignalCycleTarget + ", cycleEnd " + cycleEndBefore + "->" + m_SignalCycleEndTarget, "InitCatchingItemData");
+            GebsfishLogger.Debug("Cycle scaled by BiteSpeed=" + biteSpeed + " x BiteRateMultiplier=" + biteRate + ": cycleTarget " + cycleTargetBefore + "->" + m_SignalCycleTarget + ", cycleEnd " + cycleEndBefore + "->" + m_SignalCycleEndTarget, "InitCatchingItemData");
         }
 
         if (GetDebugLogLevel() == ELEVATED_DEBUG) {
@@ -1154,6 +1160,63 @@ modded class CatchingContextFishingRodAction : CatchingContextFishingBase {
         }
         TryHookLoss();
         TryBaitLoss();
+    }
+
+    // ---- reel-in minigame (geb_reelfight.c) -------------------------------
+
+    // What is on the line: the yield picked for this cast at its start
+    // (GenerateResult), the same on the client and the server.
+    string GebGetCatchType() {
+        if (!m_Result)
+            return "";
+        return m_Result.GebGetYieldType();
+    }
+
+    // A snapped line: the hook or lure on the rod is lost, with any bait on
+    // it (RemoveItemSafe deletes the hook's bait first), and the rod takes the
+    // usual wear of a bite plus extraRodDamage. Runs on the client and the
+    // server at the same simulation step, like vanilla's own hook loss; the
+    // damage, like vanilla's, only where health can change (the server, or
+    // offline).
+    void GebOnLineSnapped(float extraRodDamage) {
+        EntityAI hook;
+        if (m_MainItem)
+            hook = m_MainItem.FindAttachmentBySlotName("Hook");
+        string hookType = "<none>";
+        if (hook)
+            hookType = hook.GetType();
+
+        TryDamageItems();
+        if (m_Bait && !m_Bait.IsSetForDeletion() && m_Bait.GetHierarchyParent() != hook)
+            RemoveItemSafe(m_Bait);
+        if (hook && !hook.IsSetForDeletion())
+            RemoveItemSafe(hook);
+
+        if (m_MainItem && extraRodDamage > 0 && (!g_Game.IsMultiplayer() || g_Game.IsDedicatedServer()))
+            m_MainItem.AddHealth(-extraRodDamage);
+
+        if (GetDebugLogLevel())
+            GebsfishLogger.Debug("Line snapped: lost hook " + hookType + " and its bait; extra rod damage " + extraRodDamage.ToString() + ".", "ReelFight");
+    }
+
+    // The same loss on the server alone, for a snap whose juncture never came
+    // back (ActionFishingNew.GebSettleUnappliedFight). The items are deleted
+    // outright: DeleteSafe would wait for the client to confirm.
+    void GebOnLineSnappedServer(float extraRodDamage) {
+        if (!g_Game.IsServer() || !m_MainItem)
+            return;
+        TryDamageItems();
+        EntityAI hook = m_MainItem.FindAttachmentBySlotName("Hook");
+        if (m_Bait && m_Bait.GetHierarchyParent() != hook)
+            m_Bait.Delete();
+        if (hook) {
+            EntityAI hookBait = hook.FindAttachmentBySlotName("Bait");
+            if (hookBait)
+                hookBait.Delete();
+            hook.Delete();
+        }
+        if (extraRodDamage > 0)
+            m_MainItem.AddHealth(-extraRodDamage);
     }
 
     override void OnSignalPass() {

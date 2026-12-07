@@ -20,9 +20,13 @@
 // layout): its loot box turned the way the proxy turns it, then set on the shelf,
 // hung from the peg or laid against the panel. A medium tackle box sits on the
 // shelf as a large one does, and any backpack hangs flat against the side.
-class geb_FishingLocker : DeployableContainer_Base {
+//
+// All of that lives in geb_Locker_Base, the lockers' base (config class of the
+// same name in data/locker/config.cpp); geb_FishingLocker, at the bottom, is the
+// one built on it so far.
+class geb_Locker_Base : DeployableContainer_Base {
 
-	void geb_FishingLocker() {
+	void geb_Locker_Base() {
 		// Where vanilla spreads the contents when the locker is ruined
 		// (DeployableContainer_Base.EEHealthLevelChanged): half the footprint,
 		// and in y a height offset rather than a half extent.
@@ -154,3 +158,8 @@ class geb_FishingLocker : DeployableContainer_Base {
 		return lo != hi;
 	}
 }
+
+// The Fishing Locker: geb_Locker_Base as it is. Kept as its own script class so
+// code can still cast to it, and so a later locker can differ without touching
+// this one.
+class geb_FishingLocker : geb_Locker_Base {};

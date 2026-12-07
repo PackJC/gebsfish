@@ -144,10 +144,13 @@ class gebsfishTypes {
         // spawn, so repair kits would come with random uses left. Lifetime
         // is 4 hours untouched, vanilla's for fishing rods, knives and most
         // tools; at 2 hours a stocked cooler or tackle box left outside a
-        // base vanished with everything in it.
+        // base vanished with everything in it. Cost is 100 here and in every
+        // row below, vanilla's for nearly every item: it is the item's place
+        // in the economy's spawn queue, and the 200 the gear and structures
+        // had put the mod's items ahead of vanilla loot.
         FPrintln(file, "    <!-- Gear Items -->");
         foreach (GebXmlTypeEntry gearEntry : gearItems) {
-            WriteType(file, gearEntry.Name, gearEntry.Nominal, 14400, 0, gearEntry.Min, -1, -1, 200, gearEntry.Category, true, false);
+            WriteType(file, gearEntry.Name, gearEntry.Nominal, 14400, 0, gearEntry.Min, -1, -1, 100, gearEntry.Category, true, false);
         }
 
         // Live insect bait comes from digging (and inside bug containers via
@@ -157,19 +160,20 @@ class gebsfishTypes {
         TStringArray liveBait = {"geb_GrassHopper", "geb_FieldCricket", "geb_GrubWorm"};
         FPrintln(file, "    <!-- Live bait (dug, not looted) -->");
         foreach (string bait : liveBait) {
-            WriteType(file, bait, 0, 7200, 0, 0, -1, -1, 200, "tools", false, true);
+            WriteType(file, bait, 0, 7200, 0, 0, -1, -1, 100, "tools", false, true);
         }
 
         // The fish mounts, the Fish Drying Rack, the Fishing Locker and the Fish Tank Stand are placed structures, not pocket loot: crafted with
         // nominal 0 like vanilla's WoodenCrate, and the tent/barrel lifetime
         // (45 days untouched) instead of the 4-hour gear lifetime, so wall
         // trophies persist like any base fixture and abandoned ones decay
-        // away on the same schedule as tents. The drying rack's kit too: it
-        // lies on the ground while its long sticks go in.
+        // away on the same schedule as tents. The drying rack's kit and the site
+        // it leaves where it is placed too: the site stands while its long
+        // sticks go in.
         FPrintln(file, "    <!-- Placed structures -->");
-        TStringArray mounts = {"geb_WoodenFishMount", "geb_MediumFishMount", "geb_LargeFishMount", "geb_FishDryingRack", "geb_FishDryingRackKit", "geb_FishingLocker", "geb_FishTankStand"};
+        TStringArray mounts = {"geb_WoodenFishMount", "geb_MediumFishMount", "geb_LargeFishMount", "geb_FishDryingRack", "geb_FishDryingRackKit", "geb_FishDryingRackSite", "geb_FishingLocker", "geb_FishTankStand"};
         foreach (string mount : mounts) {
-            WriteType(file, mount, 0, 3888000, 0, 0, -1, -1, 200, "tools", false, true);
+            WriteType(file, mount, 0, 3888000, 0, 0, -1, -1, 100, "tools", false, true);
         }
         // The Fish Tank is placed the same way but comes from traders and admins
         // (or, rarely, a treasure catch), never a recipe: nominal 0 / min 0 so the
@@ -177,8 +181,13 @@ class gebsfishTypes {
         // crafted=0, and the structures' lifetime. Its stand is crafted (above).
         TStringArray traderOnly = {"geb_FishTank"};
         foreach (string traderItem : traderOnly) {
-            WriteType(file, traderItem, 0, 3888000, 0, 0, -1, -1, 200, "tools", false, false);
+            WriteType(file, traderItem, 0, 3888000, 0, 0, -1, -1, 100, "tools", false, false);
         }
+        // The buoy over a Fish Net Trap set on the bottom in deep water: made only
+        // by placing the trap there, never spawned, crafted or carried. Listed so
+        // the economy keeps it, with the structures' lifetime; it goes on its own
+        // once its trap is gone (geb_trapbuoy.c).
+        WriteType(file, "geb_TrapBuoy", 0, 3888000, 0, 0, -1, -1, 100, "tools", false, false);
     }
 
     protected void InsertGearBatch(array<ref GebXmlTypeEntry> gearItems, TStringArray names, int nominal, int min, string category = "tools") {

@@ -22,9 +22,13 @@
 // snow they decay as usual. Progress is kept per slot through restarts and
 // starts over when a fillet is taken off.
 //
-// The rack is assembled on the ground where its kit lies (geb_FishDryingRackKit,
-// below) and stays there: once built it can't be picked up, carried or put in
-// any inventory (Cole, 2026-10-14), so lay the kit where the rack should stand.
+// The rack is set up like vanilla's shelter: its kit (geb_FishDryingRackKit,
+// below) is placed with the hologram, which shows the rack itself; the kit
+// becomes a site staked out where the rack will stand (geb_FishDryingRackSite),
+// the site takes six long sticks, and "Assemble drying rack" builds the rack in
+// its place (Cole, 2026-10-29). Once built it stays there: it can't be picked
+// up, carried or put in any inventory (Cole, 2026-10-14). Dismantled, it turns
+// back into the kit and its sticks (GebDismantle).
 class geb_FishDryingRack : ItemBase {
 
 	static const int GEB_DRY_SLOTS = 6;
@@ -308,7 +312,9 @@ class geb_FishDryingRack : ItemBase {
 
 	// A built rack stays where it was assembled: no "Pick up", no dragging it
 	// into hands or any inventory. (It used to be carried and placed with
-	// vanilla's hologram; the kit took over its placing.)
+	// vanilla's hologram; the kit took over its placing.) To move it, take it
+	// apart: "Dismantle drying rack" (GebActionDismantleDryingRack) gives back
+	// its kit and its six long sticks, as vanilla's shelters give back theirs.
 	override bool CanPutIntoHands(EntityAI parent) {
 		return false;
 	}
@@ -316,20 +322,145 @@ class geb_FishDryingRack : ItemBase {
 	override bool CanPutInCargo(EntityAI parent) {
 		return false;
 	}
+
+	override void SetActions() {
+		super.SetActions();
+		AddAction(GebActionDismantleDryingRack);
+	}
+
+	// Server: the fillets drop round the rack, the kit lies where it stood,
+	// turned its way, and the six long sticks fall beside it, all in the rack's
+	// condition; then the rack is gone.
+	void GebDismantle(PlayerBase player) {
+		if (!g_Game.IsServer() || GetHierarchyParent())
+			return;
+		// half the rack's footprint (its geometry is 1.44 x 0.88 m), flat
+		MiscGameplayFunctions.DropAllItemsInInventoryInBounds(this, Vector(0.6, 0.15, 0.35));
+
+		vector at = GetPosition();
+		vector turn = GetOrientation();
+		float condition = GetHealth01("", "");
+		ItemBase kit = ItemBase.Cast(g_Game.CreateObjectEx("geb_FishDryingRackKit", at, ECE_PLACE_ON_SURFACE));
+		if (kit) {
+			kit.SetOrientation(Vector(turn[0], 0, 0));
+			kit.SetHealth01("", "", condition);
+		}
+
+		int sticks = geb_FishDryingRackKit.GEB_KIT_STICKS;
+		float stickHealth = condition * MiscGameplayFunctions.GetTypeMaxGlobalHealth("LongWoodenStick");
+		if (player) {
+			vector head;
+			MiscGameplayFunctions.GetHeadBonePos(player, head);
+			MiscGameplayFunctions.CreateItemBasePilesDispersed("LongWoodenStick", head, at, UAItemsSpreadRadius.NARROW, sticks, stickHealth, player);
+		} else {
+			MiscGameplayFunctions.CreateItemBasePiles("LongWoodenStick", at, sticks, stickHealth, true);
+		}
+		DeleteSafe();
+	}
 }
 
-// The Fish Drying Rack Kit: a long stick and a rope (CraftDryingRack). Long
-// sticks don't stack in DayZ 1.30 (varStackMax 1) outside a slot that allows it,
-// so the rack's other six go into the kit's GebDryingRackSticks slot (stackMax 6,
-// data/tools/config.cpp), one at a time, with the kit lying on the ground, the
-// way a shelter's frame takes its sticks. With all six in, "Assemble drying
-// rack" (GebActionAssembleDryingRack) turns the kit and its sticks into the rack
-// where the kit lies.
+// The Fish Drying Rack Kit: four stakes cut from a long stick, bundled with a
+// rope (CraftDryingRack; data/tools/fishdryingrackkit.p3d, built by
+// tools/dryrack). Placed the way vanilla's Shelter Kit is: in the hands,
+// "Place", and the hologram is the rack itself (config
+// geb_FishDryingRackKitPlacing), so the player sees where and which way it
+// will stand. Placed, the kit becomes the site (geb_FishDryingRackSite, below)
+// and is gone.
 class geb_FishDryingRackKit : ItemBase {
 
+	// Long sticks the rack takes besides the kit's own.
 	static const int GEB_KIT_STICKS = 6;
 
-	// Long sticks in the kit's slot, 0 to GEB_KIT_STICKS.
+	// Vanilla's kit placing: the hologram is "<kit>Placing", the kit stays in
+	// the hands through the placing animation, and the deploy action deletes
+	// it when it ends (ActionDeployObject, KitBase).
+	override bool IsBasebuildingKit() {
+		return true;
+	}
+
+	override bool IsDeployable() {
+		return true;
+	}
+
+	// The sticks go into the site now. The slot stays in the config only so
+	// kits saved before 4.0.2 load with their sticks (GebReleaseSticks).
+	override bool CanReceiveAttachment(EntityAI attachment, int slotId) {
+		return false;
+	}
+
+	override bool CanDisplayAttachmentSlot(int slot_id) {
+		return false;
+	}
+
+	override void AfterStoreLoad() {
+		super.AfterStoreLoad();
+		if (g_Game.IsServer())
+			g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).Call(GebReleaseSticks);
+	}
+
+	// Server: a kit from before 4.0.2 that still holds sticks lets them go
+	// where it lies, one long stick each, in their condition.
+	protected void GebReleaseSticks() {
+		if (!GetInventory())
+			return;
+		ItemBase sticks = ItemBase.Cast(GetInventory().FindAttachment(InventorySlots.GetSlotIdFromString("GebDryingRackSticks")));
+		if (!sticks)
+			return;
+		int count = Math.Max(sticks.GetQuantity(), 1);
+		float health = sticks.GetHealth("", "");
+		vector at = GetPosition();
+		sticks.DeleteSafe();
+		MiscGameplayFunctions.CreateItemBasePiles("LongWoodenStick", at, count, health, true);
+	}
+
+	// Server: the site where the rack will stand, in the kit's condition, level
+	// and turned as the hologram was. The kit itself goes when the deploy action
+	// ends, as vanilla's Shelter Kit does.
+	override void OnPlacementComplete(Man player, vector position = "0 0 0", vector orientation = "0 0 0") {
+		super.OnPlacementComplete(player, position, orientation);
+		if (!g_Game.IsServer())
+			return;
+		geb_FishDryingRackSite site = geb_FishDryingRackSite.Cast(g_Game.CreateObjectEx("geb_FishDryingRackSite", position, ECE_PLACE_ON_SURFACE));
+		if (!site)
+			return;
+		site.SetPosition(position);
+		site.SetOrientation(Vector(orientation[0], 0, 0));
+		site.SetHealth01("", "", GetHealth01("", ""));
+	}
+
+	override string GetPlaceSoundset() {
+		return "Shelter_Site_Build_Start_SoundSet";
+	}
+
+	override string GetLoopDeploySoundset() {
+		return "Shelter_Site_Build_Loop_SoundSet";
+	}
+
+	override string GetDeploySoundset() {
+		return "Shelter_Site_Build_Finish_SoundSet";
+	}
+
+	override void SetActions() {
+		super.SetActions();
+		AddAction(ActionTogglePlaceObject);
+		AddAction(ActionDeployObject);
+	}
+}
+
+// The Fish Drying Rack Site: a placed kit, staked out where the rack will
+// stand (data/tools/fishdryingracksite.p3d, built by tools/dryrack, in the
+// rack's own frame): its stakes where the rack's legs go, twine round them,
+// the rope coiled at one end. Long sticks don't stack in DayZ 1.30 (varStackMax
+// 1) outside a slot that allows it, so the six go into the site's
+// GebDryingRackSticks slot (stackMax 6, data/tools/config.cpp) one at a time,
+// the way a shelter site takes its sticks, and each lies inside the stakes as
+// it goes in (Model.cfg fishdryingracksite, stick_1-6). With all six in,
+// "Assemble drying rack" (GebActionAssembleDryingRack) builds the rack in the
+// site's place, turned its way. The site never goes into hands; "Pack up
+// drying rack site" (GebActionPackUpDryingRackSite) gives the kit back and lets
+// the sticks go.
+class geb_FishDryingRackSite : ItemBase {
+
 	int GebStickCount() {
 		if (!GetInventory())
 			return 0;
@@ -340,34 +471,62 @@ class geb_FishDryingRackKit : ItemBase {
 		return count;
 	}
 
-	// Ready to assemble: lying in the world, not ruined, all six sticks in.
+	// Ready to assemble: standing in the world, not ruined, all six sticks in.
 	bool GebCanAssemble() {
-		return !GetHierarchyParent() && !IsRuined() && GebStickCount() >= GEB_KIT_STICKS;
+		return !GetHierarchyParent() && !IsRuined() && GebStickCount() >= geb_FishDryingRackKit.GEB_KIT_STICKS;
 	}
 
-	// Sticks go in only while the kit lies on the ground ...
-	override bool CanReceiveAttachment(EntityAI attachment, int slotId) {
-		if (!super.CanReceiveAttachment(attachment, slotId))
-			return false;
-		return !GetHierarchyParent();
+	override void EEInit() {
+		super.EEInit();
+		GebShowSticks();
 	}
 
-	// ... and a kit holding sticks stays there: six 1x8 long sticks must not
-	// travel as one 1x5 kit in a backpack.
-	override bool CanPutInCargo(EntityAI parent) {
-		if (!super.CanPutInCargo(parent))
-			return false;
-		return GebStickCount() == 0;
+	override void AfterStoreLoad() {
+		super.AfterStoreLoad();
+		GebShowSticks();
+	}
+
+	override void EEItemAttached(EntityAI item, string slot_name) {
+		super.EEItemAttached(item, slot_name);
+		GebShowSticks();
+	}
+
+	override void EEItemDetached(EntityAI item, string slot_name) {
+		super.EEItemDetached(item, slot_name);
+		GebShowSticks();
+	}
+
+	// Server: one stick lying in the site for each in its slot (the phases
+	// reach every client). Also called when a stick joins the stack already
+	// there (LongWoodenStick.OnQuantityChanged, below).
+	void GebShowSticks() {
+		if (!g_Game.IsServer())
+			return;
+		int count = GebStickCount();
+		for (int i = 1; i <= geb_FishDryingRackKit.GEB_KIT_STICKS; i++) {
+			float hidden = 1;
+			if (i <= count)
+				hidden = 0;
+			SetAnimationPhase("stick_" + i.ToString(), hidden);
+		}
 	}
 
 	override bool CanPutIntoHands(EntityAI parent) {
-		if (!super.CanPutIntoHands(parent))
-			return false;
-		return GebStickCount() == 0;
+		return false;
 	}
 
-	// Server: the rack takes the kit's place, upright and turned the kit's way;
-	// the kit and its sticks are used up.
+	override bool CanPutInCargo(EntityAI parent) {
+		return false;
+	}
+
+	override void SetActions() {
+		super.SetActions();
+		AddAction(GebActionAssembleDryingRack);
+		AddAction(GebActionPackUpDryingRackSite);
+	}
+
+	// Server: the rack takes the site's place, upright and turned its way; the
+	// site and its sticks are used up.
 	void GebAssemble() {
 		if (!g_Game.IsServer() || !GebCanAssemble())
 			return;
@@ -376,12 +535,54 @@ class geb_FishDryingRackKit : ItemBase {
 		EntityAI rack = EntityAI.Cast(g_Game.CreateObjectEx("geb_FishDryingRack", at, ECE_PLACE_ON_SURFACE));
 		if (!rack)
 			return;
+		rack.SetPosition(at);
 		rack.SetOrientation(Vector(turn[0], 0, 0));
 		DeleteSafe();
 	}
 
-	override void SetActions() {
-		super.SetActions();
-		AddAction(GebActionAssembleDryingRack);
+	// Server: the kit comes back into the player's hands (the action asks for
+	// empty ones; on the ground if they can't take it), in the site's
+	// condition, and the sticks in the site fall beside it, one long stick each.
+	void GebPackUp(PlayerBase player) {
+		if (!g_Game.IsServer())
+			return;
+		vector at = GetPosition();
+		float condition = GetHealth01("", "");
+		ItemBase sticks = ItemBase.Cast(GetInventory().FindAttachment(InventorySlots.GetSlotIdFromString("GebDryingRackSticks")));
+		int count = 0;
+		float stickHealth = 0;
+		if (sticks) {
+			count = Math.Max(sticks.GetQuantity(), 1);
+			stickHealth = sticks.GetHealth("", "");
+			sticks.DeleteSafe();
+		}
+		EntityAI kit;
+		if (player && !player.GetHumanInventory().GetEntityInHands())
+			kit = player.GetHumanInventory().CreateInHands("geb_FishDryingRackKit");
+		if (!kit)
+			kit = EntityAI.Cast(g_Game.CreateObjectEx("geb_FishDryingRackKit", at, ECE_PLACE_ON_SURFACE));
+		if (kit)
+			kit.SetHealth01("", "", condition);
+		if (count > 0) {
+			if (player) {
+				vector head;
+				MiscGameplayFunctions.GetHeadBonePos(player, head);
+				MiscGameplayFunctions.CreateItemBasePilesDispersed("LongWoodenStick", head, at, UAItemsSpreadRadius.NARROW, count, stickHealth, player);
+			} else {
+				MiscGameplayFunctions.CreateItemBasePiles("LongWoodenStick", at, count, stickHealth, true);
+			}
+		}
+		DeleteSafe();
+	}
+}
+
+// A long stick added to the stack already in a site's slot changes the
+// stack's quantity rather than attaching anything: the site shows it too.
+modded class LongWoodenStick {
+	override void OnQuantityChanged(float delta) {
+		super.OnQuantityChanged(delta);
+		geb_FishDryingRackSite site = geb_FishDryingRackSite.Cast(GetHierarchyParent());
+		if (site)
+			site.GebShowSticks();
 	}
 }

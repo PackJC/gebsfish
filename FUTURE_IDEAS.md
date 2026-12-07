@@ -119,6 +119,10 @@ of the point in `GebFishingSnapshot`; nothing new goes over the network.
   Server-only. Trotline: same class with bit `1<<5`. Gives the 17
   bait-category-less shellfish (MAYBE #3) their own loop; pairs with the jon
   boat.
+- Setting it out at sea is there already: since 4.0.2 a Fish Net Trap placed
+  on deep water goes to the bottom with a buoy over it (geb_trapbuoy.c:
+  GebDeepTrap, geb_TrapBuoy, the Hologram changes). A crab pot can take the
+  same placing and buoy by widening their Trap_FishNet checks to it.
 
 ### F17. Jon boat trolling kit (L, art: rod-holder proxies, live-well model)
 - Two rods in stern holders, troll slowly; a strike sounds a clicker and the

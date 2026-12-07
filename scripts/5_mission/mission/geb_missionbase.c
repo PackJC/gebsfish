@@ -41,6 +41,8 @@ modded class MissionBase {
 	override void OnInit() {
 		super.OnInit();
 		GebRepairYieldBank();
+		// The reel minigame's server -> client messages (geb_reelfight.c).
+		GebReelNet.Register();
 	}
 
 	void GebOnConfigReceived() {
@@ -50,6 +52,10 @@ modded class MissionBase {
 
 	void ~MissionBase() {
 		GebGetConfigReadyInvoker().Remove(GebOnConfigReceived);
+		// The reel minigame's HUD and the catches' flights belong to this
+		// mission's screen.
+		GebReelHud.Destroy();
+		GebCatchFlights.Destroy();
 		if (g_GebYieldBank == s_GebInitializedBank) {
 			g_GebYieldBank = null;
 			// A multiplayer client's config ends with its game. The main menu

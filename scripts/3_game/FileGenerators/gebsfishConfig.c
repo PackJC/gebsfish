@@ -62,6 +62,11 @@ class GebFishConf {
 // write failed.
 const string GEB_CONFIG_DIR = "$profile:Gebs";
 
+// The GeneralSettings.BiteRateMultiplier range used: below 0.05 a bite would
+// take hours, and 0 must never switch rod fishing off by accident.
+const float GEB_BITE_RATE_MIN = 0.05;
+const float GEB_BITE_RATE_MAX = 5.0;
+
 static void GebMakeConfigDir() {
     if (!FileExist(GEB_CONFIG_DIR))
         MakeDirectory(GEB_CONFIG_DIR);
@@ -366,6 +371,12 @@ class GebGeneralConfig {
     ref GebDryingRackConf                DryingRackSettings;
     string BoatTrailerSettingsInfo = "Boat Trailer: which cars may tow it (TowVehicles; its own *Info inside).";
     ref GebBoatTrailerConf               BoatTrailerSettings;
+    string ReelMinigameSettingsInfo = "Reel-in minigame: once a fish is hooked the player fights it with the use button, watching reel progress and line tension; a snapped line loses the fish, the hook or lure and the bait (each field inside has its own *Info).";
+    ref GebReelMinigameConf              ReelMinigameSettings;
+    string CatchLandingSettingsInfo = "Fresh catches: a fish landed with a rod flies out of the water to the angler's feet and flops there for a while (each field inside has its own *Info).";
+    ref GebCatchLandingConf              CatchLandingSettings;
+    string DeepTrapSettingsInfo = "Fish Net Traps on the bottom: placed on deep water from a boat or a pier, a Fish Net Trap goes to the bottom with a buoy over it, and Pull up trap at the buoy brings it up with its catch (each field inside has its own *Info).";
+    ref GebDeepTrapConf                  DeepTrapSettings;
 
     private const static string PATH = "$profile:Gebs/general.json";
 
@@ -416,6 +427,9 @@ class GebGeneralConfig {
         n += GebRefreshInfo(WeatherSettings, new GebWeatherConf());
         n += GebRefreshInfo(DryingRackSettings, new GebDryingRackConf());
         n += GebRefreshInfo(BoatTrailerSettings, new GebBoatTrailerConf());
+        n += GebRefreshInfo(ReelMinigameSettings, new GebReelMinigameConf());
+        n += GebRefreshInfo(CatchLandingSettings, new GebCatchLandingConf());
+        n += GebRefreshInfo(DeepTrapSettings, new GebDeepTrapConf());
         if (HookFromFishCatches) {
             GebHookFromFishEntry freshHook = new GebHookFromFishEntry();
             foreach (GebHookFromFishEntry hook : HookFromFishCatches)
@@ -481,6 +495,11 @@ class GebGeneralConfig {
         if (!WeatherSettings || !file.Has("WeatherSettings"))   { WeatherSettings = new GebWeatherConf;      changed = true; }
         if (!TreasureSettings || !file.Has("TreasureSettings")) { TreasureSettings = new GebTreasureConf;    changed = true; }
         if (!DryingRackSettings || !file.Has("DryingRackSettings")) { DryingRackSettings = new GebDryingRackConf; changed = true; }
+        // The reel minigame came in 4.0.2: a server whose general.json predates
+        // it gets the section with its defaults (the minigame on).
+        if (!ReelMinigameSettings || !file.Has("ReelMinigameSettings")) { ReelMinigameSettings = new GebReelMinigameConf; changed = true; }
+        if (!CatchLandingSettings || !file.Has("CatchLandingSettings")) { CatchLandingSettings = new GebCatchLandingConf; changed = true; }
+        if (!DeepTrapSettings || !file.Has("DeepTrapSettings")) { DeepTrapSettings = new GebDeepTrapConf; changed = true; }
         // The tow list is seeded only when the file lacks it, so an admin's
         // list stays as written (an empty one lets any car tow).
         if (!BoatTrailerSettings || !file.Has("BoatTrailerSettings")) {
@@ -519,6 +538,16 @@ class GebGeneralConfig {
         }
         if (TreasureSettings && !file.Has("TreasureSettings.RodCatchesToRuin")) {
             TreasureSettings.RodCatchesToRuin = 3;
+            changed = true;
+        }
+        if (ReelMinigameSettings && !file.Has("ReelMinigameSettings.ReelMinigameAdrenalineEnable")) {
+            ReelMinigameSettings.ReelMinigameAdrenalineEnable = true;
+            changed = true;
+        }
+        // Left at the loader's 0, a file without it would be clamped to the
+        // slowest bite rate; 1.0 leaves fishing as it was.
+        if (GeneralSettings && !file.Has("GeneralSettings.BiteRateMultiplier")) {
+            GeneralSettings.BiteRateMultiplier = 1.0;
             changed = true;
         }
         // A per-action section that is entirely missing (fresh key never
@@ -702,6 +731,9 @@ class GebGeneralConfig {
         DryingRackSettings = new GebDryingRackConf;
         BoatTrailerSettings = new GebBoatTrailerConf;
         SeedDefaultTowVehicles();
+        ReelMinigameSettings = new GebReelMinigameConf;
+        CatchLandingSettings = new GebCatchLandingConf;
+        DeepTrapSettings = new GebDeepTrapConf;
         BambooFishingNetSettings = new GebBambooFishingNetConf;
         SpearFishingSettings = new GebSpearFishingConf;
         DigBugsSettings = new GebDigBugsConf;
@@ -1659,6 +1691,10 @@ class gebsfishConfig {
         }
         GebValidateFishConfig(Fish);
         GebValidateRows(this);
+        // Clamped here, on the server, so the value sent to clients is the one
+        // the server fishes with: the bite timing runs on both in lockstep.
+        if (General && General.GeneralSettings)
+            General.GeneralSettings.BiteRateMultiplier = GebValidateNumber(General.GeneralSettings.BiteRateMultiplier, GEB_BITE_RATE_MIN, GEB_BITE_RATE_MAX, "general.json/GeneralSettings/BiteRateMultiplier");
     }
 }
 
@@ -1695,6 +1731,18 @@ static int GebGetDebugLevel() {
     return lvl;
 }
 
+// GeneralSettings.BiteRateMultiplier, kept to the range the config load clamps
+// it to (GEB_BITE_RATE_MIN..MAX); 1.0 with no config. The rod's bite wait and
+// junk's bite chance both read it.
+static float GebGetBiteRate() {
+    if (!m_gebsConfig || !m_gebsConfig.General || !m_gebsConfig.General.GeneralSettings)
+        return 1.0;
+    float rate = m_gebsConfig.General.GeneralSettings.BiteRateMultiplier;
+    if (!(rate >= GEB_BITE_RATE_MIN))
+        return GEB_BITE_RATE_MIN;
+    return Math.Min(rate, GEB_BITE_RATE_MAX);
+}
+
 //general settings config data
 class GebGenSetConf {
     string DebugInfo = "Debug log level for the logs in $profile:Gebs/logs. 0 = off: no log file at all (warnings, errors and notes about changes to your files still go to the server RPT), 1 = standard (per cast: date, hour, rain, water temperature, the species in the pool, the fish picked, the BiteSpeed aggregate and any multiplier clamp), 2 = elevated (adds the pool table, the per-fish BiteSpeed table and the bite chance on every tick). Set to 1 when tuning fishing config; 2 only when reproducing a specific bug since it is very chatty.";
@@ -1708,6 +1756,8 @@ class GebGenSetConf {
     string HookFromFishInfo = "When filleting a fish, there is a chance to recover a damaged hook 'stuck in the fish'. The roll happens once per fillet action (each time you fillet a fish), not once per fillet meat produced -- a fish that yields several fillets still only rolls once. HookFromFishEnable toggles the feature, HookFromFishChance is the probability per fillet action (default 0.004 = ~1/250). The pool of possible hooks (and the health-level range each spawns at) lives in the top-level HookFromFishCatches array so admins can add lures or other hook variants and weight them. Set Weight to 0 to disable an entry without deleting it; set MinHealthLevel/MaxHealthLevel both to 3 for a fixed Badly Damaged hook, or 3/4 for a random Badly Damaged or Ruined.";
     bool HookFromFishEnable = 1;
     float HookFromFishChance = 0.004;
+    string BiteRateMultiplierInfo = "How long a fishing rod waits for a bite, for every fish. 1.0 (default) changes nothing. Lower makes bites rarer: 0.5 doubles the wait, 0.25 makes it four times as long, 0.1 ten times. Higher makes them quicker: 2.0 halves the wait. It stretches the whole wait, so a low value really does make bites rare; the Dawn/Day/Dusk/NightCatchMultiplier settings in WeatherSettings only change the odds of each try, so a bite still comes soon after the usual wait. It stacks with each fish's BiteSpeed in fish.json, works with WeatherSettings.BiteSpeedEnable on or off, and slows junk the same way. Rods only: the spear, the bamboo net and traps have their own settings. Values from 0.05 to 5 are used.";
+    float BiteRateMultiplier = 1.0;
 };
 
 class GebRecipeToggleConf {
@@ -1838,6 +1888,59 @@ class GebDryingRackConf {
     float StallThreshold = 0.2;
     string WindScaleInfo = "How much wind speeds up drying: at the map's strongest wind a fillet dries (1 + WindScale) times as fast, at half that wind (1 + WindScale / 2) times, and so on. 0 = wind makes no difference. Default 1: the strongest wind halves the drying time.";
     float WindScale = 1.0;
+}
+
+// Fish Net Traps set on the bottom in deep water (scripts/4_world/entities/
+// itembase/gear/geb_trapbuoy.c): placed on water at least MinWaterDepth deep,
+// a trap goes to the bottom and a buoy floats over it.
+class GebDeepTrapConf {
+    string EnableInfo = "1 (default): a Fish Net Trap placed on deep water (standing on a boat or a pier, with the usual Place action) goes to the bottom under the spot and fishes there, and a buoy floats on the surface over it. Pull up trap at the buoy, with empty hands, brings the trap up into the hands and its catch into the inventory. 0: traps place only where vanilla allows, in shallow water.";
+    bool Enable = 1;
+    string MinWaterDepthInfo = "Metres of water, from the surface to the bottom at the spot aimed at, that a trap needs to go to the bottom (default 5, at least 1). In shallower water it places as it always has.";
+    float MinWaterDepth = 5.0;
+}
+
+// Reel-in minigame (scripts/4_world/systems/reelfight): once a fish is hooked,
+// the player fights it with the use button instead of vanilla's instant
+// result. The server runs the fight (GebReelFight); the client draws a small
+// HUD (GebReelHud). Values are clamped where they are read (GebReelSettings).
+// Every string here stays well under the JSON reader's 1023-byte limit (see
+// GebFishConfig.SpeciesInfo).
+class GebReelMinigameConf {
+    string ReelMinigameEnableInfo = "Reel-in minigame. 1 (default): once a fish is hooked (the player releases the use button during the bite, as before), the player fights it: HOLD the use button (left mouse) to reel in, RELEASE to ease the line tension. The server runs the fight and a small HUD shows reel progress and tension; the catch only comes up while the tension is in the green. Land the fish and the catch comes up as before; keep the tension in the red SNAP! zone too long and the line breaks (the fish, the hook or lure and the bait are lost, and the rod takes extra damage). 0: vanilla's instant result when the hook is set, exactly as before.";
+    bool ReelMinigameEnable = 1;
+    string ReelMinigameDifficultyInfo = "How fast line tension climbs while reeling and how hard a fish's runs pull on the line: 1.0 = default, 0.7 = forgiving, 1.5 = hard. Values from 0.2 to 3 are used.";
+    float ReelMinigameDifficulty = 1.0;
+    string ReelMinigameFishStrengthInfo = "Scales every fish's strength. Strength comes from the hooked catch's full weight (a 0.4 kg bluegill is easy, a 23 kg pike is a real fight; sharks, marlin, sailfish and sturgeon are the hardest) and sets how hard it pulls, how long its runs last and how long it takes to land. 1.0 = default; lower makes every fish easier, higher harder. Values from 0.1 to 3 are used.";
+    float ReelMinigameFishStrength = 1.0;
+    string ReelMinigameSnapGraceInfo = "Seconds the tension may stay in the red SNAP! zone before the line breaks (default 1.0). Out of the red the timer drains three times as fast as it filled.";
+    float ReelMinigameSnapGrace = 1.0;
+    string ReelMinigameSnapRodDamageInfo = "Extra damage a snapped line does to the rod, in health points, on top of the normal wear of 1.5 per bite (default 15; a fishing rod has 150). The hook or lure on the rod and any bait on it are deleted, and the fish is lost. 0 = no extra rod damage.";
+    float ReelMinigameSnapRodDamage = 15.0;
+    string ReelMinigameEscapeInfo = "A fish gets away when the player stops reeling: the use button stays released. With ReelMinigameEscapeEnable 1 that takes ReelMinigameEscapeTime seconds (default 6), so players must keep working the line. With it 0 (default) it takes 10 seconds, which is how a player gives up a fight: let go and wait. Opening a menu (inventory, chat, map) counts as letting go. Either way the fish is lost and the bait eaten, but the hook or lure stays on the rod. A fight still going after 3 minutes always ends with the fish getting away.";
+    bool ReelMinigameEscapeEnable = 0;
+    float ReelMinigameEscapeTime = 6.0;
+    string ReelMinigameBenchmarkInfo = "The reel clicks each time the progress passes another step of this many percent (default 25: at 25, 50, 75 and 100 percent), and the progress bar has a notch at each step. 5 to 100.";
+    int ReelMinigameBenchmark = 25;
+    string ReelMinigameSoundInfo = "1 (default) plays the minigame's own sounds on the player's machine: a reel click at each benchmark, a line creak while the tension is in the red, and a snap when the line breaks. 0 = silent (vanilla's fishing sounds still play).";
+    bool ReelMinigameSoundEnable = 1;
+    string ReelMinigameAdrenalineInfo = "1 (default): while the line tension is in the red, the player's screen throbs dark red at the edges in time with a racing heartbeat, and a snapped line jolts the view red. Only that player sees and hears it (the heartbeat also needs ReelMinigameSoundEnable 1). 0 = off.";
+    bool ReelMinigameAdrenalineEnable = 1;
+    string ReelMinigameHudInfo = "The HUD: two bars low in the middle of the screen, above the quickbar, for reel progress and line tension (its slack, sweet-spot and snap zones), a hint for the first seconds and a result line when the fight ends. ReelMinigameHudScale sizes it (1.0 = default; it already scales with the screen height, so it looks the same at 1080p and 1440p; 0.5 to 2). Each player sees the server's choice.";
+    float ReelMinigameHudScale = 1.0;
+    string ReelMinigameUnitsInfo = "ReelMinigameMetricUnits 0 (default) gives the landed fish's weight on the result line in pounds, 1 in kilograms.";
+    bool ReelMinigameMetricUnits = 0;
+}
+
+// Fresh catches (scripts/4_world/systems/catchlanding): a whole fish landed
+// with a rod flies out of the water to the angler's feet and flops there.
+// Values are clamped where they are read (GebCatchLanding).
+class GebCatchLandingConf {
+    string CatchFlightInfo = "1 (default): a fish landed with a rod flies out of the water in an arc to the angler's feet, wriggling as it comes, with a splash where it leaves the water. Everyone nearby sees it. 0: it just appears at the angler's feet, as in vanilla. Only whole fish fly; lobsters, squid and junk land as before.";
+    bool CatchFlightEnable = 1;
+    string CatchFlopInfo = "1 (default): a freshly landed fish flops about on the ground, hopping and flipping, weaker and less often, for about CatchFlopTime seconds (default 60, 5 to 300), then lies still for good. Picking it up or moving it ends it, and dropping it again never starts it again. 0: it lies still at once.";
+    bool CatchFlopEnable = 1;
+    float CatchFlopTime = 60;
 }
 
 class GebPredatorEntry {

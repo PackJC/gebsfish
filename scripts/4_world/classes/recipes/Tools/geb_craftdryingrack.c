@@ -8,11 +8,12 @@
 
 */
 
-// Craft the Fish Drying Rack Kit: a Long Wooden Stick + a Rope, made on the
-// ground like vanilla's Shelter Kit. The rack takes seven long sticks, but they
-// don't stack in DayZ 1.30 (varStackMax 1), so the other six go into the kit's
-// slot one at a time and "Assemble drying rack" builds the rack from it
-// (geb_fishdryingrack.c). Vanilla's crafting animation, like every recipe.
+// Craft the Fish Drying Rack Kit: a Long Wooden Stick + a Rope, like vanilla's
+// Shelter Kit. The kit is placed with the hologram where the rack should stand
+// and becomes its site; the rack takes seven long sticks, but they don't stack
+// in DayZ 1.30 (varStackMax 1), so the other six go into the site one at a time
+// and "Assemble drying rack" builds the rack there (geb_fishdryingrack.c).
+// Vanilla's crafting animation, like every recipe.
 class CraftDryingRack extends RecipeBase {
 
 	override void Init() {
@@ -64,7 +65,7 @@ class CraftDryingRack extends RecipeBase {
 		m_ResultSetHealth[0] = -1;
 		m_ResultInheritsHealth[0] = -1;
 		m_ResultInheritsColor[0] = -1;
-		m_ResultToInventory[0] = -2;// on the ground, where the kit takes its sticks
+		m_ResultToInventory[0] = -1;// into the inventory (on the ground if there's no room), to be placed
 		m_ResultUseSoftSkills[0] = false;
 		m_ResultReplacesIngredient[0] = -1;
 

@@ -261,15 +261,20 @@ class cfgVehicles {
 		inventorySlot[] += {"GebLockerTrap1","GebLockerTrap2"};
 	};
 
-	// Crafted from 10 planks and 20 nails with a hammer on you (CraftFishingLocker,
-	// RecipeToggles.CraftFishingLocker), carried in both hands and placed with
-	// vanilla's hologram like the sea chest and the wooden crate it is built
-	// like; it can only be picked up again once it is empty. The cargo is the
-	// cabinet along the top: the wooden crate's 50 slots.
-	class geb_FishingLocker: Container_Base {
-		scope = 2;
-		displayName = "$STR_locker_fishinglocker";
-		descriptionShort = "$STR_locker_fishinglocker_desc";
+	// The lockers' base (script class geb_Locker_Base, geb_fishinglocker.c): the
+	// whole Fishing Locker, so another locker on the same model -- another colour
+	// or finish -- is a scope-2 class here with its own name and
+	// hiddenSelectionsTextures, as the tackle boxes and coolers are. A base only
+	// (scope 0): it never spawns and the XML generators leave it out.
+	//
+	// Carried in both hands and placed with vanilla's hologram like the sea chest
+	// and the wooden crate it is built like; it can only be picked up again once
+	// it is empty. The cargo is the cabinet along the top: the wooden crate's 50
+	// slots.
+	class geb_Locker_Base: Container_Base {
+		scope = 0;
+		displayName = "Locker Base";
+		descriptionShort = "Locker Base Class";
 		model = "\gebsfish\data\locker\fishinglocker.p3d";
 		weight = 20000;
 		itemSize[] = {10,10};
@@ -408,5 +413,13 @@ class cfgVehicles {
 				};
 			};
 		};
+	};
+
+	// Crafted from 10 planks and 20 nails with a hammer on you (CraftFishingLocker,
+	// RecipeToggles.CraftFishingLocker).
+	class geb_FishingLocker: geb_Locker_Base {
+		scope = 2;
+		displayName = "$STR_locker_fishinglocker";
+		descriptionShort = "$STR_locker_fishinglocker_desc";
 	};
 };

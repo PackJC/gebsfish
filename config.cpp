@@ -79,6 +79,7 @@ class CfgMods {
 };
 
 class CfgSoundSets {
+	class baseCharacter_SoundSet;
 	// Played by each warned player's own client on its own character (the
 	// server picks who is in range), so it is a plain, non-positional sound:
 	// a positional one needs mono samples and a range, and these are stereo.
@@ -89,9 +90,26 @@ class CfgSoundSets {
 		doppler = 0;
 		loop = 0;
 	};
+	// Reel-in minigame (GebReelHud): played by the fishing player's own
+	// client at its own character, so only that player hears them. Mono
+	// samples, positional like vanilla's fishing sounds (baseCharacter).
+	// Made by tools/reelsounds/make_reel_sounds.py.
+	class geb_ReelClick_SoundSet: baseCharacter_SoundSet {
+		soundShaders[] = { "geb_ReelClick_SoundShader" };
+	};
+	class geb_LineCreak_SoundSet: baseCharacter_SoundSet {
+		soundShaders[] = { "geb_LineCreak_SoundShader" };
+	};
+	class geb_LineSnap_SoundSet: baseCharacter_SoundSet {
+		soundShaders[] = { "geb_LineSnap_SoundShader" };
+	};
+	class geb_Heartbeat_SoundSet: baseCharacter_SoundSet {
+		soundShaders[] = { "geb_Heartbeat_SoundShader" };
+	};
 };
 
 class CfgSoundShaders {
+	class baseCharacter_SoundShader;
 	class PredatorWarning_SoundShader {
 		samples[] = {
 			{ "gebsfish\data\sounds\predator.ogg", 1 },
@@ -101,5 +119,25 @@ class CfgSoundShaders {
 		};
 		volume = 1.0;
 		range = 50;
+	};
+	class geb_ReelClick_SoundShader: baseCharacter_SoundShader {
+		samples[] = { { "gebsfish\data\sounds\geb_reelclick", 1 } };
+		volume = 0.8;
+		range = 15;
+	};
+	class geb_LineCreak_SoundShader: baseCharacter_SoundShader {
+		samples[] = { { "gebsfish\data\sounds\geb_linecreak", 1 } };
+		volume = 0.7;
+		range = 15;
+	};
+	class geb_LineSnap_SoundShader: baseCharacter_SoundShader {
+		samples[] = { { "gebsfish\data\sounds\geb_linesnap", 1 } };
+		volume = 1.0;
+		range = 25;
+	};
+	class geb_Heartbeat_SoundShader: baseCharacter_SoundShader {
+		samples[] = { { "gebsfish\data\sounds\geb_heartbeat", 1 } };
+		volume = 0.9;
+		range = 5;
 	};
 };

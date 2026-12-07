@@ -25,5 +25,8 @@ modded class ActionConstructor {
 		actions.Insert(GebActionWinchBoatOn);
 		actions.Insert(GebActionLaunchBoat);
 		actions.Insert(GebActionAssembleDryingRack);
+		actions.Insert(GebActionDismantleDryingRack);
+		actions.Insert(GebActionPackUpDryingRackSite);
+		actions.Insert(GebActionPullUpTrap);
 	}
 };

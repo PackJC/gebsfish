@@ -5,6 +5,11 @@ modded class FishingActionData {
     ref GebFishingSnapshot m_GebSnapshot;
     // Set on the server when the reel-in actually spawned a catch.
     bool m_GebCatchSpawned;
+    // The catch itself (server), for the reel minigame's "landed" line.
+    EntityAI m_GebCaught;
+    // The reel-in minigame's fight, from the hook set until the action ends
+    // (geb_reelfight.c). Null when the minigame is off or no fish is on.
+    ref GebReelFight m_GebReel;
 }
 
 modded class FishingActionReceiveData {
@@ -123,11 +128,144 @@ modded class ActionFishingNew: ActionContinuousBase {
     // and a hook lost on that same reel-in is only scheduled for deletion (so
     // it still looks attached) while SpawnAndSetupCatch has already refused to
     // spawn anything. Runs where vanilla calls it: the server, or offline.
+    // A whole fish then flies in from the water and flops at the angler's
+    // feet (geb_catchlanding.c).
     override protected EntityAI TrySpawnCatch(FishingActionData action_data) {
         EntityAI caught = super.TrySpawnCatch(action_data);
-        if (caught)
+        if (caught) {
             action_data.m_GebCatchSpawned = true;
+            action_data.m_GebCaught = caught;
+            GebCatchLanding.OnCaught(caught, action_data);
+        }
         return caught;
+    }
+
+    // ---- reel-in minigame (geb_reelfight.c) -------------------------------
+    //
+    // Vanilla decides the catch when the player releases the use button: a
+    // release during the bite catches, any other misses. With the minigame on,
+    // a release during the bite sets the hook and starts a fight instead; the
+    // action keeps running in vanilla's "fish biting" loop until the server's
+    // result arrives (GebFinishFight). This runs on the client and the server
+    // at the same simulation step, as vanilla's own OnEndInput does, so both
+    // start the fight together. A miss, and everything with the minigame off,
+    // goes to vanilla unchanged.
+    override void OnEndInput(ActionData action_data) {
+        FishingActionData fad = FishingActionData.Cast(action_data);
+        if (fad && fad.m_GebReel)
+            return; // the hook is set; vanilla sends no further release
+        if (fad && GebCanStartFight(fad)) {
+            GebStartFight(fad);
+            return;
+        }
+        super.OnEndInput(action_data);
+    }
+
+    // The same moment vanilla would call a catch: the bite is on, the cast is
+    // in its waiting or biting loop, and a usable hook is on the rod.
+    protected bool GebCanStartFight(FishingActionData fad) {
+        if (!GebReelSettings.Enabled())
+            return false;
+        if (!fad.m_IsSignalActive || !fad.m_ContextData || !fad.m_MainItem)
+            return false;
+        ActionContinuousBaseCB callback;
+        if (!Class.CastTo(callback, fad.m_Callback))
+            return false;
+        int cbState = callback.GetState();
+        if (cbState != HumanCommandActionCallback.STATE_LOOP_ACTION && cbState != HumanCommandActionCallback.STATE_LOOP_LOOP && cbState != HumanCommandActionCallback.STATE_LOOP_LOOP2)
+            return false;
+        EntityAI hook = fad.m_MainItem.FindAttachmentBySlotName("Hook");
+        if (!hook || hook.IsPendingDeletion())
+            return false;
+        return true;
+    }
+
+    protected void GebStartFight(FishingActionData fad) {
+        fad.m_GebReel = new GebReelFight();
+        fad.m_GebReel.Start(fad);
+        // The release that set the hook is the button's state now; the
+        // client's reports start again with this fight.
+        if (fad.m_Player) {
+            fad.m_Player.m_GebReelHold = false;
+            fad.m_Player.m_GebReelHoldKnown = false;
+        }
+        if (!g_Game.IsDedicatedServer())
+            GebReelHud.Get();
+    }
+
+    // The fight runs on the server (offline too); a client only draws it.
+    override void OnUpdate(ActionData action_data) {
+        super.OnUpdate(action_data);
+        FishingActionData fad = FishingActionData.Cast(action_data);
+        if (fad && fad.m_GebReel && g_Game.IsServer() && action_data.m_Player)
+            fad.m_GebReel.ServerUpdate(fad, action_data.m_Player.GetDeltaT());
+    }
+
+    // The fight's result, on the client and the server at the same simulation
+    // step (a sync juncture, GebReelFight.OnResultJuncture). It ends the
+    // action the way vanilla's OnEndInput does: m_FishingResult picks the
+    // closing animation (1 = the catch comes up) and gebsfish's OnEnd rolls
+    // predators and treasure from it as before.
+    //  - Landed: vanilla's catch, exactly as an instant catch would be
+    //    (hook-loss roll, the catch picked at the cast, bait removal, wear).
+    //  - Line snapped: the hook or lure and its bait are lost and the rod
+    //    takes the usual wear plus ReelMinigameSnapRodDamage. No catch.
+    //  - Got away: the fish threw the hook, as when vanilla lets a bite pass:
+    //    the bait is gone, the hook stays. No catch.
+    void GebFinishFight(FishingActionData fad, int outcome) {
+        GebReelFight fight = fad.m_GebReel;
+        if (!fight || fight.m_Applied)
+            return;
+        fight.m_Applied = true;
+        fight.m_Result = outcome;
+
+        if (outcome == GebReelFight.RESULT_LANDED) {
+            fad.m_IsSignalActive = true;
+            fad.m_FishingResult = EvaluateFishingResult(fad);
+        } else {
+            if (fad.m_ContextData) {
+                if (outcome == GebReelFight.RESULT_SNAPPED)
+                    fad.m_ContextData.GebOnLineSnapped(GebReelSettings.SnapRodDamage());
+                else
+                    fad.m_ContextData.OnSignalPass();
+            }
+            fad.m_FishingResult = 0;
+        }
+        if (fad.m_FishingResult != -1)
+            fad.m_State = UA_FINISHED;
+
+        if (!g_Game.IsDedicatedServer())
+            GebReelHud.OnFightResult(fad, outcome);
+        if (outcome == GebReelFight.RESULT_LANDED && g_Game.IsServer() && fad.m_GebCaught)
+            GebSendCatch(fad);
+    }
+
+    // Server: the action ended after the fight's result was sent but before
+    // the client echoed it back (it left, was interrupted in that moment, or
+    // dropped the message). A snapped line still costs the tackle and the
+    // rod, here and without waiting for the client; a landed fish or an
+    // escape that never came back leaves things as they are (no catch).
+    protected void GebSettleUnappliedFight(FishingActionData fad) {
+        GebReelFight fight = fad.m_GebReel;
+        if (!fight.m_Sent || fight.m_Applied)
+            return;
+        fight.m_Applied = true;
+        if (fight.m_Result == GebReelFight.RESULT_SNAPPED && fad.m_ContextData)
+            fad.m_ContextData.GebOnLineSnappedServer(GebReelSettings.SnapRodDamage());
+        if (GebGetDebugLevel() >= 1)
+            GebsfishLogger.Debug("Fishing ended before the fight's result " + fight.m_Result.ToString() + " was applied; settled on the server.", "ReelFight");
+    }
+
+    // The landed catch's class and weight, for the HUD's "LANDED!" line.
+    protected void GebSendCatch(FishingActionData fad) {
+        float kg = 0;
+        ItemBase caughtItem = ItemBase.Cast(fad.m_GebCaught);
+        if (caughtItem)
+            kg = caughtItem.GetWeightEx() / 1000.0;
+        if (g_Game.IsMultiplayer())
+            GebReelNet.SendCatch(fad.m_Player, fad.m_GebCaught.GetType(), kg);
+        else
+            GebReelHud.Get().SetCatch(fad.m_GebCaught.GetType(), kg);
     }
 
     override void OnEnd(ActionData action_data){
@@ -136,6 +274,9 @@ modded class ActionFishingNew: ActionContinuousBase {
         FishingActionData fad;
         if (!Class.CastTo(fad, action_data))
             return;
+
+        if (fad.m_GebReel && g_Game.IsServer())
+            GebSettleUnappliedFight(fad);
 
         // Vanilla OnEnd already resets the rod animation.
 

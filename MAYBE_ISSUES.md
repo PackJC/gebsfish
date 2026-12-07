@@ -1279,7 +1279,8 @@ table still returns no catch; add sea/both entries if sea netting is desired.
 160. (2026-10-14) Fish drying rack kit (data/tools/config.cpp, geb_fishdryingrack.c,
     geb_actionassembledryingrack.c, geb_craftdryingrack.c). Long sticks don't
     stack in 1.30 (varStackMax 1), so 7 from one stack was never craftable.
-    Craft the kit from one long stick and a rope: it drops on the ground. Drag
+    [Superseded 2026-10-29 by case 180: the kit is placed and the site takes
+    the sticks.] Craft the kit from one long stick and a rope: it drops on the ground. Drag
     long sticks onto its Long Stick slot one at a time: it takes six, stacked
     in the slot; not while the kit is held or in a bag. With sticks in, the kit
     can't be picked up or put in cargo; take them out and it can. With all six,
@@ -2067,3 +2068,253 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     Not checked in game or in Buldozer -- the renders this was judged on were
     made with the mirrored fillet model, which lights normal maps inside out,
     so trust the game over those pictures.
+
+174. (2026-10-26) Reel-in minigame (geb_reelfight.c, geb_reelhud.c): never run in
+    game. On a dedicated server with a client (not offline only), cast, wait for
+    the bite and release as usual. The character must stay in vanilla's "fish
+    biting" loop, and two thin white outlined bars must appear low in the middle
+    of the screen (REEL above TENSION, tiny labels, depth/temperature/species
+    above them, the hint below fading after about 5 s). Hold the left mouse
+    button: tension climbs and reel progress fills, at once (client-side
+    prediction) and corrected a few times a second by the server; let go and
+    tension falls. A reel click at 25, 50, 75 and 100 percent. Keep holding
+    through one of the fish's runs (the tension jumps while you hold): it turns
+    yellow near the top of the sweet spot, red and pulsing in the snap zone, the
+    line creaks, and after about a second the line snaps: red "LINE SNAPPED!",
+    a chat line, the snap sound, the fail animation, the hook or lure AND its
+    bait deleted (check the rod's Hook slot and the hook's Bait slot), and the
+    rod 16.5 health lower (15 extra plus the usual 1.5). Land a small fish: the
+    catch at your feet as before, "LANDED!" with its name and weight, the catch
+    animation, predator and treasure rolls in the log as before (DebugLogs 1
+    also logs "Fish on" and "Fight over"). Then check: text actually renders
+    (script-made TextWidgets use the engine's default font; their size comes
+    from SetTextProportion) and the untextured ImageWidgets draw as solid bars;
+    1440p looks the same as 1080p; ReelMinigameHudLayout 1 puts the bars at the
+    right edge; opening the inventory mid-fight hides the bars; dying or being
+    hit mid-fight ends it with no catch and the bars go; ReelMinigameEnable 0
+    gives vanilla's instant catch; an old general.json gains
+    ReelMinigameSettings on the first start. The server reads the button from
+    the client's own INPUT_UDT_REEL message once one has arrived, and from the
+    synced input controller (IsUseItemButton) before that; if reeling does
+    nothing at all, neither is arriving.
+    After the 2026-10-26 review: the result travels as sync juncture 173 (the
+    id is one byte on the wire; 27451 arrived as 59 and nothing ever ended)
+    with a magic int first, and the server only acts on its own result. Also
+    check: let go for 10 s and the fish gets away with the bait, the hook or
+    lure kept ("IT GOT AWAY"); open the inventory mid-fight and click around:
+    nothing reels, and after 10 s the fish is gone; with
+    ReelMinigameEscapeEnable 1 that takes ReelMinigameEscapeTime (6 s); a
+    landed fish that vanilla's hook-loss roll takes shows "IT SHOOK THE HOOK!"
+    and the hook is gone; quit the game the moment a line snaps (before the
+    result reaches you): after reconnecting the hook or lure and bait are gone
+    and the rod has taken the damage (settled on the server in OnEnd).
+    After the 2026-10-26 tuning and colour pass: the tension fill grows with
+    the button held, as before, all in the colour of the zone it is in (yellow
+    below 25 %, green 25-80 %, red above 80 %, pulsing); a thin strip under the
+    bar shows the three zones in those colours (it replaced faint tints inside
+    the bar, which hid the moving fill in game); the zone word and labels take
+    their zone's colour. Reel progress must ONLY rise while the tension is in
+    the green (holding in the yellow or red adds nothing). Adrenaline (new
+    3_game PPERequester_GebReelAdrenaline, registered through a modded
+    PPERequesterRegistrations): hold into the red and the screen edges close
+    in dark red, throbbing with a heartbeat sound (geb_Heartbeat_SoundSet) that
+    speeds up the longer you stay; it fades over about 2 s once you are out. A
+    snap jolts the view red and blurs it for about a second and a half. Check
+    it stops completely (no leftover vignette or tint) after the fight, on
+    death mid-fight, and with ReelMinigameAdrenalineEnable 0 (no effect, no
+    heartbeat); with ReelMinigameSoundEnable 0 the effect shows but the
+    heart is silent. Make sure it sits fine beside vanilla's own effects
+    (hit flash, bleeding, night vision). An existing general.json that already
+    has ReelMinigameSettings gains ReelMinigameAdrenalineEnable 1 on the next
+    start.
+    After the 2026-10-26 restyle (Cole: "too boxy and small"): no white
+    outline boxes any more. Both bars are rounded, on a dark see-through
+    track: REEL in blue with dark marks at each benchmark, TENSION in its
+    zone's colour with a white knob in a dark ring riding the fill's end;
+    the fish's name sits above as a title with depth and temperature under
+    it; everything about a quarter to a third larger (540 px wide at 1080p).
+    The round ends are vanilla's circle (set:dayz_gui image:circle, as on the
+    inventory's health marks) tinted by SetColor, each inside a frame with
+    CLIPCHILDREN that shows one half (GebReelPill). Check: the ends are round
+    on both bars and both layouts (square ends = the circle didn't load; a
+    darker lens at each end = the clipping didn't work and the halves
+    overlap the middle), the fill, its shine, the marks and the knob draw
+    over the track (draw order by sort: GebReelSort), the knob follows the
+    tension smoothly, and the text is readable at 1080p and 1440p.
+    After the 2026-11-17 redesign (Cole: "small text", wants it "clean and
+    professional"; picked from tools/reelhud/preview.html, which simulates it):
+    no panel, no fish name or depth line, horizontal only. ReelMinigameHudLayout,
+    ReelMinigameShowSpecies and ReelMinigameShowDepth are gone (an old
+    general.json that still has them must load normally; the keys drop out the
+    next time the file is saved), as is the right-edge layout; MetricUnits now
+    only switches the landed weight between lb and kg. At 1080p, check:
+    REEL (15 px, light grey) with the percentage (22 px, white) on the same
+    baseline at the bar's right end; the blue reel bar 560 px long, 10 px high,
+    on a dark see-through track with dark notches at 25/50/75 %; TENSION with
+    the zone's word (16 px) in its colour on the right; the tension bar as
+    three separate segments with 3 px gaps, round only at the far left and far
+    right, the current zone bright and the other two dim, and a small white
+    fish sliding along it: the mod's bass icon (set:gebsfish image:fishmount,
+    the fish-mount slot icon), about 58 px long, facing right, with a thin dark
+    outline from four dark copies (a white box or nothing = the imageset
+    didn't load; check gui/gebsfish.imageset is packed). The tension
+    bar's bottom edge sits about 198 px above the screen's bottom, clear of the
+    quickbar. In the red the zone segment and SNAP! pulse together. During a
+    fish's run the reel label reads FISH IS RUNNING · EASE OFF in orange and
+    the reel fill turns orange, back to blue/REEL when the run ends. The hint
+    is one centred row under the bars: vanilla's left-mouse-button icon
+    (set:dayz_gui image:left_mouse, as on vanilla's own action prompts) with
+    a dark copy just under it, "Hold to reel", the icon again, "Release to
+    ease off" (the words are measured with TextWidget.GetTextSize:
+    overlapping or wildly spaced pieces mean it returned nothing and the
+    estimate was used). With a gamepad as the current input the icon is the
+    use action's gamepad button instead (InputUtils, as vanilla's console
+    prompts). It fades out
+    after 5 s. The result title is 58 px with a short coloured rule under it
+    (green landed, red snapped, white otherwise) and the line under it; it now
+    stays 3 s. Text must have no heavy black outline: a soft drop shadow and
+    a faint edge only, readable over bright sky and snow. Then at 1440p (same
+    layout, everything 4/3 larger) and with ReelMinigameHudScale 0.75 and 1.5.
+    Also switch the game to a language with long hint words (German,
+    Hungarian) and check the row stays centred.
+
+175. (2026-10-26) Fresh catches (geb_catchlanding.c, geb_freshcatch.c): never
+    run in game. On a dedicated server with a client watching and a second
+    client standing nearby: land a fish with a rod (minigame on, then off).
+    Both clients must see a copy of the fish leave the water at the cast point
+    with vanilla's fishing splash (particle and sound), fly in an arc to the
+    angler's feet head first, its body swinging like a beating tail, and over
+    the last stretch turn to lie exactly as the real fish lies; then the real
+    fish shows there with no jump or double. Check the head really leads (the
+    model axes come from the fish mounts' poses, GebMountPoses; a fish flying
+    tail first or on its back means the axes are off) on a few species
+    (bluegill, pike, a shark, a vanilla carp). After the flight the fish must
+    flop: small hops and flips (ThrowPhysically, then dBodyApplyImpulse and
+    dBodyApplyTorqueImpulse on its physics body), frantic at first, slower and
+    weaker, for about 60 s (CatchFlopTime), then still. Watch for: hops too big
+    or too small (GebFlop: rise 2.1 m/s small fish to 0.8 m/s big, scaled by
+    its own physics mass), fish falling through the ground or sliding into the
+    water, big sharks behaving badly, and both clients seeing the same
+    movement. Pick it up mid-flop: it stops, and dropping it again does
+    nothing. Pick it up during the flight: the copy vanishes and it is in your
+    hands. A client that walks up after the flight sees no flight. Offline the
+    same must happen. CatchFlightEnable 0: no flight, it flops at once;
+    CatchFlopEnable 0: it flies, then lies still. Lobsters, squid and junk
+    neither fly nor flop. An existing general.json gains CatchLandingSettings
+    on the next start. Only whole fish register the synced state (four
+    variables on Edible_Base, in its constructor), so no other food changes.
+
+176. (2026-10-26) Red-bellied Piranha and both stingrays, repaired in place
+    (data/fish/redbelliedpiranha.p3d, southernstingray.p3d,
+    ocellateriverstingray.p3d): Cole saw the piranha "totally black kinda see
+    through" and both rays invisible in the inventory. The piranha's faces
+    were wound outward with outward normals (the OBJ's way; MLOD is the other
+    way round) and every face UV was 0,0 (UVs only in #UVSet#), which samples
+    the texture's black corner; now reversed, normals negated, face UVs =
+    UV set 0, as every other fish. The rays' invView sat exactly below the
+    box centre: the engine's inventory look-at (up +y) only guards a camera
+    straight above, so straight below is degenerate; it now leans 2 degrees
+    toward +x, roll 180 kept. Check in game: the piranha lit and solid from
+    every side, in hands, on the ground and in the inventory; each ray's
+    inventory picture shows its back, snout to the right (a software render
+    of the engine's camera says so; if it is mirrored or upside down,
+    change invviewcameraroll in the Geometry LOD). tools/piranha/build.py and
+    tools/stingray/build.py write the fixed form; tools/p3d_sanity.py checks
+    every model for all three faults.
+
+177. (2026-10-26) Atlantic blue marlin re-skinned (bluemarlin_co / _normals /
+    _smdi.paa; model and UVs unchanged) from IFREMER's CC BY 4.0 photo,
+    painted texel by texel onto the model's own UVs and graded to a live
+    marlin's blues at Cole's request ("super blue"). Cole rejected two
+    repaints of this fish on 2026-10-04, so check it in game before anything
+    else is built on it: on the ground (on its side) and in hands, in daylight
+    and dusk, from the flank, the back, below and head-on. Look for: the tail
+    and fins matching the back (no colour line at the tail root), the eye
+    (the photo's own), the jaw and bill (photo detail, not flat blue), the
+    belly underside (mirrored along its midline, so faint symmetric marks are
+    expected), the low ridge along the back behind the dorsal, and the relief
+    (mean tilt 0.05; too strong = wrinkly, lower in tools/marlin/maps.py).
+    The fillet's skin side (bluemarlin_fillet_co.paa, on vanilla's mackerel
+    fillet model) was repainted 2026-10-27 from the same photo and grade
+    (tools/marlin/fillet.py); its meat face, cut ends and the flesh-coloured
+    strips along its edges are unchanged. Check it in hand and on the ground:
+    navy back along the top edge, silver flank, no ghost of the pectoral fin
+    on the front third (healed out of the photo for the fillet), and the
+    vanilla mackerel relief map's glints near the cut end still reading as
+    skin, not as stripes.
+
+178. (2026-10-28) "Dismantle drying rack" (geb_actiondismantledryingrack.c,
+    geb_FishDryingRack.GebDismantle): Cole chose take-apart over picking the
+    rack up whole. Never run in game. With empty hands, look at a built rack:
+    the action shows (not with anything in hands), plays vanilla's by-hand
+    work loop for about 10 s and finishes. Then: the fillets on it lie on the
+    ground under where it stood (dropped in its footprint), the Fish Drying
+    Rack Kit lies there turned the rack's way, and six separate long sticks
+    lie beside it (one per item, as long sticks don't stack); all in the
+    rack's condition. The rack is gone for everyone nearby and stays gone
+    after a restart. Place the kit elsewhere, put the six sticks into its
+    site and assemble it (case 180). Also: a ruined rack dismantles into ruined parts; a damaged
+    one gives damaged ones.
+179. (2026-10-28) Fish Net Traps on the bottom (geb_trapbuoy.c,
+    geb_actionpulluptrap.c, general.json DeepTrapSettings; buoy model by
+    tools/buoy): Cole's idea (a buoy on top, the trap on the sea bed, only in
+    5 m of water or more, the player standing on the boat). Never run in game.
+    - Standing on the jon boat (and on vanilla's rubber boat), at sea and on a
+      deep lake: take a Fish Net Trap in hand, Place, aim at the water beside
+      the boat. The hologram should sit level on the water where you aim and
+      be vanilla's white ghost (the trap's own _deployable material) where the
+      water is 5 m deep or more and nothing is over the spot; the dark ghost
+      (_undeployable) over the boat itself or under a pier; where it's
+      shallower vanilla's placement takes over as before. Also from a pier
+      standing up to 3.5 m above the water.
+    - Place it: vanilla's placing animation, then the trap is on the bottom
+      under the spot (check with an admin tool or free camera) and a buoy
+      floats on the surface over it, bobbing gently, its red-and-white float
+      about a third under water. Only one buoy, also offline.
+    - The trap fishes from the bottom: leave (no player within 15 m) and come
+      back after 5-20 minutes. "Pull up trap" on the buoy with empty hands
+      (not with anything in hands): about 5 s at 5 m, longer deeper. The trap
+      lands in the hands, the catch in the inventory (by the feet when full),
+      the buoy is gone. Pulled up early: the trap is folded, still holds its
+      worms, and can be placed again.
+    - Bait: worms go into a carried trap's bait slot now (vanilla allowed it
+      only once set on the ground); placed baited, its catch chances follow
+      the worms. Shore placement in the shallows is unchanged.
+    - Restart with a trap on the bottom: the trap and the buoy both come back
+      and the haul still works. A buoy whose trap is deleted goes within two
+      minutes. Shooting the buoy does nothing.
+    - DeepTrapSettings: Enable 0 brings vanilla's placement back everywhere;
+      MinWaterDepth changes the depth needed. Watch the script log for errors
+      from the Hologram changes while placing other things (tents, crates,
+      fish mounts) too.
+180. (2026-10-29) Drying rack kit placed like vanilla's kits (Cole: "create a
+    drying rack kit ... design a model for that and then you can actually place
+    it, because now its kinda wonky"). geb_fishdryingrack.c (kit, new
+    geb_FishDryingRackSite, modded LongWoodenStick), geb_actionassembledryingrack.c,
+    new geb_actionpackupdryingracksite.c, data/tools/config.cpp (kit,
+    geb_FishDryingRackKitPlacing, site), Model.cfg fishdryingracksite, models
+    fishdryingrackkit.p3d / fishdryingracksite.p3d by tools/dryrack/build_kit.py.
+    Never run in game.
+    - Craft the kit (long stick + rope): it goes into the inventory (the ground
+      if full) and looks like four bundled stakes with rope wound round the
+      middle, standing in the hands and lying on the ground like vanilla's
+      kits; check its inventory icon.
+    - In hands, Place: the hologram is the whole rack, upright, white where it
+      fits and dark where it doesn't (a slope, a wall, a tent); rotate it. Place
+      it: vanilla's kit placing animation and shelter-site sounds, the kit is
+      gone, and a "Fish Drying Rack Site" stands there, its four stakes where
+      the hologram's legs were, twine round them, the rope coiled at one end.
+    - Put long sticks into the site's Long Stick slot one at a time (vicinity
+      inventory): a stick lies inside the stakes for each one (1..6, also for
+      a stick dropped onto the stack already there), for everyone nearby, and
+      after a restart. Take one out: one fewer shows.
+    - With six in, "Assemble drying rack" (empty hands): the rack stands exactly
+      where the site was, turned the way the hologram was; site and sticks are
+      gone. Fewer than six: no prompt.
+    - "Pack up drying rack site" (empty hands, about 5 s): the kit comes back
+      into the hands, any sticks in the site fall beside the player, the site is
+      gone. The site can't be picked up or dragged into an inventory.
+    - Dismantle a rack (case 178): the kit and six sticks come back; the kit
+      places again.
+    - Old kits: a kit saved before this that held sticks drops them (one long
+      stick each) where it lies after the restart, and takes no sticks now.

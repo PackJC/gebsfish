@@ -1,0 +1,80 @@
+Geb's Fish 4.0.2 - what's new, changed and fixed
+================================================
+
+Everything in 4.0.2. All of it is on the update-4.0.2 branch, new since master, except the BanovFrost
+fix, which master already has (commit db2286b). CHANGELOG.md has the full write-up of each entry.
+
+
+NEW
+---
+
+Reel-in minigame
+  - Setting the hook no longer lands the fish on the spot: hold the use button to reel, let go to ease the line.
+  - Two bars low on screen: reel progress, and line tension in three zones (yellow slack, green sweet spot,
+    red SNAP!). The fish only comes in while the tension is green.
+  - Fish fight by their weight (a bluegill about 10 s, a pike about 25 s; sharks, marlin, sailfish, mahi-mahi
+    and the lake sturgeon fight above their weight), and every fish makes runs.
+  - A second in the red snaps the line: the fish, the hook or lure and the bait are lost, and the rod takes
+    15 extra damage. Red-zone heartbeat and dark-red pulse on screen.
+  - Let go for 10 s and the fish gets away (keeps the bait, leaves the hook). Opening the inventory, chat or
+    map counts as letting go.
+  - New sounds: reel click, line creak, line snap, heartbeat.
+  - The server runs the fight from the player's use button, so a client can't win a fight it didn't play.
+  - Server settings under ReelMinigameSettings in general.json (on/off, difficulty, fish strength, snap grace,
+    snap rod damage, optional stricter escape, sounds, adrenaline effect, HUD size, pounds or kilograms).
+
+Fresh catches
+  - A landed fish flies out of the water to your feet with a splash, then flops about for about a minute.
+  - Picking it up ends it for good. Everyone nearby sees it. Lobsters, squid and junk land as before.
+  - Settings under CatchLandingSettings in general.json (CatchFlightEnable, CatchFlopEnable, CatchFlopTime).
+
+Fish Net Traps on the bottom
+  - From a boat or a pier, place a Fish Net Trap on water at least 5 m deep: it sinks and fishes on the bottom,
+    with a red and white buoy on the surface (new model).
+  - "Pull up trap" at the buoy hauls it up (longer from deeper water), catch and all.
+  - A Fish Net Trap now takes its worms while carried, so it can be baited before it goes over the side.
+  - Settings under DeepTrapSettings in general.json (Enable, MinWaterDepth).
+
+Fish drying rack
+  - "Dismantle drying rack" takes a built rack apart into its kit and six long sticks, so it can be moved.
+  - The kit has its own model and is placed like vanilla's kits: the hologram is the rack itself, placing it
+    leaves a drying rack site, six long sticks go in, then "Assemble drying rack".
+  - "Pack up drying rack site" gives the kit back if it was put in the wrong spot.
+
+Server settings
+  - BiteRateMultiplier under GeneralSettings in general.json: how long a rod waits for a bite, for every fish
+    and junk (0.5 doubles the wait, 2.0 halves it; 0.05 to 5). The config editor has a slider for it.
+
+All new text is translated into the mod's 13 languages.
+
+
+CHANGED
+-------
+
+  - The Atlantic Blue Marlin and its fillet are painted from a photograph of a real blue marlin.
+  - The generated types (gebsfish-types.xml) give every item a cost of 100, like vanilla. Gear, clothing,
+    live bait and placed structures were 200, which put them ahead of vanilla loot in the spawn queue.
+    Servers get the new file when the mod's version changes, or by deleting
+    profiles/Gebs/mpmissions/gebsfish-types.xml and restarting.
+  - The Fishing Locker is built on a new geb_Locker_Base class (config and script), so more lockers can be
+    added as variants. Placed lockers load as before.
+  - The wiki and config editor cover the new settings.
+
+
+FIXED
+-----
+
+  - BanovFrost servers start, with the mod's fish (they stopped at "Can't compile World script module").
+    Already on master.
+  - The Red-bellied Piranha was inside out and untextured in game; it now looks right.
+  - Both stingrays were blank in the inventory; they now show.
+  - Fish disappeared from fish boards stored in a car or barrel when it went through a virtual garage
+    (Expansion virtual parking) or barrel virtualization. Boards in vehicles and containers now keep their
+    fish; only a board a player is carrying still refuses one.
+
+
+BEFORE RELEASE
+--------------
+
+  - VERSION_GEBSFISH in scripts/3_game/constants.c still says 4.0.1. Bump it to 4.0.2, or servers keep their
+    old generated types and spawnable types files.

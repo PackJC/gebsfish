@@ -129,7 +129,7 @@ class CfgSlots {
 		displayName = "$STR_tools_fishdryingrack_slot";
 		ghostIcon = "set:gebsfish image:fishmount";
 	};
-	// The Fish Drying Rack Kit's slot for the six long sticks still to go in. Long
+	// The Fish Drying Rack Site's slot for its six long sticks. Long
 	// sticks only stack in a slot of their own (vanilla's varStackMax is 1, the
 	// shelter frame slot takes 4), so stackMax here is what lets six in.
 	class Slot_GebDryingRackSticks {
@@ -303,8 +303,9 @@ class cfgVehicles {
 	// of long sticks lashed with rope, every face on vanilla's long wooden stick
 	// material. Six fillet slots; raw fillets hung on a rack standing in the
 	// world dry to the dried stage without a fire (general.json
-	// DryingRackSettings). Assembled where its kit (geb_FishDryingRackKit below)
-	// lies, and it stays there: a built rack can't be picked up or carried
+	// DryingRackSettings). Assembled at the site its kit leaves where it is
+	// placed (geb_FishDryingRackKit and geb_FishDryingRackSite below), and it
+	// stays there: a built rack can't be picked up or carried
 	// (geb_fishdryingrack.c). itemBehaviour 0, a heavy item, never in cargo.
 	class geb_FishDryingRack: Inventory_Base {
 		scope = 2;
@@ -384,43 +385,142 @@ class cfgVehicles {
 	};
 
 	// The Fish Drying Rack Kit (geb_fishdryingrack.c): a long stick and a rope
-	// (CraftDryingRack), made on the ground like vanilla's Shelter Kit and on its
-	// model. Long sticks don't stack in 1.30, so the other six go into the kit's
-	// GebDryingRackSticks slot one at a time while it lies there, as a shelter's
-	// frame takes its sticks; "Assemble drying rack" then turns kit and sticks
-	// into the rack. A kit holding sticks stays where it is.
+	// (CraftDryingRack), cut into four stakes and bundled with the rope; model
+	// built by tools/dryrack in the rack's style, on vanilla's wooden stick
+	// material, standing on its up axis as vanilla's kits do. Placed like
+	// vanilla's Shelter Kit: the hologram is the rack itself
+	// (geb_FishDryingRackKitPlacing below), and placing it leaves the site
+	// (geb_FishDryingRackSite), which takes the six long sticks.
+	// GebDryingRackSticks stays in attachments[] only so kits saved before 4.0.2
+	// load with their sticks; the script lets them go and takes no more.
 	class geb_FishDryingRackKit: Inventory_Base {
 		scope = 2;
 		displayName = "$STR_tools_fishdryingrackkit";
 		descriptionShort = "$STR_tools_fishdryingrackkit_desc";
-		model = "\DZ\gear\camping\watchtower_kit.p3d";
+		model = "\gebsfish\data\tools\fishdryingrackkit.p3d";
 		rotationFlags = 17;
 		itemSize[] = {1,5};
 		weight = 950;   // a long stick (670 g) and a rope (280 g)
 		itemBehaviour = 1;
 		attachments[] = {"GebDryingRackSticks"};
 		soundImpactType = "wood";
-		// Vanilla's Shelter Kit damage values, written out: "class DamageSystem:
-		// DamageSystem" only compiles against a class in this same config.
 		class DamageSystem {
 			class GlobalHealth {
 				class Health {
 					hitpoints = 200;
 					healthLevels[] = {
-						{1,{}},
-						{0.7,{}},
-						{0.5,{}},
-						{0.3,{}},
-						{0,{}}
+						{1,{"dz\gear\crafting\data\wooden_stick.rvmat"}},
+						{0.7,{"dz\gear\crafting\data\wooden_stick.rvmat"}},
+						{0.5,{"dz\gear\crafting\data\wooden_stick_damage.rvmat"}},
+						{0.3,{"dz\gear\crafting\data\wooden_stick_damage.rvmat"}},
+						{0,{"dz\gear\crafting\data\wooden_stick_destruct.rvmat"}}
 					};
 				};
 			};
 		};
 	};
-	// Long sticks also fit the kit's slot. The vanilla class itself, so += keeps
+	// The kit's hologram ("<kit>Placing", vanilla's kit naming): the rack itself,
+	// so the player sees where and which way it will stand. Kept upright, as the
+	// rack is built (alignHologramToTerain 0); on ground too steep for its legs
+	// the hologram goes dark.
+	class geb_FishDryingRackKitPlacing: geb_FishDryingRackKit {
+		scope = 1;
+		displayName = "This is a hologram";
+		descriptionShort = "Nothing to see here, move along";
+		model = "\gebsfish\data\tools\fishdryingrack.p3d";
+		storageCategory = 10;
+		hiddenSelections[] = {"placing"};
+		hiddenSelectionsTextures[] = {"dz\gear\crafting\data\wooden_stick_co.paa"};
+		hiddenSelectionsMaterials[] = {"dz\gear\crafting\data\wooden_stick.rvmat"};
+		hologramMaterial = "fishmount";
+		hologramMaterialPath = "gebsfish\data\tools";
+		alignHologramToTerain = 0;
+		slopeTolerance = 0.3;
+		yawPitchRollLimit[] = {15,15,15};
+	};
+	// The Fish Drying Rack Site (geb_fishdryingrack.c): what a placed kit leaves,
+	// staked out where the rack will stand; model built by tools/dryrack in the
+	// rack's own frame. Six long sticks go into its slot one at a time and lie in
+	// it as they go in (AnimationSources stick_1-6: 1 hides one, set by the
+	// script); then "Assemble drying rack" builds the rack in its place. Never
+	// picked up: "Pack up drying rack site" gives the kit back.
+	class geb_FishDryingRackSite: Inventory_Base {
+		scope = 2;
+		displayName = "$STR_tools_fishdryingracksite";
+		descriptionShort = "$STR_tools_fishdryingracksite_desc";
+		model = "\gebsfish\data\tools\fishdryingracksite.p3d";
+		weight = 950;
+		itemSize[] = {10,6};
+		itemBehaviour = 0;
+		physLayer = "item_large";
+		rotationFlags = 2;
+		attachments[] = {"GebDryingRackSticks"};
+		soundImpactType = "wood";
+		class AnimationSources {
+			class stick_1 {
+				source = "user";
+				animPeriod = 0.01;
+				initPhase = 1;
+			};
+			class stick_2: stick_1 {};
+			class stick_3: stick_1 {};
+			class stick_4: stick_1 {};
+			class stick_5: stick_1 {};
+			class stick_6: stick_1 {};
+		};
+		class DamageSystem {
+			class GlobalHealth {
+				class Health {
+					hitpoints = 200;
+					healthLevels[] = {
+						{1,{"dz\gear\crafting\data\wooden_stick.rvmat"}},
+						{0.7,{"dz\gear\crafting\data\wooden_stick.rvmat"}},
+						{0.5,{"dz\gear\crafting\data\wooden_stick_damage.rvmat"}},
+						{0.3,{"dz\gear\crafting\data\wooden_stick_damage.rvmat"}},
+						{0,{"dz\gear\crafting\data\wooden_stick_destruct.rvmat"}}
+					};
+				};
+			};
+		};
+	};
+	// Long sticks also fit the site's slot. The vanilla class itself, so += keeps
 	// vanilla's Shoulder, Melee and shelter frame slots.
 	class LongWoodenStick: Inventory_Base {
 		inventorySlot[] += {"GebDryingRackSticks"};
+	};
+
+	// The Trap Buoy (geb_trapbuoy.c): floats over a Fish Net Trap set on the
+	// bottom in deep water, made by placing the trap there, never crafted,
+	// looted or carried. "Pull up trap" brings the trap and its catch up and the
+	// buoy goes. A painted foam float on a stick, its line running down into the
+	// water; it bobs on Model.cfg trapbuoy's "time" animations, no script. Model,
+	// maps and Model.cfg built by tools/buoy (original, nothing from vanilla).
+	// The script keeps it from being damaged, so its health levels never change.
+	class geb_TrapBuoy: Inventory_Base {
+		scope = 2;
+		displayName = "$STR_tools_trapbuoy";
+		descriptionShort = "$STR_tools_trapbuoy_desc";
+		model = "\gebsfish\data\tools\trapbuoy.p3d";
+		weight = 1200;
+		itemSize[] = {2,6};
+		itemBehaviour = 0;
+		physLayer = "item_large";
+		rotationFlags = 0;
+		soundImpactType = "plastic";
+		class DamageSystem {
+			class GlobalHealth {
+				class Health {
+					hitpoints = 100;
+					healthLevels[] = {
+						{1, {"gebsfish\data\tools\trapbuoy.rvmat"}},
+						{0.7, {"gebsfish\data\tools\trapbuoy.rvmat"}},
+						{0.5, {"gebsfish\data\tools\trapbuoy_damage.rvmat"}},
+						{0.3, {"gebsfish\data\tools\trapbuoy_damage.rvmat"}},
+						{0, {"gebsfish\data\tools\trapbuoy_destruct.rvmat"}}
+					};
+				};
+			};
+		};
 	};
 
 	// The Fish Tank: a 60 x 30 x 35 cm tabletop aquarium (gravel, plants, a rock, an air stone) with four

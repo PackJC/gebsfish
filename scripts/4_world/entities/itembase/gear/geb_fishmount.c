@@ -55,12 +55,15 @@ class geb_WoodenFishMount : ItemBase {
 		if (!super.CanReceiveAttachment(attachment, slotId))
 			return false;
 
-		// Only a board standing in the world (hung or set down) takes a fish:
-		// one in hands, a backpack or a container doesn't. Vanilla's take
-		// action looks for a free spot through everything the player carries,
-		// slots included, so picking a fish up could otherwise mount it on a
-		// carried board, and mounting can't be undone.
-		if (GetHierarchyParent())
+		// A board a player carries (in hands, a backpack, anywhere on them)
+		// takes no fish. Vanilla's take action looks for a free spot through
+		// everything the player carries, slots included, so picking a fish up
+		// could otherwise mount it on a carried board, and mounting can't be
+		// undone. A board in a car, a barrel or any other container still takes
+		// one: virtual garages and storage (Expansion's virtual parking and the
+		// like) put a stored car back item by item, the fish after its board,
+		// which is in the car's cargo by then. Refusing there lost the fish.
+		if (GetHierarchyRootPlayer())
 			return false;
 
 		if (IsRuined())

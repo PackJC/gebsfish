@@ -8,9 +8,10 @@
 
 */
 
-// "Assemble drying rack": empty-handed, at a Fish Drying Rack Kit lying on the
-// ground with all six long sticks in its slot (geb_fishdryingrack.c), lash the
-// frame together, for vanilla's empty-handed building time. The animation is
+// "Assemble drying rack": empty-handed, at a Fish Drying Rack Site (a placed
+// kit) with all six long sticks in its slot (geb_fishdryingrack.c), lash the
+// frame together, for vanilla's empty-handed building time; the rack stands in
+// the site's place. The animation is
 // vanilla's empty-handed full-body work loop (ActionMineBushByHand's
 // CMD_ACTIONFB_INTERACT): the building one (CMD_ACTIONFB_ASSEMBLE) needs a tool
 // in the hands, and without one it never reached its loop, so the action never
@@ -59,15 +60,15 @@ class GebActionAssembleDryingRack : ActionContinuousBase {
 	override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item) {
 		if (player.IsPlacingLocal() || player.IsPlacingServer())
 			return false;
-		geb_FishDryingRackKit kit = geb_FishDryingRackKit.Cast(target.GetObject());
-		return kit && kit.GebCanAssemble();
+		geb_FishDryingRackSite site = geb_FishDryingRackSite.Cast(target.GetObject());
+		return site && site.GebCanAssemble();
 	}
 
 	override void OnFinishProgressServer(ActionData action_data) {
-		geb_FishDryingRackKit kit = geb_FishDryingRackKit.Cast(action_data.m_Target.GetObject());
-		if (!kit)
+		geb_FishDryingRackSite site = geb_FishDryingRackSite.Cast(action_data.m_Target.GetObject());
+		if (!site)
 			return;
-		kit.GebAssemble();
+		site.GebAssemble();
 		action_data.m_Player.GetSoftSkillsManager().AddSpecialty(m_SpecialtyWeight);
 	}
 };

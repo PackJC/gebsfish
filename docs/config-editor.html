@@ -877,7 +877,12 @@ const HELP_GROUP = {
   MoonPhaseEnable: "MoonPhaseInfo", FullMoonMultiplier: "MoonPhaseInfo", NewMoonMultiplier: "MoonPhaseInfo",
   TemperatureEffectEnable: "TemperatureInfo", MinTempMultiplier: "TemperatureInfo", MaxTempMultiplier: "TemperatureInfo",
   PredatorSpawnChance: "PredatorChanceInfo",
-  Enable: "TreasureInfo", Chance: "TreasureInfo"
+  Enable: "TreasureInfo", Chance: "TreasureInfo",
+  ReelMinigameEscapeEnable: "ReelMinigameEscapeInfo", ReelMinigameEscapeTime: "ReelMinigameEscapeInfo",
+  ReelMinigameSoundEnable: "ReelMinigameSoundInfo",
+  ReelMinigameAdrenalineEnable: "ReelMinigameAdrenalineInfo",
+  ReelMinigameHudScale: "ReelMinigameHudInfo", ReelMinigameMetricUnits: "ReelMinigameUnitsInfo",
+  CatchFlightEnable: "CatchFlightInfo", CatchFlopEnable: "CatchFlopInfo", CatchFlopTime: "CatchFlopInfo"
 };
 ["Dawn", "Day", "Dusk", "Night"].forEach(w => ["StartHour", "EndHour", "CatchMultiplier"].forEach(s => { HELP_GROUP[w + s] = "TimeWindowInfo"; }));
 
@@ -1813,7 +1818,7 @@ function pct(v){ return Math.round(v * 1000) / 10 + "%"; }
 // general.json's sections of settings (the lists beside them are checked where they're drawn).
 const GENERAL_SECTIONS = ["GeneralSettings", "RecipeToggles", "WeatherSettings", "TreasureSettings", "PredatorSettings",
   "BambooFishingNetSettings", "SpearFishingSettings", "DigWormsSettings", "DigBugsSettings", "DryingRackSettings",
-  "BoatTrailerSettings"];
+  "BoatTrailerSettings", "ReelMinigameSettings", "CatchLandingSettings", "DeepTrapSettings"];
 function renderGeneral(){
   const host = document.getElementById("general-editor");
   host.innerHTML = "";
@@ -1852,6 +1857,8 @@ function renderGeneral(){
   if (d.PredatorSettings) sg.appendChild(rowToggle("general", d.PredatorSettings, "PredatorSpawnEnabled", "🐺 Predator spawns"));
   if (d.GeneralSettings) sg.appendChild(rowToggle("general", d.GeneralSettings, "HookFromFishEnable", "🪝 Hook found in fish"));
   if (d.DryingRackSettings) sg.appendChild(rowToggle("general", d.DryingRackSettings, "Enable", "🐟 Fish drying rack"));
+  if (d.ReelMinigameSettings) sg.appendChild(rowToggle("general", d.ReelMinigameSettings, "ReelMinigameEnable", "🎣 Reel-in minigame"));
+  if (d.DeepTrapSettings) sg.appendChild(rowToggle("general", d.DeepTrapSettings, "Enable", "⚓ Traps on the bottom (deep water)"));
   sb.appendChild(sg);
   host.appendChild(sb);
 
@@ -1862,6 +1869,11 @@ function renderGeneral(){
     c.className = "card";
     c.innerHTML = "<h3>🔧 Core settings</h3>";
     c.appendChild(rowSelect("general", gs, "DebugLogs", "Debug logging", [[0, "0 · Off"], [1, "1 · Standard (per-cast summaries)"], [2, "2 · Elevated (very chatty)"]], null, DEBUG_UNLISTED));
+    // A file without it gets 1.0 from the server (gebsfishConfig.c Backfill).
+    const br = rowSlider("general", gs, "BiteRateMultiplier", "Bite rate", 0.05, 5, 0.05,
+      "How long a fishing rod waits for a bite, for every fish and for junk. 1.0 changes nothing; 0.5 doubles the wait, 0.1 makes it ten times as long, 2.0 halves it. Values from 0.05 to 5 are used.", null, 1);
+    br._setSub(v => simBiteRateText(simValidate(v, SIM_BITE_RATE_MIN, SIM_BITE_RATE_MAX)));
+    c.appendChild(br);
     c.appendChild(rowSlider("general", gs, "FishQuality", "Fish quality (traders)", 0, 1, 0.05));
     c.appendChild(rowSlider("general", gs, "FishKnifeSpeedMultiplier", "Fish-knife fillet speed", 0.7, 1, 0.01));
     const cav = rowSlider("general", gs, "CaviarChance", "Caviar keep-chance", 0, 1, 0.05);
@@ -1870,6 +1882,66 @@ function renderGeneral(){
     const hc = rowSlider("general", gs, "HookFromFishChance", "Hook-in-fish chance", 0, 0.05, 0.001);
     hc._setSub(v => oneIn(v) + " fillet actions");
     c.appendChild(hc);
+    host.appendChild(c);
+  }
+
+  /* reel-in minigame */
+  if (d.ReelMinigameSettings) {
+    const r = d.ReelMinigameSettings;
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = "<h3>🎣 Reel-in minigame</h3><p class='sub'>Once a fish is hooked the player fights it: hold the use button to reel in, let go to ease the line, and keep the tension out of the red. Off brings back vanilla's instant catch.</p>";
+    c.appendChild(rowToggle("general", r, "ReelMinigameEnable", "Reel-in minigame"));
+    const g = document.createElement("div");
+    g.className = "grid2";
+    g.appendChild(rowSlider("general", r, "ReelMinigameDifficulty", "Difficulty (how fast tension climbs)", 0.2, 3, 0.05, null, v => fmtNum(v) + "×", 1));
+    g.appendChild(rowSlider("general", r, "ReelMinigameFishStrength", "Fish strength", 0.1, 3, 0.05, null, v => fmtNum(v) + "×", 1));
+    const grace = rowSlider("general", r, "ReelMinigameSnapGrace", "Snap grace", 0.2, 10, 0.1, null, v => fmtNum(v) + " s", 1);
+    grace._setSub(v => "the line breaks after " + fmtNum(v) + " s in the red");
+    g.appendChild(grace);
+    const snapDmg = rowSlider("general", r, "ReelMinigameSnapRodDamage", "Extra rod damage on a snap", 0, 150, 1, null, v => fmtNum(v) + " hp", 15);
+    snapDmg._setSub(v => v <= 0 ? "no extra damage (the usual wear still applies)" : "a new rod (150 hp) is ruined after about " + Math.ceil(150 / v) + " snaps");
+    g.appendChild(snapDmg);
+    g.appendChild(rowToggle("general", r, "ReelMinigameEscapeEnable", "Stricter escape (off: 10 s to give up)"));
+    const esc = rowSlider("general", r, "ReelMinigameEscapeTime", "Seconds without reeling before it escapes", 1, 60, 0.5, null, v => fmtNum(v) + " s", 6);
+    esc._setSub(v => "used when the stricter escape is on; off, letting go for 10 s gives the fight up");
+    g.appendChild(esc);
+    g.appendChild(rowSlider("general", r, "ReelMinigameBenchmark", "Reel click every", 5, 100, 5, null, v => fmtNum(v) + " %", 25));
+    g.appendChild(rowToggle("general", r, "ReelMinigameSoundEnable", "Minigame sounds"));
+    g.appendChild(rowToggle("general", r, "ReelMinigameAdrenalineEnable", "Adrenaline rush in the red (screen and heartbeat)"));
+    g.appendChild(rowSlider("general", r, "ReelMinigameHudScale", "HUD size", 0.5, 2, 0.05, null, v => fmtNum(v) + "×", 1));
+    g.appendChild(rowToggle("general", r, "ReelMinigameMetricUnits", "Landed weight in kg (off: lb)"));
+    c.appendChild(g);
+    host.appendChild(c);
+  }
+
+  /* fresh catches */
+  if (d.CatchLandingSettings) {
+    const l = d.CatchLandingSettings;
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = "<h3>🐟 Fresh catches</h3><p class='sub'>A fish landed with a rod flies out of the water to the angler's feet and flops there, weaker and weaker, until it lies still. Picking it up ends it for good.</p>";
+    const g = document.createElement("div");
+    g.className = "grid2";
+    g.appendChild(rowToggle("general", l, "CatchFlightEnable", "Fish fly in from the water"));
+    g.appendChild(rowToggle("general", l, "CatchFlopEnable", "Fresh fish flop on the ground"));
+    const flop = rowSlider("general", l, "CatchFlopTime", "How long a fish flops", 5, 300, 5, null, v => fmtNum(v) + " s", 60);
+    flop._setSub(v => "then it lies still for good");
+    g.appendChild(flop);
+    c.appendChild(g);
+    host.appendChild(c);
+  }
+
+  /* traps on the bottom */
+  if (d.DeepTrapSettings) {
+    const dt = d.DeepTrapSettings;
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = "<h3>⚓ Traps on the bottom</h3><p class='sub'>A Fish Net Trap placed on deep water, from a boat or a pier, goes to the bottom with a buoy over it; Pull up trap at the buoy brings it up with its catch.</p>";
+    c.appendChild(rowToggle("general", dt, "Enable", "Traps go to the bottom in deep water"));
+    const depth = rowSlider("general", dt, "MinWaterDepth", "Water it needs", 1, 30, 0.5, null, v => fmtNum(v) + " m", 5);
+    depth._setSub(v => "a trap goes to the bottom where the water is " + fmtNum(v) + " m deep or more");
+    c.appendChild(depth);
     host.appendChild(c);
   }
 
@@ -2267,8 +2339,24 @@ const SIM_DEFAULT_JUNK = [
 const SIM_DEFAULT_CONTAINER_JUNK = [{ Classname: "Pot", CatchProbability: 5 }];
 const SIM_JUNK_SHARE_DEFAULT = 0.1;   // GebJunkConfig.JunkShare
 const SIM_WINDOWS = ["Dawn", "Day", "Dusk", "Night"];
-// Vanilla YieldItemJunk.GetChanceForYieldItem: junk bites at this flat chance every cycle.
+// Vanilla YieldItemJunk.GetChanceForYieldItem: junk bites at this flat chance every cycle
+// (times GeneralSettings.BiteRateMultiplier, geb_yieldjunk.c).
 const SIM_JUNK_BITE_CHANCE = 0.2;
+// GEB_BITE_RATE_MIN / MAX: the BiteRateMultiplier range the server uses.
+const SIM_BITE_RATE_MIN = 0.05, SIM_BITE_RATE_MAX = 5;
+
+// GeneralSettings.BiteRateMultiplier as the server holds it: a file without it
+// gets 1.0 (Backfill), anything else is clamped to the range.
+function simReadBiteRate(general){
+  const g = simObj(general);
+  const gs = g ? simObj(g.GeneralSettings) : null;
+  if (!gs || !("BiteRateMultiplier" in gs)) return 1;
+  return simValidate(simVal(gs, "BiteRateMultiplier", 1), SIM_BITE_RATE_MIN, SIM_BITE_RATE_MAX);
+}
+function simBiteRateText(rate){
+  if (rate === 1) return "Bites come as usual";
+  return rate < 1 ? "Every wait for a bite is about " + simRound(1 / rate, 1) + "× as long" : "Bites come about " + simRound(rate, 1) + "× as fast";
+}
 
 function simObj(v){ return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
 
@@ -2604,6 +2692,7 @@ function simCompute(src, inp){
   res.ok = true;
   const W = simReadWeather(src.general, notes);
   const T = simReadTreasure(src.general);
+  const biteRate = simReadBiteRate(src.general);
   const B = simReadBait(src.bait, notes);
   const J = simReadJunk(src.junk, notes);
   const fish = simReadFish(src.fish, notes, src.knownSpecies);
@@ -2737,7 +2826,7 @@ function simCompute(src, inp){
     baitLoaded: B.loaded, baitOn: baitOn, rows: rows,
     junk: { items: junk, count: junkCount, share: junkShare, setting: setting, each: junkEach, weight: junkWeight },
     fishEntries: fishEntries, total: total, empty: empty, allZero: allZero, left: left,
-    agg: agg, moon: moon, glob: glob, treasure: treasure
+    agg: agg, moon: moon, glob: glob, treasure: treasure, biteRate: biteRate
   });
 }
 /* SIM-CORE-END */
@@ -3118,10 +3207,16 @@ function simRenderOut(res){
   const md = lit + "% lit · " + simRound(m.phase * 29.53, 1) + " days into the cycle (" + res.year + "-" + String(res.month).padStart(2, "0") + "-" + String(res.day).padStart(2, "0") + " " + simHH(res.hour) + "). " +
     (m.reason === "off" ? "The moon buff is switched off." : m.reason === "neutral" ? "Full and new moon are both ×1, so it has no effect."
       : m.reason === "day" ? "No effect now: it only counts in the Night window." : "Tonight it multiplies the bite chance by " + simFx(m.mul) + ".");
+  const br = res.biteRate;
+  const junkBite = Math.min(1, SIM_JUNK_BITE_CHANCE * br);
+  const bd = br === 1 ? "BiteRateMultiplier (general.json → GeneralSettings) is 1, so it changes nothing."
+    : "BiteRateMultiplier (general.json → GeneralSettings). The server divides the number of cycles a fish bite takes by it, on top of the bite speed, and scales junk's chance the same way: " + simBiteRateText(br).toLowerCase() + ".";
   h += '<div class="card"><h3>⏱ Bite timing: how often, not what</h3><div class="simgrid">' + at +
+    simTile("Bite rate (every bite)", simFx(br), bd) +
     simTile("Bite chance per cycle", g.on ? simFx(g.value) : "×1.00", gd) +
     simTile("Moon", mn[0] + " " + mn[1], md) + "</div>" +
-    '<p class="tblnote">These only make fish bite sooner or later; they never change which fish. Junk ignores them: once junk is picked it bites with vanilla\'s flat ' + Math.round(SIM_JUNK_BITE_CHANCE * 100) + "% chance every cycle.</p></div>";
+    '<p class="tblnote">These only make fish bite sooner or later; they never change which fish. Junk ignores all but the bite rate: once junk is picked it bites with vanilla\'s flat ' + Math.round(SIM_JUNK_BITE_CHANCE * 100) + "% chance every cycle" +
+    (br === 1 ? "" : ", here " + simRound(junkBite * 100, 1) + "% after the bite rate") + ".</p></div>";
 
   /* ---- treasure ---- */
   const t = res.treasure;

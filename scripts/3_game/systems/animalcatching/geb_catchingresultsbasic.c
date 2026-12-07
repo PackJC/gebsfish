@@ -9,4 +9,12 @@ modded class CatchingResultBasic {
             return "<unresolved>";
         return m_YItem.GetType();
     }
+
+    // The same classname, or "" when no yield is bound (the reel minigame
+    // reads what is on the line from it).
+    string GebGetYieldType() {
+        if (!m_YItem)
+            return "";
+        return m_YItem.GetType();
+    }
 }
