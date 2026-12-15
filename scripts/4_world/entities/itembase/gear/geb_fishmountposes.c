@@ -16,8 +16,8 @@
 // mount that holds it (0 small, 1 medium, 2 large), the turn that shows it
 // side-on with its head to the viewer's right (yaw about the board's vertical,
 // pitch about its long axis, roll about the wall normal, in degrees), the shift
-// that centres it on the display point and keeps its back just clear of the
-// board (metres: right-to-left, up, out), and its height for placing it in the
+// that centers it on the display point and keeps its back just clear of the
+// board (meters: right-to-left, up, out), and its height for placing it in the
 // board's clear field.
 class GebMountPose {
 	int Size;
@@ -42,7 +42,7 @@ class GebMountPoses {
 
 	// The species' pose. A class that isn't listed (another mod's subclass of a
 	// listed fish) takes its nearest listed config parent's pose and size; null
-	// for anything else (it hangs as the proxy leaves it, centred on the board's
+	// for anything else (it hangs as the proxy leaves it, centered on the board's
 	// field). Each answer is remembered, misses too.
 	static GebMountPose Get(string type) {
 		if (!s_Poses) {

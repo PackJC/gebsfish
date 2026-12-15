@@ -9,8 +9,8 @@
 */
 
 // Seated actions come from the player, not the vehicle: the jon boat's
-// "switch lights" interact prompt for the driver seat, and (for now) the
-// trailer's unhitch from the car's seat.
+// "switch lights" interact prompt for the driver seat, and the trailer's
+// unhitch from the car's driver seat.
 modded class PlayerBase {
 	// Server: the reel minigame's use button as this player's client last
 	// reported it (geb_reelfight.c, INPUT_UDT_REEL), whether it has reported
@@ -22,7 +22,7 @@ modded class PlayerBase {
 	override void SetActions(out TInputActionMap InputActionMap) {
 		super.SetActions(InputActionMap);
 		AddAction(GebActionSwitchBoatLightsSeat, InputActionMap);
-		AddAction(GebActionUnhitchTrailerSeat, InputActionMap);    // TEMPORARY, with the trailer's auto-hitch
+		AddAction(GebActionUnhitchTrailerSeat, InputActionMap);
 	}
 
 	override bool OnInputUserDataProcess(int userDataType, ParamsReadContext ctx) {

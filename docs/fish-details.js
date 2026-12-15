@@ -37,7 +37,7 @@ const FISHDETAIL = {
 "img": "fish/geb_AtlanticBlueMarlin.webp"
 },
 "geb_AtlanticSailFish": {
-"desc": "The Atlantic sailfish (Istiophorus albicans) is a species of marine fish in the family Istiophoridae of the order Istiophoriformes. It is found in the Atlantic Ocean and the Caribbean Sea, except for large areas of the central North Atlantic and the central South Atlantic, from the surface to depths of 200 m (656 ft). The Atlantic sailfish is related to the marlin.\n\nTests in the 1920s estimated that the Atlantic sailfish was capable of short sprints of up to 111 kilometres per hour (69 mph); however, more conservative estimates of 37 to 55 kilometres per hour (23 to 34 mph) are more widely accepted. More recent studies even suggest sailfish do not exceed swimming speeds of 36 km/h (22 mph).",
+"desc": "The Atlantic sailfish (Istiophorus albicans) is a species of marine fish in the family Istiophoridae of the order Istiophoriformes. It is found in the Atlantic Ocean and the Caribbean Sea, except for large areas of the central North Atlantic and the central South Atlantic, from the surface to depths of 200 m (656 ft). The Atlantic sailfish is related to the marlin.\n\nTests in the 1920s estimated that the Atlantic sailfish was capable of short sprints of up to 111 kilometers per hour (69 mph); however, more conservative estimates of 37 to 55 kilometers per hour (23 to 34 mph) are more widely accepted. More recent studies even suggest sailfish do not exceed swimming speeds of 36 km/h (22 mph).",
 "img": "fish/geb_AtlanticSailFish.webp"
 },
 "geb_BarredMuskellunge": {
@@ -53,7 +53,7 @@ const FISHDETAIL = {
 "img": "fish/geb_BlackDevilSnail.webp"
 },
 "geb_BloodClam": {
-"desc": "Tegillarca granosa (also known as Anadara granosa) is a species of ark clam known as the blood cockle or blood clam due to the red haemoglobin liquid inside the soft tissues. It is found throughout the Indo-Pacific region from the eastern coast of South Africa northwards and eastwards to Southeast Asia, Australia, Polynesia, and up to northern Japan. It lives mainly in the intertidal zone at one to two metres water depth, burrowed down into sand or mud. Adult size is about 5 to 6 cm long and 4 to 5 cm wide.\n\nThe meat of this bivalve is served steamed, boiled, roasted, or traditionally raw.",
+"desc": "Tegillarca granosa (also known as Anadara granosa) is a species of ark clam known as the blood cockle or blood clam due to the red haemoglobin liquid inside the soft tissues. It is found throughout the Indo-Pacific region from the eastern coast of South Africa northwards and eastwards to Southeast Asia, Australia, Polynesia, and up to northern Japan. It lives mainly in the intertidal zone at one to two meters water depth, burrowed down into sand or mud. Adult size is about 5 to 6 cm long and 4 to 5 cm wide.\n\nThe meat of this bivalve is served steamed, boiled, roasted, or traditionally raw.",
 "img": "fish/geb_BloodClam.webp"
 },
 "geb_BlueGill": {
@@ -97,7 +97,7 @@ const FISHDETAIL = {
 "img": "fish/geb_CutThroatTrout.webp"
 },
 "geb_EuropeanCrayFish": {
-"desc": "Astacus astacus, the European crayfish, noble crayfish, or broad-fingered crayfish, is the most common species of crayfish in Europe, and a traditional food source. Like other true crayfish, A. astacus is restricted to fresh water, living only in unpolluted streams, rivers, and lakes. It is found from France throughout Central Europe, to the Balkan Peninsula, and north as far as Scandinavia and Finland, and Eastern Europe. Males may grow up to 16 cm (6 in) long, and females up to 12 centimetres (5 inches). Whole crayfish are a classic freshwater bait: bass take them above all, and catfish and walleye readily too. Put it on the hook as it is.",
+"desc": "Astacus astacus, the European crayfish, noble crayfish, or broad-fingered crayfish, is the most common species of crayfish in Europe, and a traditional food source. Like other true crayfish, A. astacus is restricted to fresh water, living only in unpolluted streams, rivers, and lakes. It is found from France throughout Central Europe, to the Balkan Peninsula, and north as far as Scandinavia and Finland, and Eastern Europe. Males may grow up to 16 cm (6 in) long, and females up to 12 centimeters (5 inches). Whole crayfish are a classic freshwater bait: bass take them above all, and catfish and walleye readily too. Put it on the hook as it is.",
 "img": "fish/geb_EuropeanCrayFish.webp"
 },
 "geb_EuropeanFlyingSquid": {
@@ -117,7 +117,7 @@ const FISHDETAIL = {
 "img": "fish/geb_FlatHeadCatFish.webp"
 },
 "geb_FlatHeadMullet": {
-"desc": "The Flathead Mullet is an important food fish species in the mullet family Mugilidae. It is found in coastal tropical and subtropical waters worldwide. Its length is typically 30 to 75 centimetres.",
+"desc": "The Flathead Mullet is an important food fish species in the mullet family Mugilidae. It is found in coastal tropical and subtropical waters worldwide. Its length is typically 30 to 75 centimeters.",
 "img": "fish/geb_FlatHeadMullet.webp"
 },
 "geb_FloridaCrayFish": {
@@ -125,7 +125,7 @@ const FISHDETAIL = {
 "img": "fish/geb_FloridaCrayFish.webp"
 },
 "geb_GreatBarracuda": {
-"desc": "The great barracuda (Sphyraena barracuda) is a large predatory ray-finned fish of the family Sphyraenidae, found in tropical and warm temperate waters of the Atlantic, Indian and Pacific oceans down to about 110 m (360 ft). Young fish stay close to shore among mangroves and seagrass beds, while adults range farther out to reefs, wrecks and rocky outcrops.\n\nIts long body is blue-grey above and silvery to chalky white below, often with dark bars along the upper side and black blotches low on the flanks. The lower jaw juts past the upper, and both are set with large, uneven, fang-like teeth. Adults are usually 60-100 cm (24-39 in) long and weigh 2.5-9 kg (5.5-20 lb), though some pass 1.5 m (4.9 ft) and 23 kg (51 lb). It hunts from ambush, mostly small fish such as sardines, anchovies and mullets, striking in bursts of up to 58 km/h (36 mph). It is a popular sport fish that fights hard on the hook, but its meat can cause ciguatera poisoning.",
+"desc": "The great barracuda (Sphyraena barracuda) is a large predatory ray-finned fish of the family Sphyraenidae, found in tropical and warm temperate waters of the Atlantic, Indian and Pacific oceans down to about 110 m (360 ft). Young fish stay close to shore among mangroves and seagrass beds, while adults range farther out to reefs, wrecks and rocky outcrops.\n\nIts long body is blue-gray above and silvery to chalky white below, often with dark bars along the upper side and black blotches low on the flanks. The lower jaw juts past the upper, and both are set with large, uneven, fang-like teeth. Adults are usually 60-100 cm (24-39 in) long and weigh 2.5-9 kg (5.5-20 lb), though some pass 1.5 m (4.9 ft) and 23 kg (51 lb). It hunts from ambush, mostly small fish such as sardines, anchovies and mullets, striking in bursts of up to 58 km/h (36 mph). It is a popular sport fish that fights hard on the hook, but its meat can cause ciguatera poisoning.",
 "img": "fish/geb_GreatBarracuda.webp"
 },
 "geb_GreatWhiteShark": {
@@ -133,7 +133,7 @@ const FISHDETAIL = {
 "img": "fish/geb_GreatWhiteShark.webp"
 },
 "geb_HammerHeadShark": {
-"desc": "The hammerhead sharks are a group of sharks that form the family Sphyrnidae, named for the unusual and distinctive form of their heads, which are flattened and laterally extended into a cephalofoil (a T-shape or &quot;hammer&quot;). The shark&#x27;s eyes are placed one on each end of this T-shaped structure, with their small mouths directly centered and underneath. Most hammerhead species are placed in the genus Sphyrna, while the winghead shark is placed in its own genus, Eusphyra. Many different—but not necessarily mutually exclusive—functions have been postulated for the cephalofoil, including sensory reception, manoeuvering, and prey manipulation. The cephalofoil gives the shark superior binocular vision and depth perception, as well as increased surface area for electroreceptors.",
+"desc": "The hammerhead sharks are a group of sharks that form the family Sphyrnidae, named for the unusual and distinctive form of their heads, which are flattened and laterally extended into a cephalofoil (a T-shape or &quot;hammer&quot;). The shark&#x27;s eyes are placed one on each end of this T-shaped structure, with their small mouths directly centered and underneath. Most hammerhead species are placed in the genus Sphyrna, while the winghead shark is placed in its own genus, Eusphyra. Many different—but not necessarily mutually exclusive—functions have been postulated for the cephalofoil, including sensory reception, maneuvering, and prey manipulation. The cephalofoil gives the shark superior binocular vision and depth perception, as well as increased surface area for electroreceptors.",
 "img": "fish/geb_HammerHeadShark.webp"
 },
 "geb_HumboldtSquid": {
@@ -153,7 +153,7 @@ const FISHDETAIL = {
 "img": "fish/geb_JapaneseFlyingSquidJuvenile.webp"
 },
 "geb_KingCrab": {
-"desc": "King crabs are decapod crustaceans of the family Lithodidae that are chiefly found in deep waters and are adapted to cold environments. They are composed of two subfamilies: Lithodinae, which tend to inhabit deep waters, are globally distributed, and comprise the majority of the family&#x27;s species diversity; and Hapalogastrinae, which are endemic to the North Pacific and inhabit exclusively shallow waters. King crabs superficially resemble true crabs but are generally understood to be closest to the pagurid hermit crabs. This placement of king crabs among the hermit crabs is supported by several anatomical peculiarities which are present only in king crabs and hermit crabs, making them a prominent example of carcinisation among decapods. Several species of king crabs, especially in Alaskan and southern South American waters, are targeted by commercial fisheries and have been subject to overfishing.",
+"desc": "King crabs are decapod crustaceans of the family Lithodidae that are chiefly found in deep waters and are adapted to cold environments. They are composed of two subfamilies: Lithodinae, which tend to inhabit deep waters, are globally distributed, and comprise the majority of the family&#x27;s species diversity; and Hapalogastrinae, which are endemic to the North Pacific and inhabit exclusively shallow waters. King crabs superficially resemble true crabs but are generally understood to be closest to the pagurid hermit crabs. This placement of king crabs among the hermit crabs is supported by several anatomical peculiarities which are present only in king crabs and hermit crabs, making them a prominent example of carcinization among decapods. Several species of king crabs, especially in Alaskan and southern South American waters, are targeted by commercial fisheries and have been subject to overfishing.",
 "img": "fish/geb_KingCrab.webp"
 },
 "geb_LakeSturgeon": {
@@ -161,7 +161,7 @@ const FISHDETAIL = {
 "img": "fish/geb_LakeSturgeon.webp"
 },
 "geb_LakeTrout": {
-"desc": "The lake trout (Salvelinus namaycush) is a freshwater char living mainly in lakes in northern North America. Other names for it include mackinaw, namaycush, lake char (or charr), touladi, togue, and grey trout. In Lake Superior, it can also be variously known as siscowet, paperbelly and lean. The lake trout is prized both as a game fish and as a food fish. Those caught with dark coloration may be called mud hens.",
+"desc": "The lake trout (Salvelinus namaycush) is a freshwater char living mainly in lakes in northern North America. Other names for it include mackinaw, namaycush, lake char (or charr), touladi, togue, and gray trout. In Lake Superior, it can also be variously known as siscowet, paperbelly and lean. The lake trout is prized both as a game fish and as a food fish. Those caught with dark coloration may be called mud hens.",
 "img": "fish/geb_LakeTrout.webp"
 },
 "geb_LargeHeadHairTailFish": {
@@ -201,7 +201,7 @@ const FISHDETAIL = {
 "img": "fish/geb_NeoshoBass.webp"
 },
 "geb_NorthernPike": {
-"desc": "The northern pike (Esox lucius) is a species of carnivorous fish of the genus Esox (pikes). They are commonly found in moderately salty and fresh waters of the Northern Hemisphere (i.e. holarctic in distribution). They are known simply as a pike in Great Britain, Ireland, most of Eastern Europe, Canada and the U.S., although in the Midwest, they may be called a Northern.\n\nPike can grow to a relatively large size. Their average length is about 40-55 cm (16-22 in), with maximum recorded lengths of up to 150 cm (59 in) and maximum weights of 28.4 kg (63 lb). The IGFA currently recognises a 25 kg (55 lb) pike caught by Lothar Louis on Greffern Lake, Germany, on 16 October 1986, as the all-tackle world-record holding northern pike. Northern pike grow to larger sizes in Eurasia than in North America, and in coastal Eurasian regions than inland ones.",
+"desc": "The northern pike (Esox lucius) is a species of carnivorous fish of the genus Esox (pikes). They are commonly found in moderately salty and fresh waters of the Northern Hemisphere (i.e. holarctic in distribution). They are known simply as a pike in Great Britain, Ireland, most of Eastern Europe, Canada and the U.S., although in the Midwest, they may be called a Northern.\n\nPike can grow to a relatively large size. Their average length is about 40-55 cm (16-22 in), with maximum recorded lengths of up to 150 cm (59 in) and maximum weights of 28.4 kg (63 lb). The IGFA currently recognizes a 25 kg (55 lb) pike caught by Lothar Louis on Greffern Lake, Germany, on 16 October 1986, as the all-tackle world-record holding northern pike. Northern pike grow to larger sizes in Eurasia than in North America, and in coastal Eurasian regions than inland ones.",
 "img": "fish/geb_NorthernPike.webp"
 },
 "geb_NorthernShortfinSquid": {
@@ -241,7 +241,7 @@ const FISHDETAIL = {
 "img": "fish/geb_RainbowTrout.webp"
 },
 "geb_RedBelliedPiranha": {
-"desc": "The red-bellied piranha (Pygocentrus nattereri), also known as the red piranha, is a species of piranha native to South America, found in the Amazon, Paraguay, Paraná and Essequibo basins as well as the coastal rivers of north-eastern Brazil. It is a deep-bodied, strongly laterally compressed characin that grows to about 13 in (33 cm) and at most 8.4 lb (3.9 kg), although most adults are far smaller. Adults are steel grey to olive above, silver along the flanks under a dense brassy spangling, and bright orange-red on the throat, breast and belly, with a broad dark band across the tail. The lower jaw carries a single row of triangular, blade-like teeth that interlock when the mouth closes, and the jaw muscles are powerful enough for the fish to shear flesh and bone from prey far larger than itself. Red-bellied piranhas live in shoals of twenty or more, which appear to be a defence against predators rather than a hunting pack: they are generalist predators and scavengers, taking insects, worms, crustaceans and fish, and they are themselves eaten by caimans, river dolphins, large birds and people. Feeding frenzies are real but uncommon, and happen mostly in the dry season, when falling water crowds the fish into shrinking pools with little in them to eat.",
+"desc": "The red-bellied piranha (Pygocentrus nattereri), also known as the red piranha, is a species of piranha native to South America, found in the Amazon, Paraguay, Paraná and Essequibo basins as well as the coastal rivers of north-eastern Brazil. It is a deep-bodied, strongly laterally compressed characin that grows to about 13 in (33 cm) and at most 8.4 lb (3.9 kg), although most adults are far smaller. Adults are steel gray to olive above, silver along the flanks under a dense brassy spangling, and bright orange-red on the throat, breast and belly, with a broad dark band across the tail. The lower jaw carries a single row of triangular, blade-like teeth that interlock when the mouth closes, and the jaw muscles are powerful enough for the fish to shear flesh and bone from prey far larger than itself. Red-bellied piranhas live in shoals of twenty or more, which appear to be a defense against predators rather than a hunting pack: they are generalist predators and scavengers, taking insects, worms, crustaceans and fish, and they are themselves eaten by caimans, river dolphins, large birds and people. Feeding frenzies are real but uncommon, and happen mostly in the dry season, when falling water crowds the fish into shrinking pools with little in them to eat.",
 "img": "fish/geb_RedBelliedPiranha.webp"
 },
 "geb_RedHeadCichlid": {
@@ -301,7 +301,7 @@ const FISHDETAIL = {
 "img": "fish/geb_SouthernFlounder.webp"
 },
 "geb_SouthernStingray": {
-"desc": "Hypanus americanus, the southern stingray, is a whiptail ray of the warm western Atlantic, from New Jersey to south-eastern Brazil. Its flat, diamond-shaped disc grows to about 1.5 m across; it spends the day buried in sand with only its eyes and spiracles showing, and fans the bottom at night for molluscs, worms and crustaceans. The serrated spine partway along its tail is used only in defence, but it is venomous and leaves a deep, painful wound.",
+"desc": "Hypanus americanus, the southern stingray, is a whiptail ray of the warm western Atlantic, from New Jersey to south-eastern Brazil. Its flat, diamond-shaped disc grows to about 1.5 m across; it spends the day buried in sand with only its eyes and spiracles showing, and fans the bottom at night for molluscs, worms and crustaceans. The serrated spine partway along its tail is used only in defense, but it is venomous and leaves a deep, painful wound.",
 "img": "fish/geb_SouthernStingray.webp"
 },
 "geb_SpottedMuskellunge": {

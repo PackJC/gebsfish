@@ -1,3 +1,13 @@
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
 class RepairFishingPole : RecipeBase {
 	override void Init() {
 		m_Name = "#repair";
@@ -58,7 +68,7 @@ class RepairFishingPole : RecipeBase {
 
 		// Cap the result at Worn (HealthLevel 1) instead of letting
 		// PluginRepairing bring it all the way to Pristine. Matches
-		// RepairBambooFishingNet behaviour so the player can't restore
+		// RepairBambooFishingNet behavior so the player can't restore
 		// a rod to factory condition with a single repair kit -- repairs
 		// keep items usable but show wear.
 		if (ingredients[1] && ingredients[1].GetHealthLevel() < 1)

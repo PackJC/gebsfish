@@ -26,7 +26,7 @@ class GebActionPullUpTrapCB : ActionContinuousBaseCB {
 };
 
 class GebActionPullUpTrap : ActionContinuousBase {
-	// 4 s plus a quarter of a second for each metre of line: about 5 s from
+	// 4 s plus a quarter of a second for each meter of line: about 5 s from
 	// 5 m, 9 s from 20 m, never more than 15 s.
 	static const float GEB_BASE_SECONDS = 4.0;
 	static const float GEB_SECONDS_PER_METRE = 0.25;

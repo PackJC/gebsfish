@@ -68,7 +68,7 @@ class CfgMods {
 					"gebsfish/scripts/5_mission"
 				};
 			};
-			// The mod's own inventory icons (the fish mount slot's ghost icon).
+			// The mod's own inventory icons (the fish mount slot's ghost icon and the jon boat's category icons).
 			class imageSets {
 				files[] = {
 					"gebsfish/gui/gebsfish.imageset"

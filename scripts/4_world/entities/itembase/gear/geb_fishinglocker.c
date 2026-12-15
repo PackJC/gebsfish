@@ -34,7 +34,7 @@ class geb_Locker_Base : DeployableContainer_Base {
 	}
 
 	// Back into hands only once it is empty, cargo and spots alike: a full
-	// two-metre locker carried about would be a stash on legs.
+	// two-meter locker carried about would be a stash on legs.
 	override bool CanPutIntoHands(EntityAI parent) {
 		if (!super.CanPutIntoHands(parent))
 			return false;
@@ -83,9 +83,9 @@ class geb_Locker_Base : DeployableContainer_Base {
 		}
 	}
 
-	// Moves the spot's bone (animations <spot>_x/_y/_z: 0.5 + metres / 4) so the
+	// Moves the spot's bone (animations <spot>_x/_y/_z: 0.5 + meters / 4) so the
 	// item's loot box lands as its spot's rules say, per locker axis: l its low
-	// side on the spot's point, h its high side, c centred, o the item's own
+	// side on the spot's point, h its high side, c centered, o the item's own
 	// origin left there. Nothing is ever pushed into the ground. Runs on the
 	// server and on every client that sees the attachment, so both sides place it
 	// from the same item.

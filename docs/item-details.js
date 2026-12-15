@@ -26,7 +26,7 @@ const ITEMDETAIL = {
 },
 "geb_BlueCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_BlueCooler.webp",
 "name": "Blue Cooler"
 },
@@ -86,7 +86,7 @@ const ITEMDETAIL = {
 },
 "geb_BoatTrailer": {
 "cat": "boat",
-"desc": "BETA TESTING - NOT COMPLETED. USE AT YOUR OWN RISK. A galvanized single-axle boat trailer with carpeted bunks, a winch and a jack, on two Gunter 2 wheels. It carries a jon boat or a rubber boat: winch one on at the bow, then back the trailer into the water to launch it. Back a car up until its hitch meets the coupler, then hitch up. Back up slowly: if it jackknifes or the car crashes, it breaks loose.",
+"desc": "BETA TESTING - NOT COMPLETED. USE AT YOUR OWN RISK. A galvanized single-axle boat trailer with carpeted bunks, a winch and a jack, on two Gunter 2 wheels. It carries a jon boat or a rubber boat: winch one on at the bow, then back the trailer into the water to launch it. Back a car up until its hitch meets the coupler and the trailer hitches on by itself. Back up slowly: if it jackknifes or the car crashes, it breaks loose.",
 "img": "items/geb_BoatTrailer.webp",
 "name": "Boat Trailer"
 },
@@ -110,7 +110,7 @@ const ITEMDETAIL = {
 },
 "geb_BrownCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_BrownCooler.webp",
 "name": "Brown Cooler"
 },
@@ -176,7 +176,7 @@ const ITEMDETAIL = {
 },
 "geb_CamoCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_CamoCooler.webp",
 "name": "Camouflage Cooler"
 },
@@ -320,7 +320,7 @@ const ITEMDETAIL = {
 },
 "geb_DesertCamoCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_DesertCamoCooler.webp",
 "name": "Desert Camouflage Cooler"
 },
@@ -476,7 +476,7 @@ const ITEMDETAIL = {
 },
 "geb_GreenCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_GreenCooler.webp",
 "name": "Green Cooler"
 },
@@ -578,7 +578,7 @@ const ITEMDETAIL = {
 },
 "geb_LightBlueCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_LightBlueCooler.webp",
 "name": "Light Blue Cooler"
 },
@@ -638,7 +638,7 @@ const ITEMDETAIL = {
 },
 "geb_LimeCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_LimeCooler.webp",
 "name": "Lime Cooler"
 },
@@ -842,7 +842,7 @@ const ITEMDETAIL = {
 },
 "geb_OrangeCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_OrangeCooler.webp",
 "name": "Orange Cooler"
 },
@@ -914,7 +914,7 @@ const ITEMDETAIL = {
 },
 "geb_PinkCamoCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_PinkCamoCooler.webp",
 "name": "Pink Camouflage Cooler"
 },
@@ -974,7 +974,7 @@ const ITEMDETAIL = {
 },
 "geb_PinkCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_PinkCooler.webp",
 "name": "Pink Cooler"
 },
@@ -1040,7 +1040,7 @@ const ITEMDETAIL = {
 },
 "geb_PurpleCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_PurpleCooler.webp",
 "name": "Purple Cooler"
 },
@@ -1106,7 +1106,7 @@ const ITEMDETAIL = {
 },
 "geb_RedCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_RedCooler.webp",
 "name": "Red Cooler"
 },
@@ -1262,7 +1262,7 @@ const ITEMDETAIL = {
 },
 "geb_SnowCamoCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_SnowCamoCooler.webp",
 "name": "Snow Camouflage Cooler"
 },
@@ -1388,13 +1388,13 @@ const ITEMDETAIL = {
 },
 "geb_SquidInkCan": {
 "cat": "food",
-"desc": "A flat tin of squid cooked in its own black ink, a Spanish favourite. The ring pull opens it by hand. If unopened, it will last two to five years depending on storage conditions.",
+"desc": "A flat tin of squid cooked in its own black ink, a Spanish favorite. The ring pull opens it by hand. If unopened, it will last two to five years depending on storage conditions.",
 "img": "items/geb_SquidInkCan.webp",
 "name": "Squid in Ink"
 },
 "geb_SquidInkCan_Opened": {
 "cat": "food",
-"desc": "A flat tin of squid cooked in its own black ink, a Spanish favourite. The ring pull opens it by hand. If unopened, it will last two to five years depending on storage conditions.",
+"desc": "A flat tin of squid cooked in its own black ink, a Spanish favorite. The ring pull opens it by hand. If unopened, it will last two to five years depending on storage conditions.",
 "img": "items/geb_SquidInkCan_Opened.webp",
 "name": "Squid in Ink (opened)"
 },
@@ -1412,7 +1412,7 @@ const ITEMDETAIL = {
 },
 "geb_YellowCooler": {
 "cat": "gear",
-"desc": "An insulated cooler for storing fish fillets. Slows or completely stops their natural decay so your catch stays fresh much longer than in a regular container.",
+"desc": "An insulated cooler for food and drink. Nothing rots inside it, and it chills what it holds to -5°C, so food slowly freezes. A frozen fish has to thaw before it can be filleted.",
 "img": "items/geb_YellowCooler.webp",
 "name": "Yellow Cooler"
 },

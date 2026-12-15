@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  /* The editor's own widgets, on top of styles.css. Its script colours things with these
+  /* The editor's own widgets, on top of styles.css. Its script colors things with these
      names (--dim, --accent2, --gold, ...), so they map onto the family palette here. */
   :root {
     --bg2: var(--tile);
@@ -1200,7 +1200,7 @@ function renderFish(){
   if (bad.length) {
     tallyBad(bad.length);
     host.appendChild(badRowsNotice({ kind: "fish", list: species, bad: bad, key: "Classname", noun: "Row", nouns: "rows", where: "fish.json's Species list",
-      why: "The server skips such rows (its log says “Skipping invalid fish.json Species row”), as the What will bite? tab does.",
+      why: "The server skips such rows (its log says “Skipping fish.json Species row N: …”), as the What will bite? tab does.",
       after: () => renderEditor("fish") }));
   }
   // A classname this mod doesn't ship (renamed by an update, or a typo) is
@@ -1488,7 +1488,7 @@ function biteEditor(f){
   const bars = [];
   for (let h = 0; h < 24; h++) {
     const b = document.createElement("div");
-    b.className = "bar" + ((h < 6 || h >= 20) ? " night" : "");
+    b.className = "bar" + ((h < 5 || h >= 20) ? " night" : "");  // the default Night window, 20:00 to 05:00
     bars.push(b);
     chart.appendChild(b);
   }
@@ -1722,7 +1722,7 @@ function renderBait(){
   sortSel.innerHTML = '<option value="mul">Strongest first</option><option value="name">Name A–Z</option><option value="file">File order</option>';
   bar.appendChild(search); bar.appendChild(sortSel);
   // One "i" for every multiplier below: bait.json explains them once, in MultiplierInfo.
-  attachHelp(bar, helpFor(data, "Multiplier", "How strongly this bait favours each fish in the catch pick. 1.0 = neutral (the same as leaving the fish out), above 1.0 likelier (2.0 = twice as likely), below 1.0 rarer, 0 rules the fish out. Only used while the bait preference system is on."),
+  attachHelp(bar, helpFor(data, "Multiplier", "How strongly this bait favors each fish in the catch pick. 1.0 = neutral (the same as leaving the fish out), above 1.0 likelier (2.0 = twice as likely), below 1.0 rarer, 0 rules the fish out. Only used while the bait preference system is on."),
     "About the multipliers");
   panel.appendChild(bar);
 
@@ -2106,7 +2106,7 @@ function renderGeneral(){
     const colSel = document.createElement("select");
     colSel.className = "cfg";
     colSel.setAttribute("aria-label", "Warning message color");
-    const colors = [["PredatorWarningMessageYellow", "Yellow"], ["PredatorWarningMessageRed", "Red"], ["PredatorWarningMessageGreen", "Green"], ["PredatorWarningMessageGrey", "Grey"]];
+    const colors = [["PredatorWarningMessageYellow", "Yellow"], ["PredatorWarningMessageRed", "Red"], ["PredatorWarningMessageGreen", "Green"], ["PredatorWarningMessageGrey", "Gray"]];
     // Explicit "none" option: without it, a config with every color flag at 0
     // would show Yellow (first option) while no flag is set, and re-picking the
     // already-shown Yellow fires no change event — leaving it unselectable.
@@ -2737,7 +2737,7 @@ function simCompute(src, inp){
   const junkCount = junk.reduce((s, j) => s + j.count, 0);
 
   // PickWeightedYieldIndex (always used): a fish entry weighs bound(weather)
-  // x bound(bait), both 1 when their systems are off. Normalising by the
+  // x bound(bait), both 1 when their systems are off. Normalizing by the
   // largest weight doesn't change the shares, so share = weight / total.
   const baitOn = B.loaded && B.enable;
   const rows = pool.map(r => {

@@ -8,7 +8,7 @@
 
 */
 
-// The Fish Drying Rack (FUTURE_IDEAS F21): an A-frame of long sticks lashed with
+// The Fish Drying Rack: an A-frame of long sticks lashed with
 // rope, with six fillet slots, GebDryingRackA-F, three on each side (CfgSlots in
 // data/tools/config.cpp; the fillets list them in inventorySlot[] in
 // data/fish/config.cpp).
@@ -66,7 +66,7 @@ class geb_FishDryingRack : ItemBase {
 	// How a fillet model hangs. The slot proxy holds vanilla's mackerel fillet
 	// by its tail; every other model is turned about its own X axis (turn), then
 	// its own Z axis (yaw), in degrees, then shifted along its own X, Y and Z (in
-	// metres) until its tail tip sits on the twine loop. The numbers are measured
+	// meters) until its tail tip sits on the twine loop. The numbers are measured
 	// on the models. A fillet on any other model isn't taken: it would hang the
 	// wrong way (the lobster tails and claws and the crab legs have their own).
 	static bool GebHangPose(EntityAI item, out float turn, out float yaw, out vector shift) {
@@ -334,7 +334,7 @@ class geb_FishDryingRack : ItemBase {
 	void GebDismantle(PlayerBase player) {
 		if (!g_Game.IsServer() || GetHierarchyParent())
 			return;
-		// half the rack's footprint (its geometry is 1.44 x 0.88 m), flat
+		// a little inside the rack's footprint (its geometry is 1.44 x 0.88 m), flat
 		MiscGameplayFunctions.DropAllItemsInInventoryInBounds(this, Vector(0.6, 0.15, 0.35));
 
 		vector at = GetPosition();

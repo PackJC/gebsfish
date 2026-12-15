@@ -19,45 +19,45 @@
 // the script class with the config name) extends its base.
 
 class geb_TunaCan_Base extends TunaCan {
-    override void Open() {
-        ReplaceEdibleWithNew(GetType() + "_Opened");
-    }
+	override void Open() {
+		ReplaceEdibleWithNew(GetType() + "_Opened");
+	}
 }
 
 class geb_SardinesCan_Base extends SardinesCan {
-    override void Open() {
-        ReplaceEdibleWithNew(GetType() + "_Opened");
-    }
+	override void Open() {
+		ReplaceEdibleWithNew(GetType() + "_Opened");
+	}
 }
 
 class geb_Pajka_Base extends Pajka {
-    override void Open() {
-        ReplaceEdibleWithNew(GetType() + "_Opened");
-    }
+	override void Open() {
+		ReplaceEdibleWithNew(GetType() + "_Opened");
+	}
 }
 
 class geb_Pate_Base extends Pate {
-    override void Open() {
-        ReplaceEdibleWithNew(GetType() + "_Opened");
-    }
+	override void Open() {
+		ReplaceEdibleWithNew(GetType() + "_Opened");
+	}
 }
 
 class geb_BrisketSpread_Base extends BrisketSpread {
-    override void Open() {
-        ReplaceEdibleWithNew(GetType() + "_Opened");
-    }
+	override void Open() {
+		ReplaceEdibleWithNew(GetType() + "_Opened");
+	}
 }
 
 class geb_PorkCan_Base extends PorkCan {
-    override void Open() {
-        ReplaceEdibleWithNew(GetType() + "_Opened");
-    }
+	override void Open() {
+		ReplaceEdibleWithNew(GetType() + "_Opened");
+	}
 }
 
 class geb_Lunchmeat_Base extends Lunchmeat {
-    override void Open() {
-        ReplaceEdibleWithNew(GetType() + "_Opened");
-    }
+	override void Open() {
+		ReplaceEdibleWithNew(GetType() + "_Opened");
+	}
 }
 
 // Flat tins: ring pull, opened by hand (vanilla's ActionOpen).

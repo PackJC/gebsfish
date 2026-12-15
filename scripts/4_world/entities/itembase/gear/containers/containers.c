@@ -1,14 +1,12 @@
 /*
 
   CREATED BY PACKJC
-  https://smokymountainsoftware.com
   https://github.com/PackJC/gebsfish
   https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
   https://discord.com/invite/G8uSGZ8yyf
   Contributions welcome via github
 
 */
-
 
 class geb_FilteredContainerBase : Container_Base {
 	protected TStringArray GetAllowedItemKinds() {
@@ -132,7 +130,7 @@ class geb_FilteredContainerBase : Container_Base {
 	// Never inside one of its own kind (a worm container in a worm container,
 	// any cooler in any cooler): the allow lists already refuse it on the
 	// receiving side, but vanilla doesn't route every inventory move through
-	// that check. ClassName() is the script class, which the colour variants
+	// that check. ClassName() is the script class, which the color variants
 	// share (a red cooler runs as geb_Cooler_base), and IsKindOf walks the
 	// config chain every variant is on.
 	override bool CanPutInCargo(EntityAI parent) {
@@ -205,10 +203,10 @@ class geb_MinnowBucket : geb_FilteredContainerBase {
 
 // Tackle-box allow lists. Three groups of entries:
 //
-//   1. ARTIFICIAL LURES -- "geb_Lure" catches all 16 lure variants via the
-//      config inheritance walk (geb_SpinnerBait1-4 / geb_SpoonLure1-4 /
-//      geb_Lure1-4 / geb_CurlyTailJig1-4 all extend geb_Lure). "Jig" stays
-//      for vanilla jigs.
+//   1. ARTIFICIAL LURES -- "geb_Lure" catches all 17 lures via the config
+//      inheritance walk (geb_SpinnerBait1-4 / geb_SpoonLure1-4 /
+//      geb_Lure1-4 / geb_CurlyTailJig1-4 and geb_FeatherJig all extend
+//      geb_Lure). "Jig" stays for vanilla jigs.
 //   2. LIVE BAIT -- worms (vanilla + grub + rubber), insects (grasshopper +
 //      cricket), minnows, salamander, bullfrog, crayfish, bitterlings, sardines, juvenile squid, and
 //      vanilla shrimp as its own class only (s_Exact). Players can stash bait
@@ -239,7 +237,7 @@ class geb_SmallTackleBase : geb_FilteredContainerBase {
 		"geb_FatHeadMinnow", "geb_RedSalamander", "geb_AmericanBullFrog",
 		"geb_Crayfish_Base", "Bitterlings", "Sardines", "geb_SquidJuvenile_Base",
 		// Tools / containers
-		"geb_FishGloves_Base",  // every colour of fishing gloves, and any added later
+		"geb_FishGloves_Base",  // every color of fishing gloves, and any added later
 		"geb_WormContainer", "geb_BugContainer", "geb_BambooFishingNet",
 		"geb_FishingRodRepairKit",
 		"Hook", "BoneHook", "WoodenHook", "geb_FishKnife_Base", "BoneKnife", "Pliers"
@@ -269,7 +267,7 @@ class geb_LargeTackleBase : geb_FilteredContainerBase {
 		"geb_FatHeadMinnow", "geb_RedSalamander", "geb_AmericanBullFrog",
 		"geb_Crayfish_Base", "Bitterlings", "Sardines", "geb_SquidJuvenile_Base",
 		// Tools / containers
-		"geb_FishGloves_Base",  // every colour of fishing gloves, and any added later
+		"geb_FishGloves_Base",  // every color of fishing gloves, and any added later
 		"geb_WormContainer", "geb_BugContainer", "geb_BambooFishingNet",
 		"geb_FishingRodRepairKit",
 		"Hook", "BoneHook", "WoodenHook", "geb_FishKnife_Base", "BoneKnife",
@@ -282,10 +280,11 @@ class geb_LargeTackleBase : geb_FilteredContainerBase {
 	}
 };
 
-// Cooler container -- preserves the fish products parented in its cargo.
-// The actual decay stop lives in the modded Edible_Base.ProcessDecay
-// override (see edible_base/geb_ediblebase.c). This class only handles
-// cargo filtering + nesting prevention.
+// Cooler container -- keeps the food and drink in its cargo fresh. The
+// decay stop lives in the modded Edible_Base.ProcessDecay override (see
+// edible_base/geb_ediblebase.c). This class filters its cargo, chills it
+// (OnCoolingTick), controls its own temperature and breathes the cold
+// mist; geb_FilteredContainerBase keeps coolers out of coolers.
 //
 // Named geb_Cooler_base to match the config-side base class. The
 // colored variants (geb_RedCooler / geb_BlueCooler / etc.) don't need
@@ -345,15 +344,10 @@ class geb_Cooler_base : geb_FilteredContainerBase {
 		return !IsRuined();
 	}
 
-	// A cooler is chilly at all times (Cole, 2026-10-14): wherever it stands,
-	// on the ground, a boat's deck or the locker, empty or full, it breathes a
-	// cold mist every few seconds. Not while ruined or carried by a player.
-	// Client-side. It first waited for frozen contents (the better part of half
-	// an hour after stocking it), then for contents at 0 C, used the faint
-	// breath puff and rose from the cooler's end rather than its lid
-	// (cooler.p3d's lid is +X); Cole saw it in neither build.
+	// A cooler is chilly at all times: wherever it stands, on the ground, a
+	// boat's deck or the locker, empty or full, it breathes a cold mist every
+	// few seconds. Not while ruined or carried by a player. Client-side.
 	protected const int GEB_MIST_INTERVAL_MS = 4000;
-	protected string m_GebMistState;   // TEMPORARY: the last state logged
 
 	override void EEInit() {
 		super.EEInit();
@@ -369,12 +363,6 @@ class geb_Cooler_base : geb_FilteredContainerBase {
 
 	protected void GebColdMist() {
 		string state = GebMistState();
-		// TEMPORARY (2026-10-14, Cole: "the cooler still doesn't have the cold
-		// particles"): each client logs a cooler's state when it changes.
-		if (state != m_GebMistState) {
-			m_GebMistState = state;
-			Print("[gebsfish cooler check] " + GetType() + " at " + GetPosition().ToString() + ": " + state);
-		}
 		if (state != "mist")
 			return;
 		EffectParticle mist = new EffBreathVapourHeavy();
@@ -480,7 +468,7 @@ class geb_Cooler_base : geb_FilteredContainerBase {
 	}
 };
 
-// The colours (geb_RedTackle, geb_OldRedTackle, ...) have no script class of
+// The colors (geb_RedTackle, geb_OldRedTackle, ...) have no script class of
 // their own: they run as their config parent's, like the coolers.
 class geb_SmallTackle : geb_SmallTackleBase {};
 class geb_OldTackleBase : geb_LargeTackleBase {};

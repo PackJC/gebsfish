@@ -33,7 +33,7 @@
 // wrecked car, car gone, coupler pulled off the ball), plays the sounds, and
 // lights the tail lights with the car's.
 //
-// The boat is the real boat, so its colour, deck gear, fuel, cargo and
+// The boat is the real boat, so its color, deck gear, fuel, cargo and
 // lights travel with it. On the trailer its physics body is made kinematic
 // and it is posed from the trailer every frame: on the server, which syncs it
 // to everyone, and on each client from its own copy of the trailer, so it
@@ -47,7 +47,7 @@
 // ---------------------------------------------------------------------------
 class geb_BoatTrailer extends CarScript {
 	static const float GEB_WHEEL_RADIUS = 0.304;     // Hatchback_02_Wheel
-	static const float GEB_TRACK = 0.88;             // wheel centre from the middle
+	static const float GEB_TRACK = 0.88;             // wheel center from the middle
 	static const float GEB_COUPLER_Y = 0.15;         // coupler cup above the axle (the model's "coupler" point)
 	static const float GEB_COUPLER_Z = 4.2;          // and ahead of it
 	static const float GEB_JACK_TRAVEL = 0.22;       // the jack winds up this far when hitched (Model.cfg)
@@ -67,8 +67,7 @@ class geb_BoatTrailer extends CarScript {
 	static const float GEB_HITCH_MAX_ANGLE = 65.0;   // car to trailer once it swings onto the ball (it breaks off past GEB_JACKKNIFE)
 	static const float GEB_PLAYER_REACH = 3.5;       // player to coupler
 	static const float GEB_STOPPED = 1.0;            // m/s: the car must be this slow to hitch, unhitch, winch or launch
-	// TEMPORARY (2026-10-13, Cole: "if you back into it it will auto connect"):
-	// a parked trailer hitches itself to a car backed up to it
+	// Auto-hitch: a parked trailer hitches itself to a car backed up to it
 	static const float GEB_AUTO_REACH = 2.0;         // the zones' gap (GEB_HITCH_REACH), backing in
 	static const float GEB_AUTO_SPEED = 4.0;         // m/s, at most
 	static const float GEB_AUTO_REARM = 3.5;         // after letting go, that car's back end must first move this far off
@@ -142,13 +141,12 @@ class geb_BoatTrailer extends CarScript {
 
 	// each machine's own
 	protected CarScript m_GebCar;
-	protected CarScript m_GebAutoBlock;   // TEMPORARY: the car it last let go of (no instant re-hitch)
+	protected CarScript m_GebAutoBlock;   // the car it last let go of (no instant re-hitch)
 	protected bool m_GebWasHitched;
 	protected PhysicsBallSocketJoint m_GebJoint;    // this machine's coupler-to-ball joint (an engine handle:
 	                                                // never compared with null, m_GebJoined says if it is there)
 	protected bool m_GebJoined;
 	protected CarScript m_GebJointCar;    // the car it joins (null: gone, and the engine dropped the joint)
-	protected float m_GebTowLogClock;     // TEMPORARY: the once-a-second tow log
 	protected float m_GebSnapGap;         // client: how far its copy was off the ball before this frame's snap
 	protected bool m_GebTicking;          // wants a tick every frame
 	protected bool m_GebInQueue;          // in the post-update queue
@@ -172,7 +170,7 @@ class geb_BoatTrailer extends CarScript {
 	protected bool m_GebBoatSmall;        // it is on the small-item layer on this machine
 	protected int m_GebBoatLayer;         // its own layer meanwhile
 	protected float m_GebBoatSyncClock;
-	protected vector m_GebParkedAt;       // server, parked with a boat on: where the boat was last posed
+	protected vector m_GebParkedAt;       // server, parked with a boat on: where the trailer stood when the boat was last posed
 	protected vector m_GebParkedTurn;
 	protected bool m_GebParkedMoved;
 	protected bool m_GebRelink;           // server, after a restart: find the boat it was saved with
@@ -187,7 +185,7 @@ class geb_BoatTrailer extends CarScript {
 	protected int m_GebCarPid4;
 
 	void geb_BoatTrailer() {
-		m_dmgContactCoef = 0.02;          // a towed trailer clips kerbs and posts: it takes less than a car
+		m_dmgContactCoef = 0.02;          // a towed trailer clips curbs and posts: it takes less than a car
 		RegisterNetSyncVariableBool("m_GebHitched");
 		RegisterNetSyncVariableInt("m_GebCarLow", int.MIN, int.MAX);
 		RegisterNetSyncVariableInt("m_GebCarHigh", int.MIN, int.MAX);
@@ -272,7 +270,7 @@ class geb_BoatTrailer extends CarScript {
 		// one whose wheels a player took off stays that way.
 		if (g_Game.IsServer()) {
 			g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebFitNewWheels, 1000, false);
-			g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebAutoHitchScan, GEB_AUTO_SCAN_MS, true);    // TEMPORARY
+			g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebAutoHitchScan, GEB_AUTO_SCAN_MS, true);
 		}
 	}
 
@@ -339,7 +337,6 @@ class geb_BoatTrailer extends CarScript {
 			g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebRelinkBoat, 2000, false);
 		if (m_GebRelinkCar)
 			g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebRelinkCar, 2500, false);
-		g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebWheelProbe, 4000, false, 0);    // TEMPORARY
 	}
 
 	// Server, a moment after a restart.
@@ -373,14 +370,6 @@ class geb_BoatTrailer extends CarScript {
 			GetInventory().CreateAttachmentEx("Hatchback_02_Wheel", InventorySlots.GetSlotIdFromString("GebTrailerWheel_L"));
 		if (!GebWheelIn("GebTrailerWheel_R"))
 			GetInventory().CreateAttachmentEx("Hatchback_02_Wheel", InventorySlots.GetSlotIdFromString("GebTrailerWheel_R"));
-		g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebWheelProbe, 3000, false, 0);    // TEMPORARY
-	}
-
-	// TEMPORARY (2026-10-14: the engine had linked no tyre, "present 0", as the
-	// model's fire geometry had no wheel proxies): server, a few seconds after
-	// spawn or load, log the wheels.
-	protected void GebWheelProbe(int pass) {
-		Print("[gebsfish trailer check] wheel probe " + pass.ToString() + ": " + GebWheelDiag());
 	}
 
 	override void EEKilled(Object killer) {
@@ -392,9 +381,7 @@ class geb_BoatTrailer extends CarScript {
 	// A trailer that goes away drops its boat: it gets its physics back.
 	override void EEDelete(EntityAI parent) {
 		super.EEDelete(parent);
-		g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(GebAutoHitchScan);    // TEMPORARY
-		g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(GebWheelProbe);       // TEMPORARY
-		g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(GebLaunchLog);        // TEMPORARY
+		g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(GebAutoHitchScan);
 		g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(GebResyncBoat);
 		GebDropJoint();
 		m_GebTicking = false;
@@ -413,116 +400,7 @@ class geb_BoatTrailer extends CarScript {
 		}
 	}
 
-	// TEMPORARY (2026-10-13): Cole gets no hitch or winch prompt at all. Logs what
-	// the prompts see to the client script log ("[gebsfish trailer check]"), each
-	// line only when it changes. Remove once found (and the calls in
-	// geb_actiontrailerhitch.c marked TEMPORARY).
-	protected static ref map<string, string> s_GebDiagLast;
-
-	static void GebDiag(string key, string line) {
-		if (!s_GebDiagLast)
-			s_GebDiagLast = new map<string, string>;
-		string last;
-		if (s_GebDiagLast.Find(key, last) && last == line)
-			return;
-		s_GebDiagLast.Set(key, line);
-		Print("[gebsfish trailer check] " + key + ": " + line);
-	}
-
-	static string GebR(float v, float step) {
-		return (Math.Round(v / step) * step).ToString();
-	}
-
-	// TEMPORARY (2026-10-14, Cole: "still in the ground, it drags worse, the
-	// wheels do not spin"): the engine's own view of each wheel, and how high the
-	// axle stands over the ground (0.30 on its tyres, 0.14 on its bare hubs).
-	string GebWheelDiag() {
-		vector pos = GetPosition();
-		float ground = g_Game.SurfaceRoadY3D(pos[0], pos[1] + 2.0, pos[2], RoadSurfaceDetection.UNDER);
-		string s = "axle over ground " + GebR(pos[1] - ground, 0.01) + " m, mass " + GebR(dBodyGetMass(this), 1) + ", wheels " + WheelCount().ToString() + " (present " + WheelCountPresent().ToString() + ")";
-		for (int i = 0; i < WheelCount(); i++) {
-			string what = "none";
-			EntityAI wheel = WheelGetEntity(i);
-			if (wheel)
-				what = wheel.GetType();
-			vector hub = WheelGetPositionLS(i);
-			s += "; #" + i.ToString() + " " + what + " at " + GebR(hub[0], 0.01) + " " + GebR(hub[1], 0.01) + " " + GebR(hub[2], 0.01) + ", contact " + WheelHasContact(i).ToString() + ", locked " + WheelIsLocked(i).ToString() + ", spin " + GebR(WheelGetAngularVelocity(i), 0.1);
-		}
-		return s;
-	}
-
-	string GebDiagHitch(PlayerBase player) {
-		string s = "turn " + GebTurn().ToString() + ", hitched " + m_GebHitched.ToString() + ", wheels " + GebHasWheels().ToString() + ", player to coupler " + GebR(vector.Distance(player.GetPosition(), GebCouplerWS()), 0.5) + " m | " + GebWheelDiag();
-		array<Object> near = new array<Object>();
-		g_Game.GetObjectsAtPosition3D(GebCouplerWS(), 15, near, null);
-		int cars = 0;
-		foreach (Object o : near) {
-			CarScript car = CarScript.Cast(o);
-			if (!car || geb_BoatTrailer.Cast(car))
-				continue;
-			cars++;
-			s += " | " + car.GetType() + " may tow " + GebCanTow(car).ToString() + ", towing " + GebIsTowing(car).ToString() + ", speed " + GebR(GetVelocity(car).Length(), 0.5);
-			vector ball;
-			if (!GebHitchPoint(car, ball)) {
-				s += ", NO HITCH POINT";
-				continue;
-			}
-			vector ballWS = car.ModelToWorld(ball);
-			vector along = ballWS - GetPosition();
-			along[1] = 0;
-			along.Normalize();
-			float dot = vector.Dot(along, GebCarForward(car, ball));
-			vector onTrailer = GebD(WorldToModel(ballWS));    // p3d terms: z 4.2 = the coupler (tongue tip), 0 = the axle, -1.7 = the back end
-			s += ", back end to front " + GebR(GebZoneGap(car), 0.25) + " m, ball to coupler " + GebR(vector.Distance(ballWS, GebCouplerWS()), 0.5) + " m (on the trailer at z " + GebR(onTrailer[2], 0.5) + ", x " + GebR(onTrailer[0], 0.5) + "), angle " + GebR(Math.Acos(Math.Clamp(dot, -1, 1)) * Math.RAD2DEG, 5) + " deg, fits " + GebFits(car).ToString();
-		}
-		if (cars == 0)
-			s += " | no car within 15 m of the coupler";
-		return s;
-	}
-
-	string GebDiagWinch(PlayerBase player) {
-		vector roller = GebRollerWS();
-		string s = "boat state " + m_GebBoatState.ToString() + ", player to roller " + GebR(vector.Distance(player.GetPosition(), roller), 0.5) + " m, car stopped " + GebCarStopped().ToString();
-		vector along = GebForward();
-		along[1] = 0;
-		along.Normalize();
-		array<Object> near = new array<Object>();
-		g_Game.GetObjectsAtPosition3D(roller, 15, near, null);
-		int boats = 0;
-		foreach (Object o : near) {
-			BoatScript boat = BoatScript.Cast(o);
-			if (!boat)
-				continue;
-			boats++;
-			vector bowward = boat.GetDirection() * (-GebTurn());
-			bowward[1] = 0;
-			bowward.Normalize();
-			float dot = vector.Dot(bowward, along);
-			s += " | " + boat.GetType() + " carries " + GebCarries(boat).ToString() + ", crew " + GebHasCrew(boat).ToString() + ", speed " + GebR(GetVelocity(boat).Length(), 0.5) + ", bow to roller " + GebR(vector.Distance(boat.ModelToWorld(GebD(GebBowOf(boat))), roller), 0.5) + " m, angle " + GebR(Math.Acos(Math.Clamp(dot, -1, 1)) * Math.RAD2DEG, 5) + " deg";
-		}
-		if (boats == 0)
-			s += " | no boat within 15 m of the roller";
-		return s;
-	}
-
-	static string GebDiagFromCar(CarScript car, PlayerBase player) {
-		string s = car.GetType();
-		array<Object> near = new array<Object>();
-		g_Game.GetObjectsAtPosition3D(car.GetPosition(), 20, near, null);
-		int trailers = 0;
-		foreach (Object o : near) {
-			geb_BoatTrailer t = geb_BoatTrailer.Cast(o);
-			if (!t)
-				continue;
-			trailers++;
-			s += " | trailer: " + t.GebDiagHitch(player);
-		}
-		if (trailers == 0)
-			s += " | no trailer within 20 m";
-		return s;
-	}
-
-	// TEMPORARY (2026-10-13): server, four times a second while parked: a car
+	// Server, four times a second while parked: a car
 	// backed up with its back end at the trailer's front (GEB_AUTO_REACH), slow,
 	// lined up and allowed to tow is hitched. The car it last let go of must
 	// first move off.
@@ -547,8 +425,6 @@ class geb_BoatTrailer extends CarScript {
 			}
 		}
 	}
-
-	// ------------------------------------------------------------ hitching
 
 	// ------------------------------------------------------------ the p3d's numbers in the game
 	// Every trailer and boat number in this file was read off the p3d files
@@ -586,6 +462,8 @@ class geb_BoatTrailer extends CarScript {
 		return ModelToWorld(GebD(Vector(0, GEB_COUPLER_Y, GEB_COUPLER_Z)));
 	}
 
+	// ------------------------------------------------------------ hitching
+
 	bool GebAtCoupler(PlayerBase player) {
 		return vector.Distance(player.GetPosition(), GebCouplerWS()) <= GEB_PLAYER_REACH;
 	}
@@ -597,11 +475,11 @@ class geb_BoatTrailer extends CarScript {
 	}
 
 	// Where a car's hitch ball is, in its model space: in the middle, just
-	// behind its geometry, at the height that keeps the trailer level. The back
+	// behind its geometry, at GEB_HITCH_HEIGHT (a little above level). The back
 	// is the end with the rear damage zone, or else the end away from the
 	// headlights (the M3S cargo and covered trucks have no rear zone, and the
 	// cargo one no engine point either), or else away from the engine. The
-	// ground is where its tyres stand. Checked on every vanilla car: the ball
+	// ground is where its tires stand. Checked on every vanilla car: the ball
 	// ends up 0.17-0.29 m behind the bumper of the cars, about 0.3 m behind and
 	// just under the M3S's higher bumper.
 	static bool GebHitchPoint(CarScript hauler, out vector ball) {
@@ -626,9 +504,9 @@ class geb_BoatTrailer extends CarScript {
 				rear = 1;
 		}
 
-		// The ground: where its tyres touch it, in its model space. With none
+		// The ground: where its tires touch it, in its model space. With none
 		// touching (in the air, or a client's copy of a parked car), its hubs
-		// less the tyres' radius. WheelGetPositionLS is in the body's centre-of-
+		// less the tires' radius. WheelGetPositionLS is in the body's center-of-
 		// mass frame, not its model space (and sits a little up, at the top of
 		// the suspension's travel): read as model space it put the ball 0.6 m
 		// low, under the car, and the trailer's nose levered the car's rear
@@ -779,7 +657,8 @@ class geb_BoatTrailer extends CarScript {
 		return vector.Dot(along, GebCarForward(hauler, ball)) >= Math.Cos(GEB_HITCH_MAX_ANGLE * Math.DEG2RAD);
 	}
 
-	// A car parked with its ball at the coupler, not towing already.
+	// A car backed up to the trailer's front, stopped and lined up (GebFits),
+	// not towing already.
 	CarScript GebFindHauler() {
 		if (m_GebHitched || IsDamageDestroyed() || !GebHasWheels())
 			return null;
@@ -793,8 +672,8 @@ class geb_BoatTrailer extends CarScript {
 		return null;
 	}
 
-	// The same from the car's end: a free trailer on its wheels with its
-	// coupler at this car's ball.
+	// The same from the car's end: a free trailer on its wheels with its front
+	// at this car's back end (GebFits).
 	static geb_BoatTrailer GebFreeTrailerFor(CarScript hauler) {
 		vector ball;
 		if (!hauler || !GebHitchPoint(hauler, ball))
@@ -838,7 +717,7 @@ class geb_BoatTrailer extends CarScript {
 	void GebBreakOff(bool byHand) {
 		if (!m_GebHitched)
 			return;
-		m_GebAutoBlock = m_GebCar;    // TEMPORARY: it doesn't hitch straight back on
+		m_GebAutoBlock = m_GebCar;    // it doesn't hitch straight back on
 		GebDropJoint();
 		m_GebHitched = false;
 		m_GebBrokeLoose = !byHand;
@@ -864,9 +743,9 @@ class geb_BoatTrailer extends CarScript {
 		vector coupler = GebD(Vector(0, GEB_COUPLER_Y, GEB_COUPLER_Z));
 		if (MemoryPointExists("coupler"))
 			coupler = GetMemoryPointPos("coupler");
-		// The joint's points are in each body's centre-of-mass frame, not its
+		// The joint's points are in each body's center-of-mass frame, not its
 		// model space: given model points, the coupler hung 1.2 m off the ball
-		// (2026-10-14 test), which is the two bodies' centre-of-mass offsets.
+		// (2026-10-14 test), which is the two bodies' center-of-mass offsets.
 		vector p1 = ball - dBodyGetCenterOfMass(hauler);
 		vector p2 = coupler - dBodyGetCenterOfMass(this);
 		m_GebJoint = PhysicsJoint.CreateBallSocket(hauler, this, p1, p2, true, -1);
@@ -1027,7 +906,6 @@ class geb_BoatTrailer extends CarScript {
 					GebSnapToBall(hauler);
 				if (!g_Game.IsHeadlessOrDedicatedServer())
 					GebUpdateLights(hauler);
-				GebTowLog(hauler, dt);    // TEMPORARY
 			}
 		}
 		GebBoatTick(dt);
@@ -1055,36 +933,6 @@ class geb_BoatTrailer extends CarScript {
 		SetPosition(GetPosition() + gap);
 		if (body && !wasActive && dBodyIsActive(this))
 			dBodyActive(this, ActiveState.INACTIVE);
-	}
-
-	// TEMPORARY (2026-10-13): what each machine sees while it tows, once a
-	// second ("[gebsfish trailer check] tow" in the server and client script logs).
-	protected void GebTowLog(CarScript hauler, float dt) {
-		m_GebTowLogClock += dt;
-		if (m_GebTowLogClock < 1.0)
-			return;
-		m_GebTowLogClock = 0;
-		string side = "client";
-		if (g_Game.IsServer())
-			side = "server";
-		vector ballWS = hauler.ModelToWorld(Vector(m_GebBallX, m_GebBallY, m_GebBallZ));
-		vector pos = GetPosition();
-		bool active = dBodyIsSet(this) && dBodyIsActive(this);
-		vector gap = hauler.VectorToLocal(GebCouplerWS() - ballWS);
-		vector comCar = vector.Zero;
-		if (dBodyIsSet(hauler))
-			comCar = dBodyGetCenterOfMass(hauler);
-		vector comTrailer = vector.Zero;
-		if (dBodyIsSet(this))
-			comTrailer = dBodyGetCenterOfMass(this);
-		int carTouching = 0;
-		for (int w = 0; w < hauler.WheelCount(); w++) {
-			if (hauler.WheelHasContact(w))
-				carTouching++;
-		}
-		Print("[gebsfish trailer check] tow " + side + " gap in car space " + gap.ToString() + ", ball height in car space " + GebR(m_GebBallY, 0.01) + ", car wheels on the ground " + carTouching.ToString() + " of " + hauler.WheelCount().ToString() + ", car centre of mass " + comCar.ToString() + ", trailer centre of mass " + comTrailer.ToString());
-		Print("[gebsfish trailer check] tow " + side + " wheels: " + GebWheelDiag());
-		Print("[gebsfish trailer check] tow " + side + ": joint " + m_GebJoined.ToString() + ", body active " + active.ToString() + ", coupler to ball " + GebR(vector.Distance(ballWS, GebCouplerWS()), 0.05) + " m, client snap " + GebR(m_GebSnapGap, 0.05) + " m, trailer speed " + GebR(GetVelocity(this).Length(), 0.1) + ", car speed " + GebR(GetVelocity(hauler).Length(), 0.1) + ", trailer at " + GebR(pos[0], 0.1) + " " + GebR(pos[1], 0.05) + " " + GebR(pos[2], 0.1));
 	}
 
 	// ------------------------------------------------------------ towing
@@ -1408,7 +1256,6 @@ class geb_BoatTrailer extends CarScript {
 	protected void GebBoatChanged() {
 		int was = m_GebBoatSeen;
 		m_GebBoatSeen = m_GebBoatState;
-		GebBoatLog(was);    // TEMPORARY
 		if (was == GEB_BOAT_LOADING && m_GebBoatState == GEB_BOAT_LOADED)
 			GebPlay(GEB_SND_SETTLE, GetPosition());
 		else if (m_GebBoatState == GEB_BOAT_LAUNCHING)
@@ -1420,8 +1267,6 @@ class geb_BoatTrailer extends CarScript {
 			BoatScript boat = GebResolveBoat();
 			if (boat)
 				GebUnfreezeBoat(boat);
-			if (boat && was == GEB_BOAT_LAUNCHING)
-				g_Game.GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(GebLaunchLog, 3000, false, boat);    // TEMPORARY
 			// (a deleted boat can't be let go; the next one starts afresh either way)
 			m_GebBoatFrozen = false;
 			m_GebBoatSmall = false;
@@ -1438,27 +1283,6 @@ class geb_BoatTrailer extends CarScript {
 			GebBoatRefresh();
 		}
 		GebUpdateTick();
-	}
-
-	// TEMPORARY (2026-10-13, Cole: "why did the boat remove when I tried to
-	// launch it"): each machine logs where the boat and the trailer are when the
-	// boat's state changes ("[gebsfish trailer check] boat").
-	protected void GebBoatLog(int was) {
-		if (was == m_GebBoatState)
-			return;
-		string side = "client";
-		if (g_Game.IsServer())
-			side = "server";
-		string where = "no boat";
-		BoatScript boat = GebResolveBoat();
-		if (boat) {
-			vector b = boat.GetPosition();
-			where = boat.GetType() + " at " + GebR(b[0], 0.1) + " " + GebR(b[1], 0.05) + " " + GebR(b[2], 0.1);
-			if (g_Game.IsServer())
-				where += ", health " + GebR(boat.GetHealth01("", ""), 0.01);
-		}
-		vector t = GetPosition();
-		Print("[gebsfish trailer check] boat " + side + ": state " + was.ToString() + " -> " + m_GebBoatState.ToString() + ", " + where + ", trailer at " + GebR(t[0], 0.1) + " " + GebR(t[1], 0.05) + " " + GebR(t[2], 0.1) + ", hitched " + m_GebHitched.ToString());
 	}
 
 	// Kinematic, on the small-item layer, while it is on the trailer (or
@@ -1535,23 +1359,6 @@ class geb_BoatTrailer extends CarScript {
 			boat.SetPosition(boat.GetPosition() + Vector(0, lift, 0));
 	}
 
-	// TEMPORARY (2026-10-14, Cole: the boat he launched on land disappeared):
-	// each machine logs where the boat is 3 s after it was let go, and whether
-	// it is moving.
-	protected void GebLaunchLog(BoatScript boat) {
-		string side = "client";
-		if (g_Game.IsServer())
-			side = "server";
-		if (!boat) {
-			Print("[gebsfish trailer check] after launch " + side + ": the boat is gone");
-			return;
-		}
-		vector b = boat.GetPosition();
-		float ground = g_Game.SurfaceRoadY3D(b[0], b[1] + 3.0, b[2], RoadSurfaceDetection.UNDER);
-		bool active = dBodyIsSet(boat) && dBodyIsActive(boat);
-		Print("[gebsfish trailer check] after launch " + side + ": " + boat.GetType() + " at " + GebR(b[0], 0.1) + " " + GebR(b[1], 0.05) + " " + GebR(b[2], 0.1) + ", ground there " + GebR(ground, 0.05) + ", speed " + GebR(GetVelocity(boat).Length(), 0.1) + ", body active " + active.ToString());
-	}
-
 	// Server: it's off the trailer, its own boat again.
 	protected void GebReleaseBoat() {
 		BoatScript boat = m_GebBoat;
@@ -1572,7 +1379,7 @@ class geb_BoatTrailer extends CarScript {
 	// Server: tell every player where the boat really is. Posed with SetTransform
 	// and sent with Synchronize alone, a player's copy stopped following partway
 	// through a tow and, once the boat was let go, showed it where the network
-	// last had it, hundreds of metres back up the road, while it lay by the
+	// last had it, hundreds of meters back up the road, while it lay by the
 	// trailer (Cole, 2026-10-14: launched after a tow, the boat was gone). A
 	// SetPosition at the same spot also moves it the game's own way.
 	protected void GebResyncBoat(BoatScript boat) {

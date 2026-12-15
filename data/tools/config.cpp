@@ -299,7 +299,7 @@ class cfgVehicles {
 		};
 	};
 
-	// The Fish Drying Rack (geb_fishdryingrack.c, FUTURE_IDEAS F21): an A-frame
+	// The Fish Drying Rack (geb_fishdryingrack.c): an A-frame
 	// of long sticks lashed with rope, every face on vanilla's long wooden stick
 	// material. Six fillet slots; raw fillets hung on a rack standing in the
 	// world dry to the dried stage without a fire (general.json
@@ -523,11 +523,12 @@ class cfgVehicles {
 		};
 	};
 
-	// The Fish Tank: a 60 x 30 x 35 cm tabletop aquarium (gravel, plants, a rock, an air stone) with four
-	// mini reef fish -- Siamese tigerfish, blue tang, angelfish, redhead cichlid -- swimming loops. A trader
-	// or admin item: never world loot and never crafted (typesxml.c writes it with nominal 0). The fish move on
-	// Model.cfg fishtank's "time" animations, no script; the air stone's bubbles are a client-side particle
-	// (geb_fishtank.c). Placed like the drying rack: a heavy item set down with vanilla's hologram and
+	// The Fish Tank: a 60 x 30 x 35 cm tabletop aquarium (gravel, plants, a rock, an air stone) with five
+	// mini fish -- Siamese tigerfish, blue tang, angelfish, redhead cichlid, severum -- and a six-minnow school
+	// swimming loops. From traders, admins or, rarely, a treasure catch: never world loot and never crafted
+	// (typesxml.c writes it with nominal 0). The fish move on Model.cfg fishtank's "time" animations, no
+	// script; the bubbles (air stone, volcano, chest) and the filter's water are client-side particles
+	// (geb_fishtank.c). Placed like the drying rack's kit: a heavy item set down with vanilla's hologram and
 	// deploy actions. "placing" is only the opaque section (frame, hood, gravel, rocks, sword plants), so the
 	// hologram ghosts that while the glass, water, plants and fish show as they are. The glass and water
 	// are one alpha-blended layer (fishtank_glass, drawn last), the elder plants alpha-tested.
@@ -574,8 +575,8 @@ class cfgVehicles {
 
 	// The Fish Tank Stand: a varnished wooden aquarium cabinet, 0.66 x 0.36 x 0.75 m, with two panelled
 	// doors and a 10x5 cupboard for fish food and tackle. The Fish Tank stands on its top (slot
-	// GebFishTank). Crafted from 8 planks and 16 nails (CraftFishTankStand; trader or admin only until
-	// 2026-10-14), nominal 0 in typesxml.c. A placed
+	// GebFishTank). Crafted from 8 planks and 16 nails (CraftFishTankStand),
+	// nominal 0 in typesxml.c. A placed
 	// container like the Fishing Locker (geb_fishtankstand.c): vanilla's hologram and place actions,
 	// carried in both hands and only when empty. Every face is on vanilla's wardrobe photo (almara02).
 	class geb_FishTankStand: Container_Base {
@@ -822,7 +823,8 @@ class cfgVehicles {
 		// loop ("Backpack_1"), restated here because this plain assignment
 		// replaces the list. Plain on purpose: += made the result depend on
 		// merge order against vanilla gear_tools (see DZ_Gear_Tools in
-		// requiredAddons). fishingpole/fishingrod1-10 are cross-mod
+		// requiredAddons). fishingrod1-6 are the Fishing Locker's rod rack
+		// (data/locker/config.cpp); fishingpole and fishingrod7-10 are cross-mod
 		// rod-holder compat, inert without such a mod (MAYBE_ISSUES.md #4).
 		inventorySlot[] = {"Backpack_1", "Shoulder", "Melee", "fishingpole", "fishingrod1", "fishingrod2", "fishingrod3", "fishingrod4", "fishingrod5", "fishingrod6", "fishingrod7", "fishingrod8", "fishingrod9", "fishingrod10"};
 		hiddenSelections[]={"zbytek"};
@@ -939,13 +941,13 @@ class cfgVehicles {
 	};
 	// The fly, spincast, baitcast and heavy surf rods are models of their own
 	// (built by tools/rods, no vanilla geometry), not retextures. Everything else they get
-	// from FishingRod: they fish, wear, repair and carry like the colour rods,
+	// from FishingRod: they fish, wear, repair and carry like the color rods,
 	// and the hands hold them as they hold vanilla's, since each model keeps
 	// vanilla's frame (rod along +Y, grip round y 0.06-0.16, crank on the left).
 	// Like vanilla's rod they telescope out while fishing: AnimateRod drives
 	// the five sections' translations in data/tools/Model.cfg (the surf rod's
 	// reach about 2.6 m, the others vanilla's 1.4 m). hiddenSelections
-	// is "camo", the one section of all three models, so a colour variant only
+	// is "camo", the one section of all four models, so a color variant only
 	// needs another texture on the same layout.
 	class geb_FlyFishingRod: FishingRod {
 		scope = 2;
@@ -1092,7 +1094,7 @@ class cfgVehicles {
 };
 
 // The Fish Tank's soft sounds (geb_fishtank.c plays both, looping, while the tank runs): vanilla's geyser bubbling
-// and water stream samples, quiet and audible only within about four metres.
+// and water stream samples, quiet and audible only within about four meters.
 class CfgSoundShaders {
 	class geb_FishTankHum_SoundShader {
 		samples[] = {{"DZ\sounds\environment\water\Geyser_bubbling_loop", 1}};

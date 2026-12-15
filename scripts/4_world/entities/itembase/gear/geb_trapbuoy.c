@@ -26,7 +26,7 @@ class GebDeepTrap {
 	// straight line: a little inside what "Pull up trap" reaches at the buoy
 	// (vanilla targets nothing more than 3 m from the feet), so a trap set from
 	// a pier can be pulled up from that pier. From a boat that is nearly 3 m
-	// out; from a deck 2.5 m over the water, a little over a metre. A trap goes
+	// out; from a deck 2.5 m over the water, a little over a meter. A trap goes
 	// over the side, not across the water.
 	static const float REACH = 2.8;
 	// The water may lie at most this far above the feet (a boat's floor).
@@ -65,7 +65,7 @@ class GebDeepTrap {
 		return Vector(spot[0], g_Game.SurfaceY(spot[0], spot[2]), spot[2]);
 	}
 
-	// Metres of water over the bottom at a spot (GetWaterDepth measures how far
+	// Meters of water over the bottom at a spot (GetWaterDepth measures how far
 	// a point lies under the surface); 0 or less on land.
 	static float Depth(vector spot) {
 		return g_Game.GetWaterDepth(GebDeepTrap.Bottom(spot));
@@ -131,7 +131,7 @@ class GebDeepTrap {
 		return true;
 	}
 
-	// A trap lying loose under at least a metre of water: one set on the
+	// A trap lying loose under at least a meter of water: one set on the
 	// bottom (vanilla never sets one under water).
 	static bool OnBottom(EntityAI trap) {
 		if (!trap || trap.GetHierarchyParent())
@@ -259,7 +259,7 @@ class geb_TrapBuoy : Inventory_Base {
 
 	// Server: where the trap lies on the bottom.
 	protected vector m_GebTrapPos;
-	// Metres of line down to it (synced: the haul takes longer the deeper).
+	// Meters of line down to it (synced: the haul takes longer the deeper).
 	protected float m_GebDepth;
 
 	void geb_TrapBuoy() {

@@ -23,12 +23,12 @@ It adds immersion, not easier survival: catch chances, prep time, fillet counts 
 [*] [b]More ways to fish:[/b] rods, fish traps (or one sunk in deep water under a buoy), a bamboo fishing net, and spear fishing in the shallows.
 [*] [b]Coolers[/b] chill to -5°C and can freeze your catch; frozen fish must thaw before filleting.
 [*] [b]Caviar[/b] from roe fish, lobster tails and claws, and crab legs.
-[*] [b]Junk catches[/b] (about one rod catch in ten), [b]ultra-rare treasure[/b] (1 in 5000, proper rods only) and the odd hook or lure inside a fish.
+[*] [b]Junk catches[/b] (about one rod catch in ten), [b]ultra-rare treasure[/b] (1 in 5000, proper rods only) and the odd hook inside a fish.
 [*] [b]Jon boat:[/b] a drivable boat in six looks, with deck slots for coolers or tackle boxes, a fuel tank, a battery and lights, at the map's boat spawns.
 [*] [b]Boat trailer:[/b] hitch it to a car, winch a boat on, tow it, back it into the water and launch.
 [*] [b]For your base:[/b] fish mounts in three sizes for the fish you actually caught, a fishing locker, a drying rack (no fire needed) and a fish tank.
 [*] [b]Canned fish and fish foods[/b] on vanilla's packaging, sharing vanilla's spawns instead of adding loot.
-[*] [b]Fishing clothes:[/b] hats, shirts, raincoats, vests, wellies and gloves in ten colours and four camos, each colour the same shade on every item.
+[*] [b]Fishing clothes:[/b] hats, shirts, raincoats, vests, wellies and gloves in ten colors and four camos, each color the same shade on every item.
 [*] [b]Predators[/b] can turn up while you fish, fillet, net or spear (on land only, capped).
 [*] [b]Effects:[/b] blood when you fillet, flies over rotting fish, mist off coolers.
 [*] [b]Works on custom maps[/b]: the map's own extra catches are kept. Deadfall is supported.
@@ -46,13 +46,13 @@ Every setting is explained in its file, and every major system has an on/off swi
 
 The wiki's [b]visual config editor[/b] edits your files in the browser and shows each species' odds.
 
-[b]Updating from 3.x:[/b] fishingsettings.json is replaced with no migration (the old file is archived in $profile:Gebs/gebs_oldfiles/). Take geb_Bonita (now geb_PacificBonito) and the four Fun tackle boxes out of your types and trader files.
+[b]Updating from 3.x:[/b] fishingsettings.json is replaced with no migration (the old file is archived in $profile:Gebs/gebs_oldfiles/). Take geb_Bonita and geb_BonitaFilletMeat (now geb_PacificBonito and geb_PacificBonitoFilletMeat) and the four Fun tackle boxes out of your types and trader files.
 
 [b]Types, spawns & events:[/b] gebsfish-types.xml, gebsfish-spawnabletypes.xml and gebsfish-events.xml (jon boat spawns) are written to $profile:Gebs/mpmissions/ when the mod's version changes. Register them in cfgeconomycore.xml (each file's header shows how); delete one to rewrite it.
 
 [b]Quick tuning:[/b]
 [list]
-[*] Fishing chances: CatchProbability in fish.json sets how common each species is (0-25 recommended; 0 = never caught).
+[*] Fishing chances: CatchProbability in fish.json sets how common each species is (0-25, a higher value counts as 25; 0 = never caught).
 [*] Predators: each action (fishing, filleting, a failed catch, the net, the spear) has its own chance in general.json; the default 0.01 is 1% per action, 0 is off.
 [*] Traders: fish are caught full by default (FishQuality 1.0), since most trader mods only buy full items.
 [/list]
@@ -76,7 +76,7 @@ More by Geb: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2764114
 [*] NekoSensei and the players of the Le Murmure des Sans-Ames server
 [*] cadnav.com for models and textures of fish
 [*] The Cornell Lab's Macaulay Library for the loon call
-[*] Fish and squid skins made from photos by Attila Oláh, Michael Vecchione, Philip Schaffer, Fumikas Sagisavas, Ocdp, moriza, Binh Giang, Obsidian Soul, Chiswick Chap, Marina Drago Marchesi, Astromessier, Σ64, Ken Hammond, the FDA and Jim Capaldi (licences and links on [url=https://github.com/PackJC/gebsfish]GitHub[/url])
+[*] Fish and squid skins made from photos by Attila Oláh, Michael Vecchione, Philip Schaffer, Fumikas Sagisavas, Ocdp, moriza, Binh Giang, Obsidian Soul, Chiswick Chap, Marina Drago Marchesi, Astromessier, Σ64, Ken Hammond, the FDA and Jim Capaldi (licenses and links on [url=https://github.com/PackJC/gebsfish]GitHub[/url])
 [*] My close friends for motivation during this project
 [*] The DayZ Modding Community <3
 [/list]

@@ -45,7 +45,7 @@ class cfgVehicles {
 		inventorySlot[] = {"GebBoatDeck1", "GebBoatDeck2", "GebLockerTackle1", "GebLockerTackle2"};
 		// Hidden (1), not just a base (0): until 3.3.2 this class was itself a
 		// spawnable box, so a stored one keeps loading until the next wipe. Every
-		// colour sets its own scope 2; the XML generators list colours only.
+		// color sets its own scope 2; the XML generators list colors only.
 		scope = 1;
 		displayName = "Tackle Base";
 		descriptionShort = "Tackle Base Class";
@@ -53,7 +53,7 @@ class cfgVehicles {
 		hiddenSelectionsTextures[] = {"\gebsfish\data\tackle\largetackle_red_co.paa"};
 		hiddenSelections[] = {"Camo"};
 		rotationFlags = 8;
-		weight = 4500;  // the Plano 737 it is modelled on (54 x 30 x 30 cm) weighs about 4.5 kg empty
+		weight = 4500;  // the Plano 737 it is modeled on (54 x 30 x 30 cm) weighs about 4.5 kg empty
 		itemSize[] = {3,2};
 		// Cargo grid bumped from {9,1} to {9,3} so the 2x2
 		// geb_FishingRodRepairKit fits alongside lures and bait. 27 slots
@@ -251,7 +251,7 @@ class cfgVehicles {
 		};
 	};
 	/*
-		geb_Cooler -- config side of the cooler system.
+		geb_Cooler_base (and its color coolers) -- config side of the cooler system.
 
 		The script half lives elsewhere; this block is only the container
 		framework (cargo, weight, durability, repair, melee, anim sounds):
@@ -566,7 +566,7 @@ class cfgVehicles {
 		inventorySlot[] = {"GebBoatDeck1", "GebBoatDeck2", "GebLockerTackle1", "GebLockerTackle2"};
 		// Hidden (1), not just a base (0): until 3.3.2 this class was itself a
 		// spawnable box, so a stored one keeps loading until the next wipe. Every
-		// colour sets its own scope 2; the XML generators list colours only.
+		// color sets its own scope 2; the XML generators list colors only.
 		scope = 1;
 		displayName = "$STR_tools_oldgreentackle";
 		descriptionShort = "$STR_tools_tackle_desc";
@@ -799,8 +799,9 @@ class cfgVehicles {
 			class GlobalHealth {
 				class Health {
 					hitpoints = 18;
-					// One material per lure model built on this base (curly-tail
-					// jig, spinnerbait, spoon); each model only has its own.
+					// The materials of the lure models built on this base (curly-tail
+					// jig, spinnerbait, spoon and its metal) and their shared hook; each
+					// model only has its own and the hook.
 					healthLevels[] = {
 						{1,{"gebsfish\data\tackle\curlytailjig.rvmat","gebsfish\data\tackle\spinner.rvmat","gebsfish\data\tackle\spoonlure.rvmat","gebsfish\data\tackle\spoonlure_metal.rvmat","gebsfish\data\tackle\lure_hook.rvmat"}},
 						{0.7,{"gebsfish\data\tackle\curlytailjig.rvmat","gebsfish\data\tackle\spinner.rvmat","gebsfish\data\tackle\spoonlure.rvmat","gebsfish\data\tackle\spoonlure_metal.rvmat","gebsfish\data\tackle\lure_hook.rvmat"}},
