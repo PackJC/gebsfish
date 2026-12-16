@@ -24,7 +24,7 @@ class ActionBambooFishingNet : ActionGebWaterBase {
 	// standing player is moved into a crouch before netting starts, and
 	// standing up cancels it. It used to be rewritten on the shared action
 	// in SetupAction, after vanilla had already recorded the allowed stance
-	// (the bug that cancelled the first bug-dig after a restart), and from
+	// (the bug that canceled the first bug-dig after a restart), and from
 	// then on it allowed standing, which DEPLOY_1HD has no animation for.
 	void ActionBambooFishingNet() {
 		m_CallbackClass = ActionBambooFishingNetCB;

@@ -95,8 +95,8 @@ class ActionDigBugs : ActionContinuousBase {
 			return;
 		}
 
-		// A completed dig always wears the tool and trains the skill, whether
-		// or not anything is found below (matches dig-worms).
+		// A completed dig always wears the tool (as digging worms does) and trains
+		// the skill, whether or not anything is found below.
 		MiscGameplayFunctions.DealAbsoluteDmg(action_data.m_MainItem, 4);
 		action_data.m_Player.GetSoftSkillsManager().AddSpecialty(m_SpecialtyWeight);
 

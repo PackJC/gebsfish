@@ -24,6 +24,16 @@ modded class YieldItemJunk {
 		m_GebMaxHealthLevel = maxHealthLevel;
 	}
 
+	// Junk skips the rod's signal cycle: vanilla gives it a flat chance every
+	// cycle. Scale that chance by GeneralSettings.BiteRateMultiplier so a server
+	// that slows bites slows junk with them; a flat chance's wait is 1 / chance,
+	// so this scales the wait exactly as the cycle stretch does for fish, up to
+	// a bite every cycle. 1.0 leaves vanilla's chance unchanged.
+	override float GetChanceForYieldItem(CatchingContextBase ctx) {
+		float chance = super.GetChanceForYieldItem(ctx) * GebGetBiteRate();
+		return Math.Min(chance, 1.0);
+	}
+
 	// Vanilla calls SetHealthLevel(STATE_BADLY_DAMAGED) here. We override to
 	// roll a configurable [min..max] health level so server admins can decide
 	// how broken the junk catches are. Skip super so vanilla's hard-coded

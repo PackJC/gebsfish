@@ -1,3 +1,13 @@
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
 modded class CatchingContextBase {
 	override EntityAI SpawnAndSetupCatch(out int yItemIdx, vector v = vector.Zero) {
 		if (!m_IsValid) {
@@ -9,9 +19,9 @@ modded class CatchingContextBase {
 			// Walks the rod -> hook -> bait attachment chain via the public
 			// FindAttachmentBySlotName API rather than touching the rod
 			// subclass's protected m_Hook / m_Bait. Slot names match vanilla's
-			// itemInfo[] for fishing rods. For non-rod actions (net, dig) the
+			// itemInfo[] for fishing rods. For a main item that isn't a rod the
 			// FindAttachmentBySlotName calls return null and those entries
-			// just log as "<none>", which is exactly right for those paths.
+			// just log as "<none>".
 			//
 			// Player position is not logged here because CatchingContextBase
 			// doesn't expose a player ref. The triggering action's own logs

@@ -1,0 +1,111 @@
+Geb's Fish 4.0.2 - what's new, changed and fixed
+================================================
+
+Everything in 4.0.2. All of it is on the update-4.0.2 branch, new since master, except the BanovFrost
+fix, which master already has (commit db2286b). CHANGELOG.md has the full write-up of each entry.
+
+
+NEW
+---
+
+Reel-in minigame
+  - Setting the hook no longer lands the fish on the spot: hold the use button to reel, let go to ease the line.
+  - Two bars low on screen: reel progress, and line tension in three zones (yellow slack, green sweet spot,
+    red SNAP!). The fish only comes in while the tension is green.
+  - Fish fight by their weight (a bluegill about 10 s, a pike about 25 s; sharks, marlin, sailfish, mahi-mahi
+    and the lake sturgeon fight above their weight), and every fish makes runs. Junk is dead weight, no runs.
+  - A second in the red snaps the line: the fish, the hook or lure and the bait are lost, and the rod takes
+    15 extra damage. Red-zone heartbeat and dark-red pulse on screen.
+  - Let go for 10 s and the fish gets away (keeps the bait, leaves the hook). Opening the inventory, chat or
+    map counts as letting go, and so does a dropped connection: the line goes slack, it doesn't snap.
+  - New sounds: reel click, line creak, line snap, heartbeat.
+  - The server runs the fight from the player's use button, so a client can't win a fight it didn't play.
+  - Server settings under ReelMinigameSettings in general.json (on/off, difficulty, fish strength, snap grace,
+    snap rod damage 0-150, optional stricter escape of 4-10 s, sounds, adrenaline effect, HUD size, pounds or
+    kilograms).
+
+Fresh catches
+  - A landed fish flies out of the water to your feet with a splash, then flops about for about a minute.
+  - Picking it up ends it for good. Everyone nearby sees it. On a pier, a boat or a quay it never hops off the
+    edge into the water. Lobsters, crabs, squid and junk land as before.
+  - Settings under CatchLandingSettings in general.json (CatchFlightEnable, CatchFlopEnable, CatchFlopTime).
+
+Fish Net Traps on the bottom
+  - From a boat, a pier or a bank over deep water, place a Fish Net Trap on water at least 5 m deep: it sinks
+    and fishes on the bottom, with a red and white buoy on the surface (new model).
+  - The spot must be within reach of the buoy you'll pull it up by (about 2.8 m from your feet: nearly 3 m out
+    from a boat, a little over a meter from a deck 2.5 m above the water), and 4.5 m from any other trap on
+    the bottom, so a haul never brings up a neighbor's catch.
+  - "Pull up trap" at the buoy hauls it up (longer from deeper water), catch and all.
+  - A trap on the bottom and its catch last as long as the buoy (45 days), not a trap's usual 8 hours. A trap
+    that comes back after a restart without its buoy gets a new one.
+  - A Fish Net Trap now takes its worms while carried, so it can be baited before it goes over the side.
+  - Settings under DeepTrapSettings in general.json (Enable, MinWaterDepth 1-30).
+
+Fish drying rack
+  - "Dismantle drying rack" takes a built rack apart into its kit and six long sticks, so it can be moved.
+  - The kit has its own model and is placed like vanilla's kits: the hologram is the rack itself, placing it
+    leaves a drying rack site, six long sticks go in, then "Assemble drying rack" with empty hands.
+  - "Pack up drying rack site" gives the kit back if it was put in the wrong spot.
+  - Taking a rack apart and putting it up again never repairs it: an assembled rack is in the condition of the
+    worse of its site and its sticks, and sticks come back as wet as they went in.
+
+Server settings
+  - BiteRateMultiplier under GeneralSettings in general.json: how long a rod waits for a bite, for every fish
+    and junk (0.5 doubles the wait, 2.0 halves it; 0.05 to 5). The config editor has a slider for it.
+  - An existing general.json gains the new sections, or any of their settings it lacks, with the defaults.
+
+All new text is translated into the mod's 13 languages.
+
+
+CHANGED
+-------
+
+  - The Atlantic Blue Marlin and its fillet are painted from a photograph of a real blue marlin.
+  - The generated types (gebsfish-types.xml) give every item a cost of 100, like vanilla. Gear, clothing,
+    live bait and placed structures were 200, which put them ahead of vanilla loot in the spawn queue.
+    Servers get the new file when the mod's version changes, or by deleting
+    profiles/Gebs/mpmissions/gebsfish-types.xml and restarting. A server that copies the file into its own
+    types.xml should copy it again: it also has geb_TrapBuoy and geb_FishDryingRackSite, and the world save
+    skips anything without a row (a half-built rack site would be lost at a restart).
+  - A crafted Fish Drying Rack Kit takes the average condition of the long stick and rope it is made from
+    (it always came out pristine).
+  - The Fishing Locker is built on a new geb_Locker_Base class (config and script), so more lockers can be
+    added as variants. Placed lockers load as before.
+  - The boat trailer no longer writes "[gebsfish trailer check]" debug lines to the server and client script
+    logs (three lines a second per towed trailer, plus lines on every hitch and winch prompt, restart and
+    launch). Auto-hitch and unhitching from the driver's seat stay. Coolers no longer log
+    "[gebsfish cooler check]" lines when their cold mist starts or stops; the mist is unchanged.
+  - Source tidy-up, no code changed: every script starts with the same credits header, the scripts and the
+    vehicle config that were indented with spaces use tabs like the rest, and the files that had Unix line
+    endings use Windows ones like everything else. Comments that called the trailer's auto-hitch temporary
+    or told how a feature used to work now just say what the code does, and about 40 that no longer matched
+    the code (wrong counts, renamed settings, removed features) were corrected.
+  - The wiki (feature cards, FAQ, changelog), the config editor and the Steam description cover the new
+    features and settings.
+
+
+FIXED
+-----
+
+  - BanovFrost servers start, with the mod's fish (they stopped at "Can't compile World script module").
+    Already on master.
+  - The Red-bellied Piranha was inside out and untextured in game; it now looks right.
+  - Both stingrays were blank in the inventory; they now show.
+  - Fish disappeared from fish boards stored in a car or barrel when it went through a virtual garage
+    (Expansion virtual parking) or barrel virtualization. Boards in vehicles and containers now keep their
+    fish. Players still can't mount a fish on a board they carry or one inside a container.
+  - Sharks, marlin, sailfish and other big catches held in the hands stopped every bullet, like a riot
+    shield (so did tackle boxes, the cooler, rods and more). 72 models had no material on their bullet
+    collision; they now let bullets through like vanilla's fish and gear. The built drying rack and its
+    site are no longer bulletproof walls, the boat trailer is thin steel like the jon boat, and a trap's
+    buoy lets bullets through.
+  - Items swapped into the Bait Bucket (taking something from it into hands that held an item, or
+    dragging an item onto one inside) skipped its check, so anything could end up inside and then fell
+    out onto the ground at the player's next login. Swaps now get the same check; the tackle boxes,
+    cooler, Worm Container, Bug Catcher and Bamboo Fishing Net had the same gap.
+  - Wrong texts: the cooler's description (nothing rots in it; it chills to -5 C, so food slowly freezes,
+    and a frozen fish must thaw before filleting), the boat trailer's (it hitches itself when a car's
+    hitch meets the coupler), and the gebsfish.json help for the catch pick, the bite cycle, the
+    predator roll and BiteRateMultiplier. All languages updated. Descriptions, help texts, the wiki and
+    the config editor use American spelling throughout (color, gray, meter, center).

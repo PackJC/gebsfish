@@ -11,7 +11,7 @@
 // ---------------------------------------------------------------------------
 // Jon boat lights: an LED flood bar on the bow, a red/green bow light, a white
 // stern light on a pole and blue deck strips. They only work with a charged
-// car battery in the battery box (vanilla CarBattery slot). Modelled on 1.30's
+// car battery in the battery box (vanilla CarBattery slot). Modeled on 1.30's
 // MotorbikeScript, the one vanilla Transport with lights that isn't a car.
 // ---------------------------------------------------------------------------
 
@@ -65,7 +65,7 @@ class GebJonBoatLightsComponent : VehicleLightsComponent {
 // Boat_01_ColorBase, so without this the boat was running on the vanilla rubber
 // boat's script class and inheriting its sounds wholesale.
 //
-// The colour variants (geb_jonboat_greenaluminum and friends) declare no script
+// The color variants (geb_jonboat_greenaluminum and friends) declare no script
 // class of their own, so the engine walks up the config chain and lands here --
 // one class covers every variant.
 class geb_jonboat_base extends Boat_01_ColorBase {
@@ -131,10 +131,10 @@ class geb_jonboat_base extends Boat_01_ColorBase {
 		AddAction(GebActionSwitchBoatLightsAtBattery);
 	}
 
-	// ---- refuelling: the 6 gal tank on the stern shelf
+	// ---- refueling: the 6 gal tank on the stern shelf
 	// Vanilla ActionFillFuel measures from the tank's cap (memory point "refill",
 	// inside the hull behind the gunwale) to the player's FEET, and Transport allows
-	// 1.5 m. Beside a floating boat your feet are on the bottom, a metre or more
+	// 1.5 m. Beside a floating boat your feet are on the bottom, a meter or more
 	// below the cap, so pouring only worked from a narrow strip on the tank's own
 	// side in shallow water. 2.2 m reaches the cap from either side in waist-deep
 	// water, from the shore or from inside the boat; you still have to look at the
