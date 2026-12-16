@@ -29,13 +29,14 @@ class geb_FilteredContainerBase : Container_Base {
 		return 110;
 	}
 
-	// Shared check so the drag-drop path (CanReceiveItemIntoCargo) and the
-	// script/persistence path (CanLoadItemIntoCargo) stay in lockstep.
-	// Vanilla DayZ does not always route every cargo move through the same
-	// check, so overriding both keeps disallowed items out of moves such as
-	// quickbar swaps, and out of save-load. A new item created straight into
-	// the cargo by classname (CreateInInventory, a craft result) is checked
-	// by neither: see GebAcceptsType below, the same rule by classname.
+	// Shared check for every way an existing item comes into the cargo: a
+	// move (CanReceiveItemIntoCargo), a swap (CanSwapItemInCargo) and loading
+	// from storage (CanLoadItemIntoCargo). They must agree: an item one of
+	// them lets in that the load check refuses sits in the cargo until the
+	// next login or restart, then falls out onto the ground. A new item
+	// created straight into the cargo by classname (CreateInInventory, a
+	// craft result) is checked by none of them: see GebAcceptsType below,
+	// the same rule by classname.
 	protected bool IsAllowedCargoItem(EntityAI item) {
 		return item && GebAcceptsType(item.GetType());
 	}
@@ -117,6 +118,16 @@ class geb_FilteredContainerBase : Container_Base {
 		if (!super.CanReceiveItemIntoCargo(item))
 			return false;
 		return IsAllowedCargoItem(item);
+	}
+
+	// A swap puts new_entity where child_entity was without asking
+	// CanReceiveItemIntoCargo: taking a minnow from the Bait Bucket into
+	// hands that hold a knife puts the knife in the bucket, and dragging an
+	// item onto one inside does the same. Swaps get the same filter.
+	override bool CanSwapItemInCargo(EntityAI child_entity, EntityAI new_entity) {
+		if (!super.CanSwapItemInCargo(child_entity, new_entity))
+			return false;
+		return !new_entity || IsAllowedCargoItem(new_entity);
 	}
 
 	// Loading from storage deliberately has no "inside other cargo" check (in

@@ -100,6 +100,10 @@ FIXED
     collision; they now let bullets through like vanilla's fish and gear. The built drying rack and its
     site are no longer bulletproof walls, the boat trailer is thin steel like the jon boat, and a trap's
     buoy lets bullets through.
+  - Items swapped into the Bait Bucket (taking something from it into hands that held an item, or
+    dragging an item onto one inside) skipped its check, so anything could end up inside and then fell
+    out onto the ground at the player's next login. Swaps now get the same check; the tackle boxes,
+    cooler, Worm Container, Bug Catcher and Bamboo Fishing Net had the same gap.
   - Wrong texts: the cooler's description (nothing rots in it; it chills to -5 C, so food slowly freezes,
     and a frozen fish must thaw before filleting), the boat trailer's (it hitches itself when a car's
     hitch meets the coupler), and the gebsfish.json help for the catch pick, the bite cycle, the

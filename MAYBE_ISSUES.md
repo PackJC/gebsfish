@@ -2368,3 +2368,14 @@ shrimp and the four juvenile squid at sea.
       cargo, never onto the board, and it can't be dragged onto that board
       either. Park a car holding a mounted board in Expansion's virtual
       garage and take it out again: the fish is still on the board.
+182. (2026-12-16) Swaps into filtered containers (players: "the minnow bucket
+    drops inventory after login"). Never run in game.
+    - Hold a knife (or a fillet) and take a minnow from the Bait Bucket into
+      the hands: the swap is refused, and the knife never goes into the
+      bucket. Dragging the knife onto a minnow inside the bucket is refused
+      too. Swapping a minnow for a crayfish still works.
+    - The same in a tackle box (a cooked fish onto a lure), the cooler (a
+      knife onto a fillet), the Worm Container and the Bug Catcher.
+    - Log out and back in with a bucket of minnows and crayfish: nothing
+      falls out. Ruin the bucket and relog: its contents drop, as vanilla's
+      ruined containers' do.
