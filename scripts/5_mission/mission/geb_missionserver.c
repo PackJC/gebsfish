@@ -1,3 +1,13 @@
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
 modded class MissionServer {
 	override void OnInit() {
 		super.OnInit();
@@ -20,9 +30,10 @@ modded class MissionServer {
 		fishEventsGenerator.GenerateEventsXML();
 	}
 
-	// Net catches spawn into the net's cargo, which only takes the classes on
-	// geb_BambooFishingNet.s_Allowed (containers.c); anything else always
-	// lands at the player's feet. Say so once at startup, not silently.
+	// Net catches spawn into the net's cargo, which only takes the kinds on
+	// geb_BambooFishingNet.s_Allowed and the exact classes on s_Exact
+	// (containers.c); anything else always lands at the player's feet. Say so
+	// once at startup, not silently.
 	protected void GebWarnUnplaceableNetCatches() {
 		if (!m_gebsConfig || !m_gebsConfig.General || !m_gebsConfig.General.BambooFishingNetSettings || !m_gebsConfig.General.BambooFishingNetSettings.Catches)
 			return;

@@ -98,13 +98,13 @@ class geb_AmericanBullFrog extends geb_LiveBaitBase {}
 class geb_RedSalamander extends geb_LiveBaitBase {}
 
 // =============================================================================
-// geb_Cooler preservation hook
+// Cooler preservation hook
 // =============================================================================
 // Slows / stops the natural food-spoilage cycle on items stored inside a
-// geb_Cooler. Implemented as a modded class override of Edible_Base so it
-// applies to vanilla fish, gebsfish fillets, lobster parts, and any other
-// edible loaded by another mod -- as long as the item ends up parented
-// (anywhere in the hierarchy chain) to a geb_Cooler.
+// cooler (geb_Cooler_base). Implemented as a modded class override of
+// Edible_Base so it applies to vanilla fish, gebsfish fillets, lobster parts,
+// and any other edible loaded by another mod -- as long as the item ends up
+// parented (anywhere in the hierarchy chain) to a cooler.
 //
 // Mod-conflict safety:
 //   1. Uses `modded class` -- Enforce's standard composition idiom. Other
@@ -113,9 +113,10 @@ class geb_RedSalamander extends geb_LiveBaitBase {}
 //      mod's post-super logic. Our override only modifies the `delta`
 //      parameter before calling super, so downstream overrides see a
 //      smaller (or zero) decay tick rather than getting clobbered.
-//   2. Behavior is gated on the item actually being inside a geb_Cooler.
-//      Items not in a cooler hit the early-out and pass straight through
-//      to super with vanilla delta intact -- no global side effect.
+//   2. Behavior is gated on where the item is: in a cooler, a bait
+//      container, on a fish mount, on a drying rack, or (alive) in a water
+//      barrel. Anything else passes straight through to super with vanilla
+//      delta intact -- no global side effect.
 //   3. The preservation factor is one class-level constant, not a literal
 //      scattered through the function.
 //   4. Walks the full hierarchy parent chain rather than just the direct
@@ -132,7 +133,7 @@ class geb_RedSalamander extends geb_LiveBaitBase {}
 modded class Edible_Base {
 
 	// Decay multiplier applied to ProcessDecay's `delta` when the item is
-	// hierarchy-parented to a geb_Cooler. See comment block above for the
+	// hierarchy-parented to a cooler. See comment block above for the
 	// scale.
 	protected const float GEBSFISH_COOLER_DECAY_MULTIPLIER = 0.0;
 

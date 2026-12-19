@@ -1,7 +1,17 @@
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
 // Script twins mirror the config (CfgVehicles) inheritance chain: geb_Lure
 // extends Jig, and every lure/spinner/spoon/jig variant extends geb_Lure.
 // Keeping the script hierarchy identical to the config means any future
-// behaviour added to geb_Lure is inherited by all 17 lures (and the
+// behavior added to geb_Lure is inherited by all 17 lures (and the
 // IsKindOf("geb_Lure") tackle-box filter stays correct).
 class geb_Lure: Jig {};
 

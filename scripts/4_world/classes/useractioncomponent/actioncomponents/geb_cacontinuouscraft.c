@@ -1,3 +1,13 @@
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
 // Fish knives fillet faster (GeneralSettings.FishKnifeSpeedMultiplier). The
 // speed-up is applied to each fillet when it starts, from the knife used for
 // it. Setup runs on both the client and the server with the same items, so

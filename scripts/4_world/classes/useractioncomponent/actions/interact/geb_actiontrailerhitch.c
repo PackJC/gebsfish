@@ -49,8 +49,6 @@ class GebActionHitchTrailer : ActionInteractBase {
 		if (player.IsInVehicle())
 			return false;
 		geb_BoatTrailer trailer = GebTrailerOf(target);
-		if (trailer)
-			geb_BoatTrailer.GebDiag("hitch, looking at the trailer", trailer.GebDiagHitch(player));    // TEMPORARY
 		if (!trailer || trailer.GebIsHitched() || !trailer.GebAtCoupler(player))
 			return false;
 		return trailer.GebFindHauler() != null;
@@ -121,8 +119,6 @@ class GebActionHitchTrailerCar : ActionInteractBase {
 	override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item) {
 		if (player.IsInVehicle())
 			return false;
-		if (GebCarOf(target))
-			geb_BoatTrailer.GebDiag("hitch, looking at the car", geb_BoatTrailer.GebDiagFromCar(GebCarOf(target), player));    // TEMPORARY
 		geb_BoatTrailer trailer = geb_BoatTrailer.GebFreeTrailerFor(GebCarOf(target));
 		return trailer != null && trailer.GebAtCoupler(player);
 	}
@@ -164,9 +160,9 @@ class GebActionUnhitchTrailerCar : ActionInteractBase {
 	}
 }
 
-// TEMPORARY (2026-10-13, with the auto-hitch): "Unhitch trailer" from the
-// driver seat of a car towing one, stopped, while the prompts at the trailer
-// don't show. The headlight switch move is in every vanilla car's seat set.
+// "Unhitch trailer" from the driver seat of a car towing one, stopped, while
+// the prompts at the trailer don't show. The headlight switch move is in
+// every vanilla car's seat set.
 class GebActionUnhitchTrailerSeat : ActionInteractBase {
 	void GebActionUnhitchTrailerSeat() {
 		m_CommandUID = DayZPlayerConstants.CMD_ACTIONMOD_HEADLIGHT;
@@ -227,8 +223,6 @@ class GebActionWinchBoatOn : ActionInteractBase {
 		if (player.IsInVehicle())
 			return false;
 		geb_BoatTrailer trailer = GebActionHitchTrailer.GebTrailerOf(target);
-		if (trailer)
-			geb_BoatTrailer.GebDiag("winch", trailer.GebDiagWinch(player));    // TEMPORARY
 		if (!trailer || !trailer.GebAtWinch(player) || !trailer.GebCarStopped())
 			return false;
 		return trailer.GebFindBoat() != null;

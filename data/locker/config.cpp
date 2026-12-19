@@ -261,15 +261,20 @@ class cfgVehicles {
 		inventorySlot[] += {"GebLockerTrap1","GebLockerTrap2"};
 	};
 
-	// Crafted from 10 planks and 20 nails with a hammer on you (CraftFishingLocker,
-	// RecipeToggles.CraftFishingLocker), carried in both hands and placed with
-	// vanilla's hologram like the sea chest and the wooden crate it is built
-	// like; it can only be picked up again once it is empty. The cargo is the
-	// cabinet along the top: the wooden crate's 50 slots.
-	class geb_FishingLocker: Container_Base {
-		scope = 2;
-		displayName = "$STR_locker_fishinglocker";
-		descriptionShort = "$STR_locker_fishinglocker_desc";
+	// The lockers' base (script class geb_Locker_Base, geb_fishinglocker.c): the
+	// whole Fishing Locker, so another locker on the same model -- another color
+	// or finish -- is a scope-2 class here with its own name and
+	// hiddenSelectionsTextures, as the tackle boxes and coolers are. A base only
+	// (scope 0): it never spawns and the XML generators leave it out.
+	//
+	// Carried in both hands and placed with vanilla's hologram like the sea chest
+	// and the wooden crate it is built like; it can only be picked up again once
+	// it is empty. The cargo is the cabinet along the top: the wooden crate's 50
+	// slots.
+	class geb_Locker_Base: Container_Base {
+		scope = 0;
+		displayName = "Locker Base";
+		descriptionShort = "Locker Base Class";
 		model = "\gebsfish\data\locker\fishinglocker.p3d";
 		weight = 20000;
 		itemSize[] = {10,10};
@@ -301,7 +306,7 @@ class cfgVehicles {
 			allowOwnedCargoManipulation = 1;
 		};
 		// Each spot's moves (Model.cfg, generated with it): 0.5 is none, then
-		// two metres either way; set by the script from the item's loot box.
+		// two meters either way; set by the script from the item's loot box.
 		class AnimationSources {
 			class rod1_y {
 				source = "user";
@@ -356,7 +361,7 @@ class cfgVehicles {
 			class trap2_y: rod1_y {};
 			class trap2_z: rod1_y {};
 		};
-		// The wooden crate's hit points and grenade armour, restated in full:
+		// The wooden crate's hit points and grenade armor, restated in full:
 		// "class DamageSystem: DamageSystem" only compiles against a class from
 		// this same config.
 		class DamageSystem {
@@ -408,5 +413,13 @@ class cfgVehicles {
 				};
 			};
 		};
+	};
+
+	// Crafted from 10 planks and 20 nails with a hammer or a hatchet on you
+	// (CraftFishingLocker, RecipeToggles.CraftFishingLocker).
+	class geb_FishingLocker: geb_Locker_Base {
+		scope = 2;
+		displayName = "$STR_locker_fishinglocker";
+		descriptionShort = "$STR_locker_fishinglocker_desc";
 	};
 };

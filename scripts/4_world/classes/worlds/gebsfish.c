@@ -1,3 +1,13 @@
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
 // A map's WorldData can clear the yield bank right after the yield invoker
 // has run (vanilla Livonia and Sakhal do, and so do some custom maps),
 // wiping the mod's yields. The overrides below skip the map's own list and
@@ -18,21 +28,21 @@
 // super runs the override here.
 
 modded class SakhalData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 modded class EnochData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 modded class ChernarusPlusData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 #ifdef Deadfall_Data
@@ -44,10 +54,10 @@ modded class ChernarusPlusData {
 // boot for nothing.
 modded class DeadfallData
 {
-    override void InitYieldBank()
-    {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank()
+	{
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 };
 
 #endif
@@ -67,9 +77,9 @@ modded class DeadfallData
 // Banov's WorldData was banovData until Banov renamed it BanovData; the old
 // name stopped the World module compiling on Banov servers.
 modded class BanovData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 #endif
@@ -77,9 +87,9 @@ modded class BanovData {
 #ifdef BanovfrostMiscScripts
 
 modded class BanovFrostData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 #endif
@@ -87,9 +97,9 @@ modded class BanovFrostData {
 #ifdef NAMALSK_SURVIVAL
 
 modded class NamalskData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 #endif
@@ -97,9 +107,9 @@ modded class NamalskData {
 #ifdef TemScriptsMod
 
 modded class LuxData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 #endif
@@ -107,9 +117,9 @@ modded class LuxData {
 #ifdef DeerIsleScripts
 
 modded class DeerisleData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 #endif
@@ -117,9 +127,9 @@ modded class DeerisleData {
 #ifdef NavalScripts
 
 modded class NavalPlusData {
-    override void InitYieldBank() {
-        GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
-    }
+	override void InitYieldBank() {
+		GetDayZGame().GetYieldDataInitInvoker().Invoke(m_YieldBank);
+	}
 }
 
 #endif

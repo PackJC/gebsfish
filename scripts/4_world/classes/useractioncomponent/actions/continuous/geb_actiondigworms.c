@@ -1,3 +1,13 @@
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
 modded class ActionDigWorms {
 	string GetConfiguredDigWormSpawnType() {
 		int debugLevel = GebGetDebugLevel();
@@ -39,7 +49,7 @@ modded class ActionDigWorms {
 
 	// Returns the per-attempt find chance from the consolidated DigWormsSettings
 	// section, clamped to [0, 1]. Defaults to 1.0 (always finds, matching
-	// vanilla-style behaviour) when the config is unavailable so missing
+	// vanilla-style behavior) when the config is unavailable so missing
 	// config never blocks the action.
 	float GetDigWormsFindChance() {
 		if (!m_gebsConfig || !m_gebsConfig.General || !m_gebsConfig.General.DigWormsSettings)

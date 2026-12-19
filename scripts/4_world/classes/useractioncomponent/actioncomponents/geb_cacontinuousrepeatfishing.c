@@ -1,7 +1,31 @@
-// At elevated debug logging each fishing cycle's bite window is logged, as the
-// old timing override did. (Until 2026-10-14 this class also raised bubbles
-// at the cast point just before a bite.)
+/*
+
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
+
+*/
+
+// At elevated debug logging each fishing cycle's bite window is logged.
 modded class CAContinuousRepeatFishing {
+	// While a reel-in fight runs (geb_reelfight.c) the cast's clock stops: no
+	// new cycle, no new bite and no end to the current one, so the action stays
+	// in vanilla's "fish biting" loop until the fight's result sets
+	// m_FishingResult. Then it finishes the way vanilla's own catch does.
+	override int Execute(ActionData action_data) {
+		FishingActionData fad = FishingActionData.Cast(action_data);
+		if (fad && fad.m_GebReel) {
+			if (!action_data.m_Player)
+				return UA_ERROR;
+			if (fad.m_FishingResult != -1)
+				return UA_FINISHED;
+			return UA_PROCESSING;
+		}
+		return super.Execute(action_data);
+	}
+
 	override void SetNewSignalData(float startTime, float durationTime) {
 		super.SetNewSignalData(startTime, durationTime);
 

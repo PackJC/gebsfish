@@ -20,7 +20,7 @@
 // geb_LargeFishMount below only change the size and the board's measurements.
 // A fish goes on its own size of board or a bigger one (GebMountPoses gives
 // each species' size), and the board turns and shifts it so it hangs side-on,
-// head to the right, centred in the clear field above the nameplate.
+// head to the right, centered in the clear field above the nameplate.
 class geb_WoodenFishMount : ItemBase {
 
 	// The largest catch the board takes: 0 small, 1 medium, 2 large.
@@ -28,7 +28,7 @@ class geb_WoodenFishMount : ItemBase {
 		return 0;
 	}
 
-	// The clear field a fish is centred in, in metres above (+) and below (-)
+	// The clear field a fish is centered in, in meters above (+) and below (-)
 	// the display point at the middle of the board's face: from just over the
 	// nameplate (its top plus 3.5 % of the board's height) to the inside of the
 	// routed edge, measured on each board's model.
@@ -55,12 +55,22 @@ class geb_WoodenFishMount : ItemBase {
 		if (!super.CanReceiveAttachment(attachment, slotId))
 			return false;
 
-		// Only a board standing in the world (hung or set down) takes a fish:
-		// one in hands, a backpack or a container doesn't. Vanilla's take
-		// action looks for a free spot through everything the player carries,
-		// slots included, so picking a fish up could otherwise mount it on a
-		// carried board, and mounting can't be undone.
-		if (GetHierarchyParent())
+		// A board a player carries (in hands, a backpack, anywhere on them)
+		// takes no fish. Vanilla's take action looks for a free spot through
+		// everything the player carries, slots included, so picking a fish up
+		// could otherwise mount it on a carried board, and mounting can't be
+		// undone.
+		if (GetHierarchyRootPlayer())
+			return false;
+		// Nor does a board inside a car, a barrel or any other container when a
+		// player moves a fish: a fish dropped on a container's header goes to
+		// any free spot in it, the slots of what lies inside included. Where a
+		// player's move goes is worked out on their own machine, which refuses
+		// here. A dedicated server still takes the fish: virtual garages and
+		// storage (Expansion's virtual parking and the like) put a stored car
+		// back there item by item, the fish after its board, which is in the
+		// car's cargo by then, and refusing lost the fish.
+		if (GetHierarchyParent() && !g_Game.IsDedicatedServer())
 			return false;
 
 		if (IsRuined())
@@ -95,7 +105,7 @@ class geb_WoodenFishMount : ItemBase {
 	}
 
 	// Sets the six fish_* animations (Model.cfg) for this fish: turns as
-	// phases of a full turn, shifts as 0.5 + metres / 4. Runs on the server and
+	// phases of a full turn, shifts as 0.5 + meters / 4. Runs on the server and
 	// on every client that sees the attachment, so each side poses it from the
 	// same table. A species with no pose keeps the proxy's own orientation and
 	// sits in the middle of the field.
@@ -128,7 +138,7 @@ class geb_WoodenFishMount : ItemBase {
 
 	// Where the middle of a fish this tall goes: the middle of the clear field,
 	// or, for a fish taller than the field, lowered by half the excess (never
-	// below the board's centre) so it overhangs top and bottom alike.
+	// below the board's center) so it overhangs top and bottom alike.
 	float GebDisplayHeight(float height) {
 		float bottom = GebFieldBottom();
 		float top = GebFieldTop();

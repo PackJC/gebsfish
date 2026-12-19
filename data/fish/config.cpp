@@ -60,7 +60,7 @@ class cfgVehicles {
 	// catfish_fillet row). To take catfish-model fillets off the rack, delete
 	// this block AND that row: the row alone also refuses the mod's fillets on
 	// the catfish model (flathead catfish, alligator gar ...), which get the
-	// slots from CarpFilletMeat above.
+	// slots from CarpFilletMeat or MackerelFilletMeat above.
 	class CatfishFilletMeat: Edible_Base {
 		inventorySlot[] += {"GebDryingRackA", "GebDryingRackB", "GebDryingRackC", "GebDryingRackD", "GebDryingRackE", "GebDryingRackF"};
 	};
@@ -245,7 +245,7 @@ class cfgVehicles {
 					cooking_properties[] = {0,0};
 				};
 				class Rotten {
-					// Material 1 = the fish's own _rotten.rvmat (vanilla's mould overlay,
+					// Material 1 = the fish's own _rotten.rvmat (vanilla's mold overlay,
 					// as on rotten fillets); the texture stays.
 					visual_properties[] = {-1,-1,1};
 					nutrition_properties[] = {10,25,25,1,0};
@@ -342,7 +342,7 @@ class cfgVehicles {
 					cooking_properties[] = {0,0};
 				};
 				class Rotten {
-					// Material 1 = the fish's own _rotten.rvmat (vanilla's mould overlay,
+					// Material 1 = the fish's own _rotten.rvmat (vanilla's mold overlay,
 					// as on rotten fillets); the texture stays.
 					visual_properties[] = {-1,-1,1};
 					nutrition_properties[] = {10,25,25,1,0};
@@ -438,7 +438,7 @@ class cfgVehicles {
 					cooking_properties[] = {0,0};
 				};
 				class Rotten {
-					// Material 1 = the fish's own _rotten.rvmat (vanilla's mould overlay,
+					// Material 1 = the fish's own _rotten.rvmat (vanilla's mold overlay,
 					// as on rotten fillets); the texture stays.
 					visual_properties[] = {-1,-1,1};
 					nutrition_properties[] = {10,25,25,1,0};
@@ -799,7 +799,7 @@ class cfgVehicles {
 		FISH
 
 	*/
-	//19 Freshwater Fish
+	//Freshwater fish (and the bullfrog and salamander)
 	class geb_BlueGill: geb_FreshFish_Base {
 		scope = 2;
 		displayName = "$STR_fish_bluegill";
@@ -1458,7 +1458,7 @@ class cfgVehicles {
 		hiddenSelectionsMaterials[] = {"\gebsfish\data\fish\redbelliedpiranha.rvmat","\gebsfish\data\fish\redbelliedpiranha_rotten.rvmat"};
 	};
 
-	//22 Saltwater Fish
+	//Saltwater fish (and the ocellate river stingray, a freshwater fish, beside the southern one)
 	class geb_AngelFish: geb_SaltFish_Base {
 		scope = 2;
 		displayName = "$STR_fish_angelfish";
@@ -1836,7 +1836,7 @@ class cfgVehicles {
 		hiddenSelectionsTextures[] = {"\gebsfish\data\fish\yellowsnapper_co.paa"};
 		hiddenSelectionsMaterials[] = {"\gebsfish\data\fish\yellowsnapper.rvmat","\gebsfish\data\fish\yellowsnapper_rotten.rvmat"};
 	};
-	//8 Saltwater crustaceans
+	//Saltwater shellfish, crustaceans and other sea creatures
 	class geb_BloodClam: Shrimp {
 		scope = 2;
 		displayName = "$STR_fish_bloodclam";

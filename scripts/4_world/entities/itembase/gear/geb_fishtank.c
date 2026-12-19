@@ -30,8 +30,9 @@ class geb_FishTankLight extends PointLightBase {
 // The Fish Tank (geb_FishTank in data/tools/config.cpp): a tabletop aquarium with
 // five mini fish and a minnow school, a volcano bubbler, a sunken wreck, a treasure
 // chest, a helmet diver, a starfish, a snail, a crab, swaying plants, a printed
-// backdrop and a hang-on-back filter. A trader or admin item: there is no recipe
-// and it is never world loot (typesxml.c writes it with nominal 0).
+// backdrop and a hang-on-back filter. A trader or admin item (or, rarely, a
+// treasure catch): there is no recipe and it is never world loot (typesxml.c
+// writes it with nominal 0).
 //
 // Almost everything that moves in it runs by itself. Model.cfg fishtank drives the
 // fish, the minnows, the plants, the snail and the crab from the engine's "time"
@@ -39,7 +40,7 @@ class geb_FishTankLight extends PointLightBase {
 // it is the user source "chest_lid", which this class opens and closes on a 12 s
 // cycle so the bubble burst can come exactly when the lid is open (a time-driven
 // lid and a script-started particle would drift apart). This class does placement (vanilla's hologram and deploy
-// actions, like the drying rack) and the effects, on clients only, while the tank
+// actions, like the drying rack's kit) and the effects, on clients only, while the tank
 // stands in the world on its own or on a Fish Tank Stand (geb_fishtankstand.c,
 // slot GebFishTank):
 //   - two looping bubble streams: the air stone's (ParticleList.GEB_BUBBLES_TANK,
@@ -53,7 +54,7 @@ class geb_FishTankLight extends PointLightBase {
 //   - the chest: lid open over 3 s, a gush of bubbles (GEB_BUBBLES_CHEST,
 //     "chest_bubbles") when fully open, closed again from 5 s to 8 s;
 //   - a soft bubble hum and filter trickle, vanilla samples through the tank's own
-//     sound sets (data/tools/config.cpp), audible only within a few metres.
+//     sound sets (data/tools/config.cpp), audible only within a few meters.
 // All of it stops when the tank is picked up, put somewhere else or deleted.
 class geb_FishTank : ItemBase {
 

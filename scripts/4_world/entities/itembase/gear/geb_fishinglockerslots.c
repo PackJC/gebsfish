@@ -1,10 +1,10 @@
 /*
 
-	CREATED BY PACKJC
-	https://github.com/PackJC/gebsfish
-	https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
-	https://discord.com/invite/G8uSGZ8yyf
-	Contributions welcome via github
+  CREATED BY PACKJC
+  https://github.com/PackJC/gebsfish
+  https://steamcommunity.com/sharedfiles/filedetails/?id=2757509117
+  https://discord.com/invite/G8uSGZ8yyf
+  Contributions welcome via github
 
 */
 
@@ -16,7 +16,7 @@
 // proxy sits on, the turn that stands the item the right way (where the item's
 // own +X, +Y and +Z point in the locker) and, per locker axis x, y, z, where the
 // item's loot box goes: l = its low side on the point, h = its high side, c =
-// centred on it, o = the item's own origin left on it.
+// centered on it, o = the item's own origin left on it.
 class GebLockerSpot {
 	string Spot;
 	vector Anchor;

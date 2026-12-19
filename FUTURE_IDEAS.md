@@ -75,7 +75,7 @@ of the point in `GebFishingSnapshot`; nothing new goes over the network.
   slick draws sharks and big pelagics at sea, or pike and musky in lakes; the
   smell also raises the chance of wolves or bears on land.
 - Vanilla `Guts` (from skinning) + fish meat → `geb_ChumBucket` (Bait Bucket
-  model, new texture). A pour-out action on `CCTWaterSurfaceEx` (vanilla's
+  model, new texture). A pour-out action on `CCTLiquid` (vanilla's
   empty-a-bottle animation, `CMD_ACTIONMOD_EMPTY_VESSEL`) registers a
   short-lived slick with a predator bias, staying under `MaxStackedMultiplier`.
   The server sends nearby clients the slick list; the client writes a `SlickId`
@@ -86,8 +86,8 @@ of the point in `GebFishingSnapshot`; nothing new goes over the network.
 ### F13. Tackle classes: reel, line, landing net (M, art: small models)
 - Rods take a reel and a line. Light line snaps on sharks, marlin and sturgeon;
   heavy line puts off panfish. A landing net in your pack saves big fish at the
-  bank. Stronger rods cast farther, which matters once 1.30 cuts casting range
-  to 20 m.
+  bank. Stronger rods cast farther, which matters now that 1.30 caps casting range
+  at 20 m.
 - New rod slots with their own names (not the cross-mod `fishingrod1-10`). The
   items carry vanilla `class Fishing` blocks — no context code needed for their
   stats: vanilla `CatchingContextBase.InitCatchingItemData` already walks every
@@ -119,6 +119,10 @@ of the point in `GebFishingSnapshot`; nothing new goes over the network.
   Server-only. Trotline: same class with bit `1<<5`. Gives the 17
   bait-category-less shellfish (MAYBE #3) their own loop; pairs with the jon
   boat.
+- Setting it out at sea is there already: since 4.0.2 a Fish Net Trap placed
+  on deep water goes to the bottom with a buoy over it (geb_trapbuoy.c:
+  GebDeepTrap, geb_TrapBuoy, the Hologram changes). A crab pot can take the
+  same placing and buoy by widening their Trap_FishNet checks to it.
 
 ### F17. Jon boat trolling kit (L, art: rod-holder proxies, live-well model)
 - Two rods in stern holders, troll slowly; a strike sounds a clicker and the
@@ -149,7 +153,7 @@ of the point in `GebFishingSnapshot`; nothing new goes over the network.
   to find after rain and at night.
 - Clone `ActionDigBugs` with a `DigClamsSettings` table (`geb_BloodClam`,
   `geb_Mussel`, `geb_StarFish`, crabs), allowed only on beach surfaces
-  (`sakhal_beach`; Chernarus beaches are `cp_gravel`) with sea a few metres
+  (`sakhal_beach`; Chernarus beaches are `cp_gravel`) with sea a few meters
   seaward (`SurfaceIsSea`). For worms, multiply the dig-worms `FindChance` after
   recent rain or at night. Server-only.
 
@@ -198,14 +202,15 @@ A1.
 
 ### F36. Rod rack (M, art: one model)
 A placeable rack with 4-6 rod slots, built like the fish mount (CfgSlots plus
-Proxy attachments) and placed with vanilla ActionDeployObject. Naming its slots
-fishingrod1-N would give the cross-mod rod slots every rod already carries
-(Watch #4) a use inside the mod.
+Proxy attachments) and placed with vanilla ActionDeployObject. The Fishing Locker's
+rack already uses fishingrod1-6; naming this rack's slots fishingrod7-10 would
+give the rest of the cross-mod rod slots every rod carries (Watch #4) a use too.
 
 ### F39. Editor: class check and rename helper (S)
-Flag classnames that aren't gebsfish or vanilla, and offer one-click renames
-for known renames (geb_Bonita → geb_PacificBonito) that carry the admin's values
-over.
+The editor already flags classnames it doesn't know and names the known rename
+(geb_Bonita → geb_PacificBonito, 4.0.0), and the server renames such rows on load
+(RenameLegacyFish). Left: a one-click rename in the editor that carries the
+admin's values over.
 
 ### F41. Editor: "changed from default" view (S)
 Highlight values that differ from the shipped defaults, with a reset per
@@ -239,21 +244,19 @@ cichlid, severum, Siamese tigerfish, snakehead) while the lakes around are near
 freezing. The pools are an ordinary water surface (`sakhal_hotwater`,
 DZ/surfaces_sakhal/config.cpp) whose liquid is `LIQUID_HOTWATER`
 (3_game/constants.c), and the rod refuses them only because its target condition allows
-`LIQUID_SALTWATER|LIQUID_FRESHWATER` (`CCTWaterSurfaceEx`, cctwatersurface.c,
-actionfishingnew.c). Add hot water to that mask, detect it at the cursor hit point in
+`LIQUID_SALTWATER|LIQUID_FRESHWATER` (`CCTLiquid`, actionfishingnew.c). Add hot water to that mask, detect it at the cursor hit point in
 `ComposeLocalContextData` (the point is identical on both sides, so a local copy in
 `GebFishingSnapshot` is enough), treat it as pond water and use `HotSpringWaterTemp`
 (default 30 °C) instead of the map's lake temperature. Config: `HotSpringFishing`,
 `HotSpringWaterTemp`, optional `HotSpringSpecies[]`; vanilla burns anyone standing in a
 spring above 0.5 m water level (playerbase.c), so anglers fish from the edge. Open
 questions: the pools are small (Sakhal's cfgeffectarea.json lists ~30 `HotSpringArea`s a
-few metres apart), and 1.30 moves the rod's range check to a liquid condition (CCTLiquid),
-so the mask change must follow it.
+few meters apart).
 
 **Tackle and bait**
 
-### F75. Rare colour morphs (M, art: one recolour per morph)
-About one catch in several hundred of a few species comes up as a real colour morph: a
+### F75. Rare color morphs (M, art: one recolor per morph)
+About one catch in several hundred of a few species comes up as a real color morph: a
 golden (palomino) rainbow trout, a blue walleye, a silver-phase northern pike, a xanthic
 largemouth bass; a collector's catch for the mounts and for traders. Each morph is a
 config child of its species with its own texture on the existing `Camo` hidden
@@ -307,7 +310,7 @@ changed-from-default view). Admins who don't want to learn 80 fields get a sensi
 server in a minute, and community presets can be shared as small JSON files.
 
 ### F88. Editor: trader price export (S/M, art: none)
-Trader setup is the first question admins of a 79-species mod ask (the README credits a
+Trader setup is the first question admins of a 94-species mod ask (the README credits a
 community trader spreadsheet): the editor suggests a buy and sell price for every fish,
 fillet, caviar, lure and piece of gear from the admin's own files (rarity from
 CatchProbability and the method/environment masks, weight, fillet count) and exports an

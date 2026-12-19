@@ -35,7 +35,7 @@ class ActionGebSpearFishing : ActionGebWaterBase {
 	// How far away the water may be, and what a stab costs the spear (vanilla's
 	// tool wear, as digging worms takes 4 from a hoe): at 3 a 100-health spear
 	// shows Worn after 10 stabs and lasts 34, about five fish at the default
-	// FindChance (0.15). It was 2 (50 stabs) until Cole found it too gentle.
+	// FindChance (0.15).
 	protected const float SPEAR_REACH = 3.0;
 	protected const float SPEAR_DAMAGE_PER_STAB = 3.0;
 
@@ -73,7 +73,7 @@ class ActionGebSpearFishing : ActionGebWaterBase {
 		return m_gebsConfig.General.SpearFishingSettings;
 	}
 
-	// Metres of water at the spot aimed at. GetWaterDepth measures how far a
+	// Meters of water at the spot aimed at. GetWaterDepth measures how far a
 	// point sits below the water surface, so it is taken at the bottom (the
 	// terrain under the aim point).
 	protected float GetWaterDepthAt(vector position) {

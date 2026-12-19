@@ -44,9 +44,9 @@ class cfgVehicles {
 		CLOTHES
 
 	*/
-	// Every colour is the large tackle box's shade (green the green cooler's), the same on every item.
+	// Every color is the large tackle box's shade (green the green cooler's), the same on every item.
 
-	//Gloves: knit work gloves dipped in black grip rubber over the whole hand (the knit cuff in the glove's colour or camo),
+	//Gloves: knit work gloves dipped in black grip rubber over the whole hand (the knit cuff in the glove's color or camo),
 	//on vanilla's NBC glove model, with their
 	//own material (knit relief and a matte knit, the rubber's grain and soft sheen) and its damaged and ruined copies.
 	class geb_FishGloves_Base: NBCGloves_ColorBase {
@@ -54,7 +54,7 @@ class cfgVehicles {
 		// The vanilla slot it's worn in, then the Fishing Locker's spot
 		// (data/locker/config.cpp). Written out in full: "+=" in a new class
 		// built on a vanilla one left only the locker slot, so none of the
-		// clothes could be worn (Cole, 2026-10-14). Same reason as FishingRod.
+		// clothes could be worn. Same reason as FishingRod.
 		inventorySlot[] = {"Gloves", "GebLockerGloves"};
 		hiddenSelectionsMaterials[]=
 		{
@@ -249,14 +249,14 @@ class cfgVehicles {
 	};
 
 	//Hats
-	// The base of every colour below: the Fishing Locker's spot for it
+	// The base of every color below: the Fishing Locker's spot for it
 	// (data/locker/config.cpp), added to the slot it is worn in.
 	class geb_FishHat_Base: BaseballCap_ColorBase {
 		scope=0;
 		// The vanilla slot it's worn in, then the Fishing Locker's spot
 		// (data/locker/config.cpp). Written out in full: "+=" in a new class
 		// built on a vanilla one left only the locker slot, so none of the
-		// clothes could be worn (Cole, 2026-10-14). Same reason as FishingRod.
+		// clothes could be worn. Same reason as FishingRod.
 		inventorySlot[] = {"Headgear", "GebLockerHat"};
 	};
 	class geb_BlueFishHat: geb_FishHat_Base {
@@ -429,14 +429,14 @@ class cfgVehicles {
 	};
 
 	//Shirts: a fish on the back, the Gebsfish logo on the chest
-	// The base of every colour below: the Fishing Locker's spot for it
+	// The base of every color below: the Fishing Locker's spot for it
 	// (data/locker/config.cpp), added to the slot it is worn in.
 	class geb_FishShirt_Base: TShirt_ColorBase {
 		scope=0;
 		// The vanilla slot it's worn in, then the Fishing Locker's spot
 		// (data/locker/config.cpp). Written out in full: "+=" in a new class
 		// built on a vanilla one left only the locker slot, so none of the
-		// clothes could be worn (Cole, 2026-10-14). Same reason as FishingRod.
+		// clothes could be worn. Same reason as FishingRod.
 		inventorySlot[] = {"Body", "GebLockerShirt"};
 	};
 	class geb_RedFishShirt: geb_FishShirt_Base {
@@ -594,16 +594,16 @@ class cfgVehicles {
 		};
 	};
 
-	//Raincoats: vanilla's raincoat (its warmth, cargo and damage looks) in the fishing colours,
+	//Raincoats: vanilla's raincoat (its warmth, cargo and damage looks) in the fishing colors,
 	//with the Gebsfish logo on the chest beside the zip, where the shirts carry it.
-	// The base of every colour below: the Fishing Locker's spot for it
+	// The base of every color below: the Fishing Locker's spot for it
 	// (data/locker/config.cpp), added to the slot it is worn in.
 	class geb_FishRaincoat_Base: Raincoat_ColorBase {
 		scope=0;
 		// The vanilla slot it's worn in, then the Fishing Locker's spot
 		// (data/locker/config.cpp). Written out in full: "+=" in a new class
 		// built on a vanilla one left only the locker slot, so none of the
-		// clothes could be worn (Cole, 2026-10-14). Same reason as FishingRod.
+		// clothes could be worn. Same reason as FishingRod.
 		inventorySlot[] = {"Body", "GebLockerCoat"};
 	};
 	class geb_RedFishRaincoat: geb_FishRaincoat_Base {
@@ -761,15 +761,15 @@ class cfgVehicles {
 		};
 	};
 
-	//Wellies: vanilla's rubber boots in the same colours, the Gebsfish logo in place of the brand badge.
-	// The base of every colour below: the Fishing Locker's spot for it
+	//Wellies: vanilla's rubber boots in the same colors, the Gebsfish logo in place of the brand badge.
+	// The base of every color below: the Fishing Locker's spot for it
 	// (data/locker/config.cpp), added to the slot it is worn in.
 	class geb_FishWellies_Base: Wellies_ColorBase {
 		scope=0;
 		// The vanilla slot it's worn in, then the Fishing Locker's spot
 		// (data/locker/config.cpp). Written out in full: "+=" in a new class
 		// built on a vanilla one left only the locker slot, so none of the
-		// clothes could be worn (Cole, 2026-10-14). Same reason as FishingRod.
+		// clothes could be worn. Same reason as FishingRod.
 		inventorySlot[] = {"Feet", "GebLockerBoots"};
 	};
 	class geb_RedFishWellies: geb_FishWellies_Base {
@@ -927,17 +927,17 @@ class cfgVehicles {
 		};
 	};
 
-	//Vests: vanilla's hunting vest (its stats, cargo and damage looks) in the muted fishing colours and the four camos,
+	//Vests: vanilla's hunting vest (its stats, cargo and damage looks) in the muted fishing colors and the four camos,
 	//with black mesh pockets and the Gebsfish logo on the right chest. Vanilla's HuntingVest has no hiddenSelections,
 	//so they are named here as on its winter version.
-	// The base of every colour below: the Fishing Locker's spot for it
+	// The base of every color below: the Fishing Locker's spot for it
 	// (data/locker/config.cpp), added to the slot it is worn in.
 	class geb_FishVest_Base: HuntingVest {
 		scope=0;
 		// The vanilla slot it's worn in, then the Fishing Locker's spot
 		// (data/locker/config.cpp). Written out in full: "+=" in a new class
 		// built on a vanilla one left only the locker slot, so none of the
-		// clothes could be worn (Cole, 2026-10-14). Same reason as FishingRod.
+		// clothes could be worn. Same reason as FishingRod.
 		inventorySlot[] = {"Vest", "GebLockerVest"};
 	};
 	class geb_RedFishVest: geb_FishVest_Base {

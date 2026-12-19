@@ -9,12 +9,12 @@ and blended surfaces are drawn after the water. Their materials (`<fish>.rvmat` 
 hair, fur and leaf crowns do on the same kind of DXT5 soft-alpha texture, so the fins
 are cut at alpha 32 and the fish is drawn with the solid objects. The skins stay DXT5
 with their own alpha; only the cut edges changed: the photo background (white, black)
-was taken off the fin rims and the hidden texels padded with fin colour, and a few
+was taken off the fin rims and the hidden texels padded with fin color, and a few
 stray specks went. Threshold 32 keeps the cutthroat's and the wrasse's half-see-through
 fins whole (at 128 they break up). Runtime case 167.
 
 Resolved 2026-10-19: G1, the red-bellied piranha's provenance. The mesh and the
-photo-derived colour and normal maps `tools/piranha` builds it from
+photo-derived color and normal maps `tools/piranha` builds it from
 (`Desktop/Piranha/Models_F0801A026`) are Cole's; he holds the rights to them, and
 README.md credits them.
 
@@ -35,7 +35,7 @@ holding its contents' temperature (a frozen fish in it never thawed or rotted),
 a stray brace in data/tools/Model.cfg, the boards' nameplate edges had no
 texture area and a needless shadow setting, the unused `class Rope;` in the
 tackle config, and docs that were wrong: three spears that are two Improvised
-Spears, four colour rods that are ten, the mount size lists (sockeye, tuna and
+Spears, four color rods that are ten, the mount size lists (sockeye, tuna and
 seven reef fish), the rubber worm "lost like a hook", bait being needed to
 fish, the bait formula without its cap, the rarity tiers, vanilla items under
 the wrong names, the Items-tab crafting card, the editor's spear predator
@@ -49,10 +49,10 @@ geb_FishGloves_Base) (runtime cases 100-101), and C1 (a fish only goes on a
 board standing in the world, so a carried board can't take one; runtime case
 97).
 
-Fixed on Cole's word: B14. The seven colour textures whose alpha no model
+Fixed on Cole's word: B14. The seven color textures whose alpha no model
 uses (the four medium tackle boxes, the European crayfish, the great white
 and the snow crab, measured over every face that samples them) are DXT1 now,
-their unused texels padded with the nearest colour; the bowfin, brook trout
+their unused texels padded with the nearest color; the bowfin, brook trout
 and walleye keep their alpha, which cuts their fins' outlines (the walleye's
 spines, for one), so the review had them wrong. The brook trout's misspelled
 " Forcenotalpha" model property, which did nothing, is gone rather than
@@ -108,7 +108,7 @@ Fixed 2026-10-06 on Cole's word ("fix all these"):
   before the version merge, so a 3.3.2 server keeps its bonito tuning and its
   bait preferences; a file that already has both (Cole's test profile) drops
   the old row. The config editor flags classnames it doesn't know (geb_Bonita
-  reads "renamed geb_PacificBonito in 3.3.3"), and What will bite? renames it
+  reads "renamed geb_PacificBonito in 4.0.0"), and What will bite? renames it
   the same way and leaves out other unknown species.
 - A4: the predator warning sound set is non-positional (each warned client
   plays it on its own character, and the samples are stereo), its shader has a
@@ -138,7 +138,7 @@ Fixed 2026-10-06 on Cole's word ("fix all these"):
   skips). All 61 pictures rebuilt; 60 are pixel-identical to the published ones.
 - B25: the manifest records each class's materials per slot and render_p3d.py
   applies them per slot; the five jon boat pictures were re-rendered (their own
-  hull relief, and no grey proxy shard).
+  hull relief, and no gray proxy shard).
 - B8 (2026-10-07, Cole: "it should be like vanilla fish rotting"): the catches
   look like vanilla food. Vanilla food has no worn/damaged/ruined looks (its
   healthLevels are empty) and only swaps to a rotten material; ours had both on
@@ -169,7 +169,7 @@ Fixed 2026-10-06 on Cole's word ("fix all these"):
   model, a creature's box hugging its body's thickness the way vanilla's fish
   boxes do, so it lies on its side instead of on a fin tip. Every Geometry LOD
   without a mass took its item's full config weight (no config weight: 0.5 kg,
-  the grub 0.05). The crab legs, which are auto-centred, kept their boxes (a new
+  the grub 0.05). The crab legs, which are auto-centered, kept their boxes (a new
   one would have moved them). Checked with the binarizer: every "No
   components" warning gone, no new warning, autoCenter and boundingCenter
   unchanged on all 83 models (scratchpad a13/).
@@ -179,7 +179,7 @@ Fixed 2026-10-06 on Cole's word ("fix all these"):
   straight sides, raked bow and transom, the outboard's head and leg (the leg
   below the hull and the propeller in the view and fire LODs only, as vanilla
   leaves them out of the physics). Mass stays 900 kg, spread so the boat floats
-  level (centre of mass 3 cm behind the centre of buoyancy; 17 cm draft against
+  level (center of mass 3 cm behind the center of buoyancy; 17 cm draft against
   vanilla's 21). The walkway is the floor (and the bow deck), not a plane 30 cm
   past each side. The fire geometry's driver hit proxy sits where the view
   geometry seats him; passenger 1 sits on the bow deck, 2 and 3 side by side on
@@ -247,7 +247,7 @@ Fixed 2026-10-06 on Cole's word ("fix all these"):
   reproduce their files exactly. Done on Cole's word: a stray crash dump and an
   empty script folder removed (Recycle Bin); the five mount poses the LOD work
   moved (lobsters, jellyfish, blue tang, snow crab; under 0.5 mm) regenerated;
-  the snow crab's colour and relief maps cut to 1024 (the colour map was the
+  the snow crab's color and relief maps cut to 1024 (the color map was the
   mod's only 4096, 6.6 MB). Script clean-up: dead helpers gone (the logger's
   unused Reset and never-set level filter, PrepareFish.GetInclusiveRandom, the
   debug out-parameters of the per-species weather multiplier and the bait
@@ -277,7 +277,7 @@ Fixed 2026-10-06 on Cole's word ("fix all these"):
   ClassnamesMatch is gone, the containers' checks use it), the find-chance
   rolls of the net, the spear and both digs use GebRollChance, and the three
   health-level rolls (treasure, hooks found in fish, junk) GebRollHealthLevel.
-  No behaviour change: a FindChance of 1 now skips the roll everywhere, as the
+  No behavior change: a FindChance of 1 now skips the roll everywhere, as the
   net and the digs already did. Item class names are untouched.
 - Bug hunt (2026-10-09, Cole: "look for bugs anywhere in the program, fix
   white spaces and code hygiene in the entire app, do not review
@@ -361,22 +361,22 @@ Fixed 2026-10-06 on Cole's word ("fix all these"):
 - A36 (2026-10-11): everything committed and pushed to testing on Cole's word
   (d1f744c, then d592cfd merging PR #118); nothing the mod or the wiki needs
   is untracked.
-- B24: the ten-colour rods, raincoats and wellies have their own descriptions
-  (one key per colour, all 13 languages), in game and in the wiki gallery.
+- B24: the ten-color rods, raincoats and wellies have their own descriptions
+  (one key per color, all 13 languages), in game and in the wiki gallery.
 
 Cole's asks, 2026-10-06: every lure hook is the Purple Crankbait's light silver
-(the flat mid-grey colour with a shared lure_hook.rvmat, a copy of the purple's
+(the flat mid-gray color with a shared lure_hook.rvmat, a copy of the purple's
 hook material, + _damage/_destruct in healthLevels): the popper's, yellow
 crankbait's and squarebill's trebles, split rings and hangers, and the curly
-tail jig's hook (welded into its body mesh, picked by the neutral dark grey it
-samples and taken out of the Camo selection so the four colours don't paint it
+tail jig's hook (welded into its body mesh, picked by the neutral dark gray it
+samples and taken out of the Camo selection so the four colors don't paint it
 again). The Squarebill was then reworked on Cole's word: its own square bill
 (441 faces, the face untouched) is the other lures' clear blue plastic
 (squarebill_lip.rvmat), and its hooks are the Purple Crankbait's two hook sets
 (eyelet, split ring, treble, at twice the purple's size) on its belly and tail
 eyelets. The old hardware went: the tail treble pieces, the belly treble that
 was welded into the body, the red split ring, a welded hook point, and the
-belly opening where the old eyelet entered was closed in the belly's colour.
+belly opening where the old eyelet entered was closed in the belly's color.
 Then ("the invisible piece be two pieces because now you can see through
 it"): the head's skin and the bill were both open where the bill was welded
 in, so through the clear bill you saw into the hollow head; both openings are
@@ -411,7 +411,7 @@ Fixed after the review the same day: B1, B2, B3, B6, B7, B12, B15 and B16
 mount now comes in three sizes, each refusing catches too big for it, with
 every species posed side-on (runtime cases 92-94), and B11: vanilla's carp,
 mackerel, walleye pollock and steelhead trout mount too (runtime case 95). Added the same day: the
-fishing clothes in ten colours, with raincoats and wellies, and every colour
+fishing clothes in ten colors, with raincoats and wellies, and every color
 matched across the mod (runtime cases 86-91).
 
 Previous review: 2026-10-04 — a third full pass (scripts, configs and assets,
@@ -434,7 +434,7 @@ editor's "What will bite?" simulator. None of its findings are still open:
 #32 (a hooked worm dying mid-cast) was dropped as not an issue, and the
 rest were fixed the same day: #29 (the main menu running the
 server's config code on players' PCs), #30 (the first bug-dig after a restart
-cancelling itself; digging bugs is now crouch-only), #33 (spawned predators
+canceling itself; digging bugs is now crouch-only), #33 (spawned predators
 never cleaned up), #34 (a timer per live worm), #41 (the net's crayfish
 allow-list and the Bait Bucket docs), #31 (net catches skipping the net's
 allow-list), #35 (chat messages in the server's
@@ -543,7 +543,7 @@ Cole chose not to rename them (2026-10-08: "nah dont do the renames"); listed so
 - All invertebrates/shellfish (lobsters, crayfish, snail, clam, jellyfish,
   shrimp…): every bait multiplier stays 1.0 for them.
 - Reads as intentional (the preference matrix targets fin fish). If crays are
-  ever meant to favour worms/jigs, they need a category row in
+  ever meant to favor worms/jigs, they need a category row in
   `EnsureCategories()`.
 - Note: Shrimp is now itself a *bait* with its own `SeedBait` row (reef/
   tropical 2.5x). That is a bait row, not a fish category — catching the
@@ -554,11 +554,13 @@ Cole chose not to rename them (2026-10-08: "nah dont do the renames"); listed so
   only), so the missing category changes no cast unless an admin gives one
   the rod bit (1).
 
-### 4. Rod-holder slots are referenced but never defined
+### 4. Rod-holder slots: some the locker's, some cross-mod only
 - The `FishingRod` and `ImprovisedFishingRod` overrides add `fishingpole` +
-  `fishingrod1`–`fishingrod10` to `inventorySlot[]`. No CfgSlots in this mod or
-  vanilla defines them — they are cross-mod compat with rod-holder/rack mods and
-  are inert without one. Intentional; listed so nobody "fixes" it.
+  `fishingrod1`–`fishingrod10` to `inventorySlot[]`. The Fishing Locker defines
+  `fishingrod1`–`fishingrod6` for its rod rack (data/locker/config.cpp). Vanilla
+  defines none of them, so `fishingpole` and `fishingrod7`–`fishingrod10` are
+  cross-mod compat with rod-holder/rack mods and inert without one.
+  Intentional; listed so nobody "fixes" it.
 
 ### 15. Sea or pond follows vanilla's test — accepted
 - The rod, net and spear decide sea or pond with vanilla's `SurfaceIsSea` /
@@ -573,11 +575,11 @@ filleted only when its own class has a fish.json row (Cole 2026-10-09: "remove
 filleting fish from other mods"). Listed so nobody adds parent-row lookups
 again.
 
-### E4. The jon boat's damage and engine-fold animation sources animate nothing
-FoldingEngine, ShowDamage and HideDamage have no animation in
-data/vehicles/Model.cfg, so vanilla Boat_01's SetAnimationPhase calls for them
-do nothing (HideAntiwater is wired up). Harmless until the boat model gets
-damage or engine-fold parts.
+### E4. The jon boat's damage animation sources animate nothing
+ShowDamage and HideDamage have no animation in data/vehicles/Model.cfg, so
+vanilla Boat_01's SetAnimationPhase calls for them do nothing (HideAntiwater is
+wired up, and FoldingEngine tilts the motor on the trailer: TrailerTilt and
+TillerTrailerTilt). Harmless until the boat model gets damage parts.
 
 ### E8. Hidden aliases lying loose in the world vanish after the second restart — accepted
 The world save skips an entity with no Central Economy item profile, and a
@@ -590,9 +592,10 @@ review from the decompiled engine. Cole 2026-10-11: leave it (not an
 auto-convert, not scope 2 with a types.xml row). The CHANGELOG tells admins to
 move such items into something before updating.
 
-### E7. The Bait Bucket takes no slots — intended
-geb_MinnowBucket has `inventorySlot[] = {}` (kept off stone ovens and barrels
-as food). On 3.3.2 it inherited WaterBottle's Belt_Left and DirectCookingA-C
+### E7. The Bait Bucket takes no gear slots — intended
+geb_MinnowBucket's only slot is the Fishing Locker's bucket spot
+(`inventorySlot[] = {"GebLockerBucket"}`: kept off belts, stone ovens and
+barrels as food). On 3.3.2 it inherited WaterBottle's Belt_Left and DirectCookingA-C
 slots, so a bucket stored on a belt or a cooking slot at the update may not
 load back. Cole 2026-10-10: as intended.
 
@@ -619,12 +622,12 @@ peers.
 
 Custom catch classnames must inherit Inventory_Base, as fish and normal inventory
 items do. Invalid or empty result classnames disable preparation rather than
-consuming a fish and then attempting an invalid result spawn. A missing vanilla
-species row retains the prior one-piece fallback; an explicit empty ResultMain
+consuming a fish and then attempting an invalid result spawn. A vanilla species
+with no row fillets as vanilla does (two fillets); an explicit empty ResultMain
 disables that row. Zero MeatMin/MeatMax is allowed and may yield no meat.
 
-Default net catches are freshwater-only. A sea cast with the untouched default
-table still returns no catch; add sea/both entries if sea netting is desired.
+Default net catches: minnows, frogs, salamanders and crayfish in fresh water;
+shrimp and the four juvenile squid at sea.
 
 ## Verification performed
 
@@ -693,7 +696,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     rod should still lose health, and the client's RPT should have no
     "GetHealth cannot be called on client" line.
 17. (2026-10-01) Containers: a tackle box sitting in a backpack refuses new
-    items (vanilla behaviour) and still holds its contents after a restart;
+    items (vanilla behavior) and still holds its contents after a restart;
     filling the net, a cooler and a worm tin from your hands still works; a
     Wooden Hook fits in tackle boxes.
 18. (2026-10-01) Try to fillet a fish on a trophy mount (refused). Give
@@ -716,7 +719,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     at a wall within reach; only the last turns green, and the plaque never
     hangs in mid-air (first and third person). Hang one about 2.3 m up a wall.
     The deploy animation is the two-handed one, with no prone drink and no
-    "check ... behaviour" line in the script log.
+    "check ... behavior" line in the script log.
 23. (2026-10-02) Sakhal: snares in fields and forest catch only rabbits and
     foxes. Chernarus and Livonia are unchanged.
 24. (2026-10-02) Regenerate `gebsfish-types.xml`: gear lifetime is 14400; a
@@ -736,7 +739,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
 29. (2026-10-02) Main menu: start the game with no `Gebs` folder in the
     profile and stay at the menu — no `general/bait/junk/fish.json` and no
     `logs` folder appear. Start an offline game with a
-    customised fish.json: it's used. Join a server: fishing works once the
+    customized fish.json: it's used. Join a server: fishing works once the
     server's config arrives, and leaving to the menu and joining another server
     uses the new server's config.
 30. (2026-10-02) Dig bugs with the bug catcher: from standing, the character
@@ -795,8 +798,8 @@ table still returns no catch; add sea/both entries if sea netting is desired.
 44. (2026-10-02) Spear fishing: with an Improvised Spear (bone- and
     stone-tipped) in hand, aim at water within 3 m and under 1 m deep: "Spear fish!"
     shows; deeper water doesn't. The animation plays and ends (no hang),
-    about 1 stab in 25 drops a catch at your feet (4%, a fish every 2.5
-    minutes or so), and each stab costs the spear 1 health.
+    about 1 stab in 7 drops a catch at your feet (15%, a fish every 40
+    seconds or so), and each stab costs the spear about 3 health.
     `Enable` 0 removes the prompt; the config editor shows the section.
 45. (2026-10-02) Fish-knife speed: on a dedicated server, two players fillet
     back to back, one with a gebsfish knife and one with a vanilla knife, then
@@ -813,7 +816,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     kind, a fish knife, the fish mount, a few fish and a crayfish, and hit the
     jon boat's motor and a float. Worn looks pristine; damaged shows scratches
     and grime; ruined looks wrecked. Each muskie and crayfish variant keeps its
-    own colours when damaged. At full health, check the Fathead Minnow,
+    own colors when damaged. At full health, check the Fathead Minnow,
     Flathead Catfish and Blue Jellyfish (they now have a material), the Bowfin,
     the Redbreast Sunfish and the Purple Crankbait look right, and that placing
     the mount still shows the green/red hologram. The PBO must include the
@@ -831,10 +834,10 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     and a European lobster tail and claw, king crab legs and snow crab legs.
     Baked and boiled look red-orange, dried dull brown-red, burned charred.
     Let a few whole fish (a walleye, a muskie, the alligator gar, the Pacific
-    cod), a whole lobster, a crab part and a Fathead Minnow rot: grey-green
-    mould appears and the texture underneath stays; the gar's teeth stay
+    cod), a whole lobster, a crab part and a Fathead Minnow rot: gray-green
+    mold appears and the texture underneath stays; the gar's teeth stay
     clean. Also lower a rotten fish's health below half: if the damage look
-    replaces the mould, the two share the material swap (expected trade-off,
+    replaces the mold, the two share the material swap (expected trade-off,
     not a crash). Check a rotten one at full health too (B8): if it still
     looks fresh, the damage materials win over the rotten one.
 50. (2026-10-03) Fillets: fillet a walleye, a rainbow trout and a sockeye salmon.
@@ -845,7 +848,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     paper-white, which is how cooked fish looks), deep red with white
     sinew, and translucent white; lay a few raw mod fillets beside a
     vanilla raw fillet: about as bright. Check the leopard shark
-    (saddles with paler centres, spots, gill slits, fine rough skin up close;
+    (saddles with paler centers, spots, gill slits, fine rough skin up close;
     fin undersides pale) and the cherry salmon (real scales and fin rays, dark
     back, silver sides, rosy band, wet sheen) whole, damaged, rotten and as
     fillets, in hands, in inventory and on the ground. Same for the largemouth
@@ -857,13 +860,13 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     Buldozer it reflects Buldozer's purple-blue backdrop, so judge it in
     game too; its raw fillet's skin side the same, meat side only wet,
     cooked fillets dull). The yellowfin tuna from above, the side and the
-    front: a very dark navy back (no grey or violet chrome, no crumpled
+    front: a very dark navy back (no gray or violet chrome, no crumpled
     edges), silver sides and head without a lavender cast. Also the
     Siamese tigerfish (gold, brown-black bars running over the back and
     under the chin) and the redhead cichlid (red head and throat, the eyes
     as photographed, sitting cleanly in its socket): look at both from the
     front, above and below too, and close at the eyes, for
-    streaks, seams or odd colours. Whole and as fillets. The bluegill the same
+    streaks, seams or odd colors. Whole and as fillets. The bluegill the same
     way (pectoral fins see-through, no white fringe on the fins). The great
     white shark, crabs, lobster claws, blue tang, sculpin, blood clam, gar,
     basses, walleye, sauger, trout, crayfish, tackle box, spinner, net and
@@ -879,8 +882,8 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     the eye bulges, from the side, the front and above; the blind-side
     pectoral fin pale. Fillets: look along a few fillets' cut edges (flounder,
     angel shark, great white, tigerfish, wrasse, mahi-mahi, yellowtail
-    snapper, tuna): meat-coloured, no cyan or green line. The hammerhead
-    from every side and close at the hammer's tips: bronze-grey back, white
+    snapper, tuna): meat-colored, no cyan or green line. The hammerhead
+    from every side and close at the hammer's tips: bronze-gray back, white
     belly and hammer underside, gill slits, and real eyes with a golden iris
     (not a pale or patterned ball), also from a distance (lower detail
     levels); whole, damaged, rotten and as a fillet. Its model's eye UVs
@@ -914,16 +917,16 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     edged in blue; no seam along the back or belly; whole, damaged, rotten
     and as a fillet (skin side olive to navy with blue spots).
 51. (2026-10-04) Relief maps: every `_normals` map is now stored pre-corrected
-    for the game (it reads them as colour images through the sRGB curve).
+    for the game (it reads them as color images through the sRGB curve).
     The sauger, yellowfin tuna and great white were checked in Buldozer: no
     light/dark breaks at texture seams. Look at a handful of others the same
     way (Object Builder + Buldozer, zoomed in and turned round): a bass, a
     trout, the pike, a crayfish, the lobster, the hammerhead, the angelfish,
     the hairtail, a lure, the tackle box, the fish knife and the jon boat
-    motor and hull on all five boats (each skin and motor colour has its own
+    motor and hull on all five boats (each skin and motor color has its own
     relief map and materials now: seams, deck ribs and edges should catch
     the light, the camo should not look raised; damage a boat's hull, floats
-    and engine and check each part shows the worn look in its own colour):
+    and engine and check each part shows the worn look in its own color):
     no edge where texture pieces meet, no side of a fish darker than
     the other, relief that reads as bumps (scales, rays, gill covers), not as
     a tilt. The sauger also has a new body mapping: check it loads, no fin or
@@ -948,16 +951,16 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     a distance, damaged and ruined show on the caps and the mesh. Its physics
     shape (geometry LOD) was left as it was: a box round the old tube, so the
     caps reach a few mm past it on one side.
-54. (2026-10-04) Lure relief maps: the Curly Tail Jigs (all four colours),
+54. (2026-10-04) Lure relief maps: the Curly Tail Jigs (all four colors),
     Spoon Lures and Squarebill now have relief maps; in Buldozer they should
     read as fine surface detail (flakes, scales, eyes), not bumps. The spoon
-    lures' hook, split ring and eyelets are plain steel in all four colours
+    lures' hook, split ring and eyelets are plain steel in all four colors
     now (in game they used to take the lure's texture).
 55. (2026-10-04) Fish knife: new model, textures and a chrome blade. Open
     data/tools/fishknife.p3d in Object Builder + Buldozer: the blade should
     reflect like a mirror (Buldozer tints reflections with its purple-blue
     backdrop), flat and clean rather than crumpled; the handle's chevron grip,
-    black finger guard and rounded butt. In game, in all ten colours: first
+    black finger guard and rounded butt. In game, in all ten colors: first
     person (LOD 1100) and third person, the hand still closes round the
     handle (now 17.5 mm thick like the hunting knife's), the blade is chrome
     outdoors, damaged and ruined show on the handle and the blade.
@@ -968,27 +971,27 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     americanbullfrog.p3d (smooth, no white rim, pale belly). In game: hold
     each, put one on a hook, drop one: nothing floats or sinks oddly (the
     salamander is longer now: 166 mm, was 142).
-57. (2026-10-04) Large tackle box: new textures in all eleven colours after a
+57. (2026-10-04) Large tackle box: new textures in all eleven colors after a
     closed three-drawer box (cream lid, smoky top cover, smoky front panel
     over cream drawers, smoky side door, darker latches and handle) and a
     repaired model (holes closed, inside-out faces turned, stray texture
-    patches gone). In game check a few colours: the top cover and front
+    patches gone). In game check a few colors: the top cover and front
     panel should read as smoky clear plastic, not chrome; damaged and
     ruined show plastic wear; the detail levels hold up at a distance; the
     box still sits right on the jon boat deck and in the hands.
 58. (2026-10-04) Small tackle box: new textures (blue see-through lids with
-    the tray's compartments showing, grey tray, blue/grey hinges and latch)
+    the tray's compartments showing, gray tray, blue/gray hinges and latch)
     and a repaired model (cracks in the bottom lid closed, hinge and latch
-    faces turned, normals redone so the grey sides are smooth, not
+    faces turned, normals redone so the gray sides are smooth, not
     crumpled). Open data/tackle/smalltackle.p3d in Object Builder + Buldozer:
     both lids, the hinges and the latch, no light through the bottom lid.
     In game: it still sits right in the hands, on the ground and on the jon
     boat deck, and opens with its 12 slots. Both lids are blue all round,
-    their end walls by the hang loop included (they were grey there).
+    their end walls by the hang loop included (they were gray there).
 59. (2026-10-04) Four new fish knives (Lime, Light Blue, Camouflage,
     Brown): after the mod writes its types.xml / cfgspawnabletypes.xml
     again, each spawns (and in fishing shirts' cargo), fillets a fish with
-    the knife staying in the hands, and the handle shows its colour (the
+    the knife staying in the hands, and the handle shows its color (the
     camo a woodland pattern). Their names in a few languages. The Bug
     Catcher's caps are yellow now (were orange). The Green knife's handle
     is now the green cooler's dark green (was a light mint): beside a green
@@ -1001,7 +1004,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
 61. (2026-10-04) The four Fun tackle boxes are removed (they were the Green,
     Purple, Red and Yellow Tackle Box under a second class name). After the
     update the server log has no errors about geb_Fun* classes, and the
-    generated types.xml and cfgspawnabletypes.xml list eleven large tackle
+    generated types.xml and cfgspawnabletypes.xml list fourteen large tackle
     boxes. A test server that already wrote its 3.3.3 files (in the
     profile's Gebs/mpmissions folder) keeps them until they are deleted, so
     delete them once to see the new lists (and the four new knives).
@@ -1023,12 +1026,12 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     "Junk": [] in junk.json, change each file's ConfigVersion to 3.3.2 and
     restart: both stay empty. Delete one row from a list that still has
     entries: it comes back. Empty HookFromFishCatches: it refills.
-65. (2026-10-04) Lake Sturgeon: a rotten one shows the mould look.
+65. (2026-10-04) Lake Sturgeon: a rotten one shows the mold look.
 66. (2026-10-04) Jon boats: after the XML is written again (#61),
-    types.xml and cfgspawnabletypes.xml list the five jon boats; spawn one,
+    types.xml and cfgspawnabletypes.xml list the six jon boats; spawn one,
     restart, it is still there, and the RPT has no CE type warnings.
-67. (2026-10-04) Spear fishing: about 1 stab in 25 catches (a fish every
-    2.5 minutes or so), a stab costs the spear 1 health. A test server that
+67. (2026-10-04) Spear fishing: about 1 stab in 7 catches (a fish every
+    40 seconds or so), a stab costs the spear about 3 health. A test server that
     already wrote SpearFishingSettings keeps FindChance 0.4 until edited
     (existing values are never overwritten).
 68. (2026-10-04) Coolers: a fish in a cooler chills over a few minutes and
@@ -1039,7 +1042,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     stage looks different.
 70. (2026-10-04) Chinook: a rotten chinook is rotten all over.
 71. (2026-10-04) Renamed textures: the four Old tackle boxes and all five
-    jon boat colours (hull and motor) show their textures in Object Builder,
+    jon boat colors (hull and motor) show their textures in Object Builder,
     Buldozer and in game.
 72. (2026-10-04) Water barrel: a whole fish and a minnow in a vanilla barrel
     at least half full of water don't rot; under half full, or in a box
@@ -1051,11 +1054,11 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     its rows until deleted). Both go in the Bait Bucket and don't rot there.
 74. (2026-10-04) Jon boats at boat spawn points: after a start,
     $profile:Gebs/mpmissions/gebsfish-events.xml has the VehicleBoat event
-    with the five jon boats (max 1 each) and nominal/max five above the
+    with the six jon boats (max 1 each) and nominal/max six above the
     mission's db/events.xml (Chernarus 22/29). Copy it to the mission's
     gebsfish folder, register it in cfgeconomycore.xml next to the types
     file, wipe the storage: jon boats appear at vanilla boat positions, no
-    more than one per colour, the vanilla boats are as many as before, and
+    more than one per color, the vanilla boats are as many as before, and
     the RPT has no [CE][DE] error for VehicleBoat. On a map without a boat
     event the file has no event in it. The file repeats the event's flags
     line: wreck a jon boat and a vanilla boat, and both are still cleaned up
@@ -1091,32 +1094,32 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     bottle at a pond and pour it back into the bucket; the same with well
     and rain water.
 85. (2026-10-05) Fishing shirts on the ground and in a tent or the inventory
-    show their colour (purple is purple) and their fish print on the folded
+    show their color (purple is purple) and their fish print on the folded
     front. Worn shirts and caps show the new prints (tigerfish, severum, red
     swamp crayfish, pike) and the smaller logo, upright on the cap's front.
 86. (2026-10-05) Fishing raincoats, all ten: worn, the Gebsfish logo sits on
     the chest beside the zip and reads the right way round; on the ground and
-    in the inventory the folded coat shows its colour and the logo; rain,
+    in the inventory the folded coat shows its color and the logo; rain,
     warmth, cargo and the damaged and ruined looks are vanilla's; they spawn
     with empty pockets.
 87. (2026-10-05) Fishing wellies, all ten: the logo on the outer side below
     the rim where vanilla's badge was, "GEBSFISH" on the sole plate; no
-    vanilla colour anywhere on male or female characters (openings too).
+    vanilla color anywhere on male or female characters (openings too).
 88. (2026-10-05) The new hats, shirts (each with its fish on the back) and
     rods in orange, yellow, brown, light blue, lime and pink, gloves in all
-    ten colours, and the Pink Fish Knife: they spawn, look right worn, on the
+    ten colors, and the Pink Fish Knife: they spawn, look right worn, on the
     ground and in hand; the rods cast and repair like the others; the pink
     knife fillets; every glove goes into the tackle boxes.
-89. (2026-10-05) Side by side in daylight each colour is one shade on every
+89. (2026-10-05) Side by side in daylight each color is one shade on every
     item: hats, shirts, raincoats, wellies, gloves, rods, knives, coolers and
-    the large tackle box of that colour (green: the green cooler's, the green
-    tackle box included). Bright colours are much brighter than vanilla's
+    the large tackle box of that color (green: the green cooler's, the green
+    tackle box included). Bright colors are much brighter than vanilla's
     fabrics; say if any glow.
-90. (2026-10-05) Loot: the generated types.xml has each of the 50 fishing
-    clothes at nominal 1, min 1 and the ten rods at 2/1 (20, as before);
+90. (2026-10-05) Loot: the generated types.xml has each of the 84 fishing
+    clothes at nominal 1, min 1 and the eighteen rods at 1/1 (18 in all);
     cfgspawnabletypes gives only the shirts pocket loot.
 91. (2026-10-05) Fishing gloves: worn, the palm, fingers and fingertips are
-    black textured rubber and the back and cuff a coloured knit, on male and
+    black textured rubber and the back and cuff a colored knit, on male and
     female characters; damaged and ruined gloves show wear (their own
     material's copies, RefTexsMats on vanilla's nbc_gloves material).
 92. (2026-10-05) Fish mounts: craft the small, medium and large mount from a
@@ -1130,7 +1133,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     an American lobster, a starfish, a red salamander and a shrimp; on the
     medium a pike, a king crab and a hairtail; on the large the blue marlin,
     the great white and the angel shark. Each hangs upright and side-on, its
-    head to the viewer's right and its good side out, centred above the
+    head to the viewer's right and its good side out, centered above the
     nameplate with its back just clear of the board. A fish facing left or
     showing the wall its good side means the engine turns the other way:
     name the species (the turns in tools/build_mount_poses.py follow
@@ -1142,7 +1145,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     plaque, its fish posed.
 95. (2026-10-05) Vanilla catches on the small mount: a carp, a mackerel, a
     walleye pollock and a steelhead trout each mount, hang side-on with the
-    head to the right, centred above the nameplate, and stay fresh; none can
+    head to the right, centered above the nameplate, and stay fresh; none can
     be filleted off the mount.
 96. (2026-10-05) Legacy trophies: on a save from 3.3.2 with a pike and a
     bass each on a Wooden Fish Mount, update and restart: both mounts are
@@ -1162,12 +1165,12 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     frozen and fresh).
 100. (2026-10-05) A damaged Bamboo Fishing Net offers no repair with a Sewing
     Kit, and Netting still repairs it to Worn (not with
-    RepairBambooFishingNet off). The generated gebsfish-types.xml has the 50
+    RepairBambooFishingNet off). The generated gebsfish-types.xml has the 84
     fishing clothes under `<category name="clothes"/>` and every other gear
     item under "tools"; after a wipe the clothes turn up on clothing spots.
 101. (2026-10-05) In fish.json rename the bluegill's row to "geb_bluegill"
     and restart: a caught bluegill fillets with that row's MeatMin/MeatMax,
-    bait still favours it, and the log shows no duplicate-row error (the
+    bait still favors it, and the log shows no duplicate-row error (the
     version merge doesn't add "geb_BlueGill" again). Each of the ten fishing
     gloves still goes into the small and the large tackle box.
 102. (2026-10-05) The four medium tackle boxes, the European crayfish, the
@@ -1184,7 +1187,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     vaulting or climbing, but jogging still works. Nothing else about them
     changed (fillets, mount size, bait).
 104. (2026-10-06, the never-run tests of the retired FILEGEN_UPGRADE_PLAN.md,
-    rewritten for today's behaviour) Config upgrade path on a local server:
+    rewritten for today's behavior) Config upgrade path on a local server:
     a. Put a pre-3.3 profile (fishingsettings.json, Fish/Logs/ and
        extras/mpmissions/, with a subfolder inside it) into $profile:Gebs and
        start: the files land in Gebs/gebs_oldfiles/, the four JSON files
@@ -1279,7 +1282,8 @@ table still returns no catch; add sea/both entries if sea netting is desired.
 160. (2026-10-14) Fish drying rack kit (data/tools/config.cpp, geb_fishdryingrack.c,
     geb_actionassembledryingrack.c, geb_craftdryingrack.c). Long sticks don't
     stack in 1.30 (varStackMax 1), so 7 from one stack was never craftable.
-    Craft the kit from one long stick and a rope: it drops on the ground. Drag
+    [Superseded 2026-10-29 by case 180: the kit is placed and the site takes
+    the sticks.] Craft the kit from one long stick and a rope: it drops on the ground. Drag
     long sticks onto its Long Stick slot one at a time: it takes six, stacked
     in the slot; not while the kit is held or in a bag. With sticks in, the kit
     can't be picked up or put in cargo; take them out and it can. With all six,
@@ -1297,11 +1301,11 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     lifts it clear of rising ground). In the 23:07 test the server had the boat
     at the launch spot while the player's game drew it ~350 m back along the
     road, where its last update had left it. Winch a jon boat on, tow it a few
-    hundred metres at speed (80+ km/h), unhitch and launch on land, then again
+    hundred meters at speed (80+ km/h), unhitch and launch on land, then again
     into water: the boat stays by the trailer for you and a second player. The
     TEMPORARY "after launch server/client" lines should give the same position.
-158. (2026-10-14) Jon boat damage looks, battery and refuelling (config.cpp,
-    geb_jonboat.p3d, geb_jonboat.c). COT health at 60%, 40% and 0% on each colour:
+158. (2026-10-14) Jon boat damage looks, battery and refueling (config.cpp,
+    geb_jonboat.p3d, geb_jonboat.c). COT health at 60%, 40% and 0% on each color:
     hull, motor and tank/battery tray go worn, damaged, ruined; white motors stay
     white. Shoot a float and the motor: those zones show it. Attach a car battery:
     it stands visibly in the low tray (still invisible in the 23:07 test, so since
@@ -1320,7 +1324,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     tank from its spout, never outside the glass.
 156. (2026-10-14) Gebsfish clothes can be worn again (data/clothes/config.cpp:
     full inventorySlot lists instead of "+="). Put on a fishing hat, shirt,
-    raincoat, vest, wellies and gloves, in a colour and a camo: each goes in
+    raincoat, vest, wellies and gloves, in a color and a camo: each goes in
     its body slot. Then hang each on the Fishing Locker: its spot still takes it.
 155. (2026-10-14) Condensed canned fish and containers (geb_cannedfish.c,
     containers.c). Open one can of each vanilla kind (a flat tin, a round can
@@ -1328,7 +1332,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     into its own opened can, not vanilla's. A worm container won't go into
     a worm container, a cooler into any cooler, a net into a net; bait still
     goes into the tackle boxes, food into coolers, and nothing else does.
-    An old tackle box of any colour takes the large box's list (pliers,
+    An old tackle box of any color takes the large box's list (pliers,
     hunting knife).
 154. (2026-10-14) Sharks' inventory pictures (geb_Shark_Base now the script
     parent of the four sharks, so its GetViewIndex runs). A great white,
@@ -1338,7 +1342,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
 153. (2026-10-14) Trailer review fixes. (a) Hitch the trailer, push it a
     little, drive off: it rolls freely (the push used to leave its brakes
     on until unhitched). (b) Winch a boat on, unhitch, push the parked
-    trailer a few metres, restart: the boat is still on it (the server used
+    trailer a few meters, restart: the boat is still on it (the server used
     to leave its boat where the trailer was parked). (c) Delete the boat on
     a parked trailer: the trailer offers "Winch boat on" again, not
     "Launch boat". (d) Jon boat with its lights on, restart: it's lit for
@@ -1377,7 +1381,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     Hatchback_02, restart, rejoin: the Gunter gets no "Hitch trailer" (and an
     already-hitched Gunter isn't re-hitched after a restart); set [] and a
     modded car hitches. The config editor shows a Boat trailer card that
-    edits the list. Rubber boat (each colour): winch it on and off as the jon
+    edits the list. Rubber boat (each color): winch it on and off as the jon
     boat; it sits on the bunks with its keel just over the keel roller, side
     tubes over the fenders, bow tube at the bow roller, its motor clear of
     the light bar; it launches and floats. Its motor doesn't tilt.
@@ -1415,7 +1419,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     lock dial, every 0.25 s; too quiet or too fast?), a thud as the boat
     settles; nothing plays when a hitched trailer streams in.
 145. (2026-10-13) Boat trailer, stage 2, the jon boat on it (never compiled
-    or run here). Float a jon boat (any colour, with deck gear, battery and
+    or run here). Float a jon boat (any color, with deck gear, battery and
     fuel) with its bow within ~8 m of the parked trailer's bow roller (so
     just behind the trailer is enough), facing within ~60 deg of the trailer's
     way, nobody in it, still: "Winch boat on" shows only standing within ~4 m
@@ -1446,7 +1450,8 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     point) must get its hitch at the back, not the front. TEMPORARY: while no prompt shows,
     geb_boattrailer.c/geb_actiontrailerhitch.c log "[gebsfish trailer check]"
     lines to the client script log (what the hitch and winch prompts see);
-    read them, then remove the block and the three marked calls.
+    read them, then remove the block and the three marked calls. (Removed
+    2026-12-15 with the trailer's other debug logs; auto-hitch and seat unhitch kept.)
     First hitch test (18:42): it hitched but never moved and the car hit it like
     a wall: no frame events reach an item, and an item at rest has only static
     collision (fixed: hitched it gets a kinematic body on the small-item layer).
@@ -1493,30 +1498,30 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     carried boat (GebCarrierOf; the game only offers the looked-at object's
     actions, so boats register "Launch boat" too, modded BoatScript.SetActions). TEMPORARY "[gebsfish trailer check] tow
     server/client" lines once a second while hitched (joint, coupler to ball,
-    speeds, position): read both logs. Cole saw the trailer "in the ground a
+    speeds, position): read both logs (removed 2026-12-15). Cole saw the trailer "in the ground a
     little": not explained yet. Six old item-saved trailers load corrupted:
     delete them. Third boot (00:52, 2026-10-14): it follows the car and the
     boat launches and winches back on, but it dragged, the wheels may not have
     turned, and it sat ~1 m in the ground. Both logs: "coupler to ball 1.2 m"
-    all along = the two bodies' centre-of-mass offsets (joint points are in
-    each body's centre-of-mass frame): now ball/coupler less
+    all along = the two bodies' center-of-mass offsets (joint points are in
+    each body's center-of-mass frame): now ball/coupler less
     dBodyGetCenterOfMass. The wheels were on the driven axle (DRIVE_RWD,
     geared to an engine that never runs): the drive moved to the jack caster
     (DRIVE_FWD). The tow log now also prints the gap in car space and both
-    centres of mass: the gap should read about 0.
-    Fourth boot (01:41): gap 0 (the centre-of-mass fix works), but parked it sat
-    low with its tyres sunk, towed by the Gunter it lifted the car's rear
+    centers of mass: the gap should read about 0.
+    Fourth boot (01:41): gap 0 (the center-of-mass fix works), but parked it sat
+    low with its tires sunk, towed by the Gunter it lifted the car's rear
     wheels, and behind the M3S its nose was on the ground with its wheels in
     the air: the jack-caster hubs near the tongue levered it about. The Front
     axle is now two dummy hubs up on the tongue (never reach the ground) and
     the parked trailer stands on a jack-foot collision box. A TEMPORARY wheel
     line (looking at the trailer and while towing, both logs): wheel count,
     present, each wheel's item, hub position, contact, locked, spin, and the
-    axle's height over the ground (0.30 on tyres, 0.14 on bare hubs).
+    axle's height over the ground (0.30 on tires, 0.14 on bare hubs).
     Fifth boot (02:01): "wheels 4 (present 0)", every wheel at 0 0 0 with no
     contact, axle 0.08 m over the ground: the engine never set up the trailer's
     wheel simulation at all (not even the bare dummy hubs). Engine decompile: a
-    tyre is linked to its wheel only in Car's attach handler, via the type's
+    tire is linked to its wheel only in Car's attach handler, via the type's
     slot table. Two differences from every working vehicle fixed in the model:
     a real driver place (view-geometry seat_driver box, vanilla crew_driver
     proxy on selection crewdriver in view+fire geometry, pos_driver points: the
@@ -1536,10 +1541,10 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     Root cause of "present 0", found in the engine decompile (CarType's fire-
     geometry load): the engine finds each wheel by its inventory slot among the
     proxies of the model's FIRE GEOMETRY, and takes from that proxy the wheel's
-    place and its tyre link. Vanilla's cars have every wheel proxy there (and
+    place and its tire link. Vanilla's cars have every wheel proxy there (and
     in the view geometry); ours had them only in the visual LODs, so no wheel
-    had a place or a tyre and the trailer slid on its hub cylinders (sunk,
-    dragging, tyres still). The view and fire geometry now carry the two wheel
+    had a place or a tire and the trailer slid on its hub cylinders (sunk,
+    dragging, tires still). The view and fire geometry now carry the two wheel
     proxies and two new hidden ones for the dummy Front hubs
     (data/proxy/gebtrailerjack_l/r.p3d, slots GebTrailerJack_L/R). The
     engine's "not found in FireGeometry" message is never printed in a retail
@@ -1549,18 +1554,18 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     damages a car's engine once its engine point is under water, and the
     trailer backed into the water has none. The trailer's OnUpdate is now its
     own (empty). Next boot: "wheel probe 0" and the tow line should read
-    "present 2", hubs at x +-0.88, contact true, axle ~0.30 m; the tyres spin
+    "present 2", hubs at x +-0.88, contact true, axle ~0.30 m; the tires spin
     when towed; the RPT has no "zone Engine" lines; no crewDriver error.
-    With real wheels it could roll off a parked spot, so the tyres now have a
+    With real wheels it could roll off a parked spot, so the tires now have a
     parking brake (vanilla's driverless brake, rear maxBrakeTorque 400): parked
     on a ramp it stays put, pushing it by hand rolls it (vanilla's push lets
     the brake off), hitched it rolls freely (the hitch lets it off too).
-    Seventh boot (11:00): "present 2", contact true, the tyres spin. But the
+    Seventh boot (11:00): "present 2", contact true, the tires spin. But the
     ball sat at the bottom of the car and the Gunter's rear wheels hung in the
     air: the ball's ground came from WheelGetPositionLS, which is in the car's
-    centre-of-mass frame (0.64 m up on the Gunter), not its model space, so the
+    center-of-mass frame (0.64 m up on the Gunter), not its model space, so the
     ball was ~0.6 m low and the trailer's nose (its jack foot) levered the car
-    up. The ground is now where the car's tyres touch it. The tow line prints
+    up. The ground is now where the car's tires touch it. The tow line prints
     "ball height in car space" (about 0.5 on the Gunter) and "car wheels on
     the ground" (should stay 4 of 4 while towing).
     Since 2026-10-13 hitching is zone to zone: any part of the car's back end
@@ -1679,8 +1684,8 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     The pate tins and 250 g cans show their print closed and their own food
     opened (not vanilla pate, pork or lunchmeat), and open by hand into their
     own _Opened class; an opened 250 g can's rim and ring pull stay metal (the
-    food colour only on the food), and no picture on a 250 g label covers its
-    bar code. The three jars show their label, lid colour and contents through
+    food color only on the food), and no picture on a 250 g label covers its
+    bar code. The three jars show their label, lid color and contents through
     the glass, which stays see-through; Fish Jerky shows no pretzel sticks; the
     snack bags and the box show their print. Each eats like its vanilla item.
     gebsfish-types.xml on Chernarus has short rows for Pajka, Pate,
@@ -1717,7 +1722,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     barracuda, the others one-handed like a carp, juveniles in the palm like
     the minnow. Up close at 1, 10, 30 and 80 m: wet sheen, the photo's eye,
     no seams along the back or belly; the Japanese has no white glare streak
-    on its back. Rotten shows mould. Clean each adult: 1 to 6 squid meat (the
+    on its back. Rotten shows mold. Clean each adult: 1 to 6 squid meat (the
     Humboldt most), each tube in its species' skin with white flesh inside,
     and it bakes, boils, dries and burns to the shared cooked looks. A juvenile
     has no clean option, can be eaten raw or cooked (all five looks), goes on
@@ -1740,11 +1745,11 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     feet for a minute. A rotten fish or fillet dropped on the ground gets
     flies, which stop when it is picked up. A cooler is chilly at all times: on
     the ground, a boat's deck or the locker, empty or full, it puffs vanilla's
-    heavy breath vapour just above its highest point every 4 s, whichever way it
+    heavy breath vapor just above its highest point every 4 s, whichever way it
     lies; not while ruined or carried by a player. The TEMPORARY "[gebsfish
-    cooler check]" lines in the client log give each cooler's state when it
-    changes (the earlier versions, waiting for frozen or 0 C food, were never
-    seen in game). The bigger cooler still sits flat on the jon boat's
+    cooler check]" lines in the client log gave each cooler's state when it
+    changed (removed 2026-12-15; the earlier versions, waiting for frozen or
+    0 C food, were never seen in game). The bigger cooler still sits flat on the jon boat's
     deck slots and the Fishing Locker's shelf, about 1 cm clear of the bait slot.
 131. (2026-10-11) DayZ 1.30 (bzed's version-130 notes): boot on 1.30 (on
     Experimental, CF-Test instead of CF until 1.30 stable) and read
@@ -1782,7 +1787,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     the server." with no "Initializing gebsfish config." after it. Leave to the
     menu and join again (or join another server), and reconnect while the old
     body is still in the world: fishing works at once each time. Offline with a
-    customised fish.json, the custom file is used.
+    customized fish.json, the custom file is used.
 127. (2026-10-09) Refused cast (A16): back up the Gebs folder, set every
     fish.json CatchProbability to 0 and junk.json JunkShare to 0, restart and
     cast: no cast, one chat line "Nothing seems to be biting here..." in the
@@ -1855,7 +1860,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     mullet, blue tang, jellyfish, lobster, angel shark, chinook, gar, a
     crankbait, the bait bucket and the fish knife lying on the ground (1 to
     80 m): each steps down without holes, spikes, webbing between legs, a lost
-    eye or a colour jump, and up close each looks as before. On the jon boat
+    eye or a color jump, and up close each looks as before. On the jon boat
     at every distance the motor turns with the steering and the propeller
     spins with nothing left behind. In sunlight, the snow crab, blue tang,
     alligator gar, angel shark, black devil snail, jellyfish, hairtail, small
@@ -1906,11 +1911,11 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     or a bridge), and the log shows "on a building or rock ... Retrying" lines.
 112. (2026-10-07) Catches like vanilla food (B8): a whole fish, a crayfish and a
     fillet look the same at every health level, and once rotten they show the
-    mould at full health as well as when damaged.
+    mold at full health as well as when damaged.
 110. (2026-10-06) Lure hooks and lip: the Popper, Yellow Crankbait, Squarebill
     and all four Curly Tail Jigs show light silver hooks like the Purple
     Crankbait's, in hands, on the ground and on a rod, and still look right
-    when damaged and ruined; each jig keeps its own colour with a silver hook;
+    when damaged and ruined; each jig keeps its own color with a silver hook;
     the Squarebill carries the same hook sets as the others, its bill is clear
     blue, its face looks as before and its belly has no hole where the old
     eyelet was; the Yellow Crankbait keeps its own clear lip.
@@ -1936,7 +1941,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     diagonally, head up and to the right. In hands, on a rod's hook slot and
     on the ground (on its side) the lead head, silver hook with its eye on
     top, thread collar and brown feather skirt look right; the feathers cut
-    out cleanly (no grey or white fringe, no holes) and stay visible under
+    out cleanly (no gray or white fringe, no holes) and stay visible under
     water, tinted like the head. Walk away: four detail levels swap without
     jumps. Damaged and ruined looks. bait.json has a geb_FeatherJig row (a
     4.0.0 file gains it on 4.0.1's first start); with DebugLogs=1 panfish
@@ -1979,7 +1984,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     photograph's own and must not read as painted. The mouth: the lower jaw
     juts, the teeth are ivory against a dark gap. Scales and fin rays should
     catch the light (the relief map is the model's own bake, flipped to the
-    mod's green-down convention and levelled to vanilla's strength, so a
+    mod's green-down convention and leveled to vanilla's strength, so a
     wrong sign would show as lighting that runs backwards along the flank).
     Let one rot: the rotten material swaps in and dulls the sheen. Fillet it
     (1-2 fillets): the fillet shows piranha skin on one side and lean white
@@ -2026,7 +2031,7 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     edge; the brown's has big black spots in pale haloes with orange-red
     spots along the flank; the cutthroat's is an olive-gold flank whose black
     spotting crowds towards the tail, over a rose line and a cream belly; the
-    lake trout's is dark grey-green under the pale cream spots a lake trout
+    lake trout's is dark gray-green under the pale cream spots a lake trout
     is covered in, fading to a white belly; the steelhead's is still its
     blue-black back over pale silver. Hold each fillet beside its own live
     fish: the markings should be the same fish -- same back, same spots, same
@@ -2038,11 +2043,11 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     smaller fragments of the same ink on the cut edge further back -- so
     look at both for a repeated run of scales.
     Hold the flesh sides together too: the eight fillets on this model each
-    have their own flake pattern now (entry 173), and their colours run
+    have their own flake pattern now (entry 173), and their colors run
     deepest to palest -- cherry salmon, brook, rainbow, cutthroat, brown,
     lake -- with the sockeye's deep red and the chinook's orange-red above
     them. No two should read as the same meat, and the cut edge of each
-    should still step down from its face rather than being one flat colour.
+    should still step down from its face rather than being one flat color.
     Bake, boil, dry, burn and rot one of each: those stages use vanilla's
     steelhead textures as they always have, so only the raw fillet differs.
     The squiggle is still on the live Lake Trout itself, just behind its
@@ -2053,13 +2058,13 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     cutthroat and a lake trout and a cherry, sockeye and chinook salmon, and
     lay the eight meat sides together in hands, in inventory and on the
     ground. They were one photograph with eight tints on it; each is now its
-    own picture as well as its own colour, so no two should have a flake in
+    own picture as well as its own color, so no two should have a flake in
     the same place. The Chinook's flakes are the broadest with the boldest
     white fat lines, the Cherry Salmon's finer and converging, the Sockeye's
     the darkest red; the Brown and Lake Trout are the pale ones, cream rather
     than salmon pink, finely ribbed, the Lake Trout palest of all. Look along
     the cut edge: the thick rim is the same flesh seen end on and should sit a
-    shade darker than the face, not left behind at some other colour. Look at
+    shade darker than the face, not left behind at some other color. Look at
     the thin front spur and the tail end for the pattern stretching or for a
     streak that is not flesh. Check the skin sides are exactly as they were.
     Bake, boil, dry, burn and rot one of each: those stages use vanilla's
@@ -2067,3 +2072,310 @@ table still returns no catch; add sea/both entries if sea netting is desired.
     Not checked in game or in Buldozer -- the renders this was judged on were
     made with the mirrored fillet model, which lights normal maps inside out,
     so trust the game over those pictures.
+
+174. (2026-10-26) Reel-in minigame (geb_reelfight.c, geb_reelhud.c): never run in
+    game. On a dedicated server with a client (not offline only), cast, wait for
+    the bite and release as usual. The character must stay in vanilla's "fish
+    biting" loop, and two thin white outlined bars must appear low in the middle
+    of the screen (REEL above TENSION, tiny labels, depth/temperature/species
+    above them, the hint below fading after about 5 s). Hold the left mouse
+    button: tension climbs and reel progress fills, at once (client-side
+    prediction) and corrected a few times a second by the server; let go and
+    tension falls. A reel click at 25, 50, 75 and 100 percent. Keep holding
+    through one of the fish's runs (the tension jumps while you hold): it turns
+    yellow near the top of the sweet spot, red and pulsing in the snap zone, the
+    line creaks, and after about a second the line snaps: red "LINE SNAPPED!",
+    a chat line, the snap sound, the fail animation, the hook or lure AND its
+    bait deleted (check the rod's Hook slot and the hook's Bait slot), and the
+    rod 16.5 health lower (15 extra plus the usual 1.5). Land a small fish: the
+    catch at your feet as before, "LANDED!" with its name and weight, the catch
+    animation, predator and treasure rolls in the log as before (DebugLogs 1
+    also logs "Fish on" and "Fight over"). Then check: text actually renders
+    (script-made TextWidgets use the engine's default font; their size comes
+    from SetTextProportion) and the untextured ImageWidgets draw as solid bars;
+    1440p looks the same as 1080p; ReelMinigameHudLayout 1 puts the bars at the
+    right edge; opening the inventory mid-fight hides the bars; dying or being
+    hit mid-fight ends it with no catch and the bars go; ReelMinigameEnable 0
+    gives vanilla's instant catch; an old general.json gains
+    ReelMinigameSettings on the first start. The server reads the button from
+    the client's own INPUT_UDT_REEL message once one has arrived, and from the
+    synced input controller (IsUseItemButton) before that; if reeling does
+    nothing at all, neither is arriving.
+    After the 2026-10-26 review: the result travels as sync juncture 173 (the
+    id is one byte on the wire; 27451 arrived as 59 and nothing ever ended)
+    with a magic int first, and the server only acts on its own result. Also
+    check: let go for 10 s and the fish gets away with the bait, the hook or
+    lure kept ("IT GOT AWAY"); open the inventory mid-fight and click around:
+    nothing reels, and after 10 s the fish is gone; with
+    ReelMinigameEscapeEnable 1 that takes ReelMinigameEscapeTime (6 s); a
+    landed fish that vanilla's hook-loss roll takes shows "IT SHOOK THE HOOK!"
+    and the hook is gone; quit the game the moment a line snaps (before the
+    result reaches you): after reconnecting the hook or lure and bait are gone
+    and the rod has taken the damage (settled on the server in OnEnd).
+    After the 2026-10-26 tuning and color pass: the tension fill grows with
+    the button held, as before, all in the color of the zone it is in (yellow
+    below 25 %, green 25-80 %, red above 80 %, pulsing); a thin strip under the
+    bar shows the three zones in those colors (it replaced faint tints inside
+    the bar, which hid the moving fill in game); the zone word and labels take
+    their zone's color. Reel progress must ONLY rise while the tension is in
+    the green (holding in the yellow or red adds nothing). Adrenaline (new
+    3_game PPERequester_GebReelAdrenaline, registered through a modded
+    PPERequesterRegistrations): hold into the red and the screen edges close
+    in dark red, throbbing with a heartbeat sound (geb_Heartbeat_SoundSet) that
+    speeds up the longer you stay; it fades over about 2 s once you are out. A
+    snap jolts the view red and blurs it for about a second and a half. Check
+    it stops completely (no leftover vignette or tint) after the fight, on
+    death mid-fight, and with ReelMinigameAdrenalineEnable 0 (no effect, no
+    heartbeat); with ReelMinigameSoundEnable 0 the effect shows but the
+    heart is silent. Make sure it sits fine beside vanilla's own effects
+    (hit flash, bleeding, night vision). An existing general.json that already
+    has ReelMinigameSettings gains ReelMinigameAdrenalineEnable 1 on the next
+    start.
+    After the 2026-10-26 restyle (Cole: "too boxy and small"): no white
+    outline boxes any more. Both bars are rounded, on a dark see-through
+    track: REEL in blue with dark marks at each benchmark, TENSION in its
+    zone's color with a white knob in a dark ring riding the fill's end;
+    the fish's name sits above as a title with depth and temperature under
+    it; everything about a quarter to a third larger (540 px wide at 1080p).
+    The round ends are vanilla's circle (set:dayz_gui image:circle, as on the
+    inventory's health marks) tinted by SetColor, each inside a frame with
+    CLIPCHILDREN that shows one half (GebReelPill). Check: the ends are round
+    on both bars and both layouts (square ends = the circle didn't load; a
+    darker lens at each end = the clipping didn't work and the halves
+    overlap the middle), the fill, its shine, the marks and the knob draw
+    over the track (draw order by sort: GebReelSort), the knob follows the
+    tension smoothly, and the text is readable at 1080p and 1440p.
+    After the 2026-11-17 redesign (Cole: "small text", wants it "clean and
+    professional"; picked from tools/reelhud/preview.html, which simulates it):
+    no panel, no fish name or depth line, horizontal only. ReelMinigameHudLayout,
+    ReelMinigameShowSpecies and ReelMinigameShowDepth are gone (an old
+    general.json that still has them must load normally; the keys drop out the
+    next time the file is saved), as is the right-edge layout; MetricUnits now
+    only switches the landed weight between lb and kg. At 1080p, check:
+    REEL (15 px, light gray) with the percentage (22 px, white) on the same
+    baseline at the bar's right end; the blue reel bar 560 px long, 10 px high,
+    on a dark see-through track with dark notches at 25/50/75 %; TENSION with
+    the zone's word (16 px) in its color on the right; the tension bar as
+    three separate segments with 3 px gaps, round only at the far left and far
+    right, the current zone bright and the other two dim, and a small white
+    fish sliding along it: the mod's bass icon (set:gebsfish image:fishmount,
+    the fish-mount slot icon), about 58 px long, facing right, with a thin dark
+    outline from four dark copies (a white box or nothing = the imageset
+    didn't load; check gui/gebsfish.imageset is packed). The tension
+    bar's bottom edge sits about 198 px above the screen's bottom, clear of the
+    quickbar. In the red the zone segment and SNAP! pulse together. During a
+    fish's run the reel label reads FISH IS RUNNING · EASE OFF in orange and
+    the reel fill turns orange, back to blue/REEL when the run ends. The hint
+    is one centered row under the bars: vanilla's left-mouse-button icon
+    (set:dayz_gui image:left_mouse, as on vanilla's own action prompts) with
+    a dark copy just under it, "Hold to reel", the icon again, "Release to
+    ease off" (the words are measured with TextWidget.GetTextSize:
+    overlapping or wildly spaced pieces mean it returned nothing and the
+    estimate was used). With a gamepad as the current input the icon is the
+    use action's gamepad button instead (InputUtils, as vanilla's console
+    prompts). It fades out
+    after 5 s. The result title is 58 px with a short colored rule under it
+    (green landed, red snapped, white otherwise) and the line under it; it now
+    stays 3 s. Text must have no heavy black outline: a soft drop shadow and
+    a faint edge only, readable over bright sky and snow. Then at 1440p (same
+    layout, everything 4/3 larger) and with ReelMinigameHudScale 0.75 and 1.5.
+    Also switch the game to a language with long hint words (German,
+    Hungarian) and check the row stays centered.
+
+175. (2026-10-26) Fresh catches (geb_catchlanding.c, geb_freshcatch.c): never
+    run in game. On a dedicated server with a client watching and a second
+    client standing nearby: land a fish with a rod (minigame on, then off).
+    Both clients must see a copy of the fish leave the water at the cast point
+    with vanilla's fishing splash (particle and sound), fly in an arc to the
+    angler's feet head first, its body swinging like a beating tail, and over
+    the last stretch turn to lie exactly as the real fish lies; then the real
+    fish shows there with no jump or double. Check the head really leads (the
+    model axes come from the fish mounts' poses, GebMountPoses; a fish flying
+    tail first or on its back means the axes are off) on a few species
+    (bluegill, pike, a shark, a vanilla carp). After the flight the fish must
+    flop: small hops and flips (ThrowPhysically, then dBodyApplyImpulse and
+    dBodyApplyTorqueImpulse on its physics body), frantic at first, slower and
+    weaker, for about 60 s (CatchFlopTime), then still. Watch for: hops too big
+    or too small (GebFlop: rise 2.1 m/s small fish to 0.8 m/s big, scaled by
+    its own physics mass), fish falling through the ground or sliding into the
+    water, big sharks behaving badly, and both clients seeing the same
+    movement. Pick it up mid-flop: it stops, and dropping it again does
+    nothing. Pick it up during the flight: the copy vanishes and it is in your
+    hands. A client that walks up after the flight sees no flight. Offline the
+    same must happen. CatchFlightEnable 0: no flight, it flops at once;
+    CatchFlopEnable 0: it flies, then lies still. Lobsters, squid and junk
+    neither fly nor flop. An existing general.json gains CatchLandingSettings
+    on the next start. Only whole fish register the synced state (four
+    variables on Edible_Base, in its constructor), so no other food changes.
+
+176. (2026-10-26) Red-bellied Piranha and both stingrays, repaired in place
+    (data/fish/redbelliedpiranha.p3d, southernstingray.p3d,
+    ocellateriverstingray.p3d): Cole saw the piranha "totally black kinda see
+    through" and both rays invisible in the inventory. The piranha's faces
+    were wound outward with outward normals (the OBJ's way; MLOD is the other
+    way round) and every face UV was 0,0 (UVs only in #UVSet#), which samples
+    the texture's black corner; now reversed, normals negated, face UVs =
+    UV set 0, as every other fish. The rays' invView sat exactly below the
+    box center: the engine's inventory look-at (up +y) only guards a camera
+    straight above, so straight below is degenerate; it now leans 2 degrees
+    toward +x, roll 180 kept. Check in game: the piranha lit and solid from
+    every side, in hands, on the ground and in the inventory; each ray's
+    inventory picture shows its back, snout to the right (a software render
+    of the engine's camera says so; if it is mirrored or upside down,
+    change invviewcameraroll in the Geometry LOD). tools/piranha/build.py and
+    tools/stingray/build.py write the fixed form; tools/p3d_sanity.py checks
+    every model for all three faults.
+
+177. (2026-10-26) Atlantic blue marlin re-skinned (bluemarlin_co / _normals /
+    _smdi.paa; model and UVs unchanged) from IFREMER's CC BY 4.0 photo,
+    painted texel by texel onto the model's own UVs and graded to a live
+    marlin's blues at Cole's request ("super blue"). Cole rejected two
+    repaints of this fish on 2026-10-04, so check it in game before anything
+    else is built on it: on the ground (on its side) and in hands, in daylight
+    and dusk, from the flank, the back, below and head-on. Look for: the tail
+    and fins matching the back (no color line at the tail root), the eye
+    (the photo's own), the jaw and bill (photo detail, not flat blue), the
+    belly underside (mirrored along its midline, so faint symmetric marks are
+    expected), the low ridge along the back behind the dorsal, and the relief
+    (mean tilt 0.05; too strong = wrinkly, lower in tools/marlin/maps.py).
+    The fillet's skin side (bluemarlin_fillet_co.paa, on vanilla's mackerel
+    fillet model) was repainted 2026-10-27 from the same photo and grade
+    (tools/marlin/fillet.py); its meat face, cut ends and the flesh-colored
+    strips along its edges are unchanged. Check it in hand and on the ground:
+    navy back along the top edge, silver flank, no ghost of the pectoral fin
+    on the front third (healed out of the photo for the fillet), and the
+    vanilla mackerel relief map's glints near the cut end still reading as
+    skin, not as stripes.
+
+178. (2026-10-28) "Dismantle drying rack" (geb_actiondismantledryingrack.c,
+    geb_FishDryingRack.GebDismantle): Cole chose take-apart over picking the
+    rack up whole. Never run in game. With empty hands, look at a built rack:
+    the action shows (not with anything in hands), plays vanilla's by-hand
+    work loop for about 10 s and finishes. Then: the fillets on it lie on the
+    ground under where it stood (dropped in its footprint), the Fish Drying
+    Rack Kit lies there turned the rack's way, and six separate long sticks
+    lie beside it (one per item, as long sticks don't stack); all in the
+    rack's condition. The rack is gone for everyone nearby and stays gone
+    after a restart. Place the kit elsewhere, put the six sticks into its
+    site and assemble it (case 180). Also: a ruined rack dismantles into ruined parts; a damaged
+    one gives damaged ones.
+179. (2026-10-28) Fish Net Traps on the bottom (geb_trapbuoy.c,
+    geb_actionpulluptrap.c, general.json DeepTrapSettings; buoy model by
+    tools/buoy): Cole's idea (a buoy on top, the trap on the sea bed, only in
+    5 m of water or more, the player standing on the boat). Never run in game.
+    - Standing on the jon boat (and on vanilla's rubber boat), at sea and on a
+      deep lake: take a Fish Net Trap in hand, Place, aim at the water beside
+      the boat. The hologram should sit level on the water where you aim and
+      be vanilla's white ghost (the trap's own _deployable material) where the
+      water is 5 m deep or more and nothing is over the spot; the dark ghost
+      (_undeployable) over the boat itself or under a pier; where it's
+      shallower vanilla's placement takes over as before. Also from a pier
+      standing up to about 2.5 m above the water (case 181 for the reach).
+    - Place it: vanilla's placing animation, then the trap is on the bottom
+      under the spot (check with an admin tool or free camera) and a buoy
+      floats on the surface over it, bobbing gently, its red-and-white float
+      about a third under water. Only one buoy, also offline.
+    - The trap fishes from the bottom: leave (no player within 15 m) and come
+      back after 5-20 minutes. "Pull up trap" on the buoy with empty hands
+      (not with anything in hands): about 5 s at 5 m, longer deeper. The trap
+      lands in the hands, the catch in the inventory (by the feet when full),
+      the buoy is gone. Pulled up early: the trap is folded, still holds its
+      worms, and can be placed again.
+    - Bait: worms go into a carried trap's bait slot now (vanilla allowed it
+      only once set on the ground); placed baited, its catch chances follow
+      the worms. Shore placement in the shallows is unchanged.
+    - Restart with a trap on the bottom: the trap and the buoy both come back
+      and the haul still works. A buoy whose trap is deleted goes within two
+      minutes. Shooting the buoy does nothing.
+    - DeepTrapSettings: Enable 0 brings vanilla's placement back everywhere;
+      MinWaterDepth changes the depth needed. Watch the script log for errors
+      from the Hologram changes while placing other things (tents, crates,
+      fish mounts) too.
+180. (2026-10-29) Drying rack kit placed like vanilla's kits (Cole: "create a
+    drying rack kit ... design a model for that and then you can actually place
+    it, because now its kinda wonky"). geb_fishdryingrack.c (kit, new
+    geb_FishDryingRackSite, modded LongWoodenStick), geb_actionassembledryingrack.c,
+    new geb_actionpackupdryingracksite.c, data/tools/config.cpp (kit,
+    geb_FishDryingRackKitPlacing, site), Model.cfg fishdryingracksite, models
+    fishdryingrackkit.p3d / fishdryingracksite.p3d by tools/dryrack/build_kit.py.
+    Never run in game.
+    - Craft the kit (long stick + rope): it goes into the inventory (the ground
+      if full) and looks like four bundled stakes with rope wound round the
+      middle, standing in the hands and lying on the ground like vanilla's
+      kits; check its inventory icon.
+    - In hands, Place: the hologram is the whole rack, upright, white where it
+      fits and dark where it doesn't (a slope, a wall, a tent); rotate it. Place
+      it: vanilla's kit placing animation and shelter-site sounds, the kit is
+      gone, and a "Fish Drying Rack Site" stands there, its four stakes where
+      the hologram's legs were, twine round them, the rope coiled at one end.
+    - Put long sticks into the site's Long Stick slot one at a time (vicinity
+      inventory): a stick lies inside the stakes for each one (1..6, also for
+      a stick dropped onto the stack already there), for everyone nearby, and
+      after a restart. Take one out: one fewer shows.
+    - With six in, "Assemble drying rack" (empty hands): the rack stands exactly
+      where the site was, turned the way the hologram was; site and sticks are
+      gone. Fewer than six: no prompt.
+    - "Pack up drying rack site" (empty hands, about 5 s): the kit comes back
+      into the hands, any sticks in the site fall beside the player, the site is
+      gone. The site can't be picked up or dragged into an inventory.
+    - Dismantle a rack (case 178): the kit and six sticks come back; the kit
+      places again.
+    - Old kits: a kit saved before this that held sticks drops them (one long
+      stick each) where it lies after the restart, and takes no sticks now.
+181. (2026-12-07) The 4.0.2 review's fixes (Cole: "fix them all"). Never run
+    in game.
+    - Placing anything (tent, crate, fish mount, Fish Net Trap) and jumping,
+      raising the hands or stepping into water mid-placing: the placing ends
+      as in vanilla, with no crash and no script errors (Hologram.UpdateHologram
+      in geb_trapbuoy.c no longer touches the hologram vanilla just deleted).
+    - Deep trap reach (GebDeepTrap.REACH 2.8 m, feet to the spot on the water):
+      from the jon boat the hologram is white nearly 3 m out; from a pier deck
+      about 2.5 m up, only a little over a meter out, and dark beyond. Every
+      trap placed can be pulled up from where it was placed ("Pull up trap"
+      shows on its buoy).
+    - Spacing: with a trap on the bottom, the hologram is dark within 4.5 m of
+      its buoy; a second trap 5 m away hauls only its own catch.
+    - Lifetime: a trap on the bottom and anything lying round it are still
+      there after more than 8 hours (an admin tool's lifetime readout should
+      follow the buoy's). Pulled up, the trap is back to a trap's own lifetime.
+    - Lost buoy: on a server whose types.xml has no geb_TrapBuoy row, set a
+      trap on the bottom and restart: a minute after the start a new buoy
+      floats over it and the haul works. With the row, no second buoy appears.
+    - Fresh catch on a pier or a boat: land a fish standing at the edge; it
+      flops on the deck and never off it into the water (on a beach it still
+      may end in the shallows). With CatchMethod changed so a king or snow crab
+      is a rod catch, it lands without flying or flopping.
+    - Reel: a junk Pot (junk.json default) comes in without runs and without
+      "FISH IS RUNNING". Disconnect while holding the button mid-fight: the
+      line goes slack (an escape after the slack time), not a snap. An
+      inventory move made while reeling still goes through.
+    - general.json: delete ReelMinigameEnable, ReelMinigameSoundEnable,
+      CatchFlopEnable and MinWaterDepth from their sections and start the
+      server: each comes back with its default (1, 1, 1, 5). ReelMinigameEscapeTime
+      2 or 30 is used as 4 or 10; ReelMinigameSnapRodDamage 500 as 150;
+      MinWaterDepth 50 as 30.
+    - Drying rack: build a rack from six Badly Damaged long sticks and a
+      pristine kit: it stands Badly Damaged, and dismantles into a Badly
+      Damaged kit and sticks. A kit crafted from a damaged stick and a pristine
+      rope comes out in between. Wet sticks packed up from a site or a rack
+      come back wet. "Assemble drying rack" doesn't show with anything in the
+      hands. Placing the kit: once the site appears, the kit is no longer seen
+      in the hands, by the placer or anyone nearby.
+    - Escape subtitle in Czech, German, Russian, Polish, Italian and Portuguese
+      says the hook stayed on, not the bait.
+    - Fish boards (geb_fishmount.c): with a board in a barrel's cargo, drop a
+      fish on the barrel's header in the vicinity panel: it goes into the
+      cargo, never onto the board, and it can't be dragged onto that board
+      either. Park a car holding a mounted board in Expansion's virtual
+      garage and take it out again: the fish is still on the board.
+182. (2026-12-16) Swaps into filtered containers (players: "the minnow bucket
+    drops inventory after login"). Never run in game.
+    - Hold a knife (or a fillet) and take a minnow from the Bait Bucket into
+      the hands: the swap is refused, and the knife never goes into the
+      bucket. Dragging the knife onto a minnow inside the bucket is refused
+      too. Swapping a minnow for a crayfish still works.
+    - The same in a tackle box (a cooked fish onto a lure), the cooler (a
+      knife onto a fillet), the Worm Container and the Bug Catcher.
+    - Log out and back in with a bucket of minnows and crayfish: nothing
+      falls out. Ruin the bucket and relog: its contents drop, as vanilla's
+      ruined containers' do.
