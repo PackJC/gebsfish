@@ -4,7 +4,6 @@ Geb's Fish 4.0.2 - what's new, changed and fixed
 Everything in 4.0.2. All of it is on the update-4.0.2 branch, new since master, except the BanovFrost
 fix, which master already has (commit db2286b). CHANGELOG.md has the full write-up of each entry.
 
-
 NEW
 ---
 
@@ -57,7 +56,6 @@ Server settings
 
 All new text is translated into the mod's 13 languages.
 
-
 CHANGED
 -------
 
@@ -83,7 +81,6 @@ CHANGED
     the code (wrong counts, renamed settings, removed features) were corrected.
   - The wiki (feature cards, FAQ, changelog), the config editor and the Steam description cover the new
     features and settings.
-
 
 FIXED
 -----

@@ -311,11 +311,9 @@ Every mod by Geb stands on its own, so a server can run the ones it wants:
 
 - The red-bellied piranha's model, and the photographic skin and relief map it is built from, are mine — I hold the rights to them. They ship reshaped and regraded for the mod, under the mod's license below.
 
-
 ## Support
 
 If you like this project and think it has improved your server in any way, consider contributing! We are always looking for help with ideas, new models, and any monetary support that can help improve the mod. Open a ticket in the Discord to discuss how you can contribute.
-
 
 <!-- ## You may also like...
 

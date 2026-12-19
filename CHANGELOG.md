@@ -613,7 +613,6 @@ Major art pass across the existing roster — new or reworked models and texture
     * Deer Isle
     * Sahinkaya
 
-
 ## v3.1.0
 
 ### Added or Changed
@@ -628,7 +627,6 @@ Major art pass across the existing roster — new or reworked models and texture
 - Moved config location from $profiles/gebsfish to $profiles/Geb to standardize files as we rework older mods
 - Config updates
 - General code cleanup and refactoring to make it more extensible and easier to maintain in the future.
-
 
 ## v3.0.0
 
